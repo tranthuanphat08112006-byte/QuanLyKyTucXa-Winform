@@ -93,18 +93,18 @@ namespace QuanLyKyTucXa.GUI
             tlpCards.Controls.Add(CreateKpiCard("SV ĐANG NỢ PHÍ", Color.FromArgb(239, 68, 68), out lblDashDebtSVVal, out lblDashDebtSVSub), 5, 0);
             tlpCards.Controls.Add(CreateKpiCard("TỔNG TIỀN CÔNG NỢ", Color.FromArgb(220, 38, 38), out lblDashDebtMoneyVal, out lblDashDebtMoneySub), 6, 0);
 
-            // Khu vực 2 & 3: Tình trạng phòng (ProgressBar) + Doanh thu (Cột tháng/quý)
+            // Khu vực 2 & 3: Tình trạng phòng (ProgressBar) + Doanh thu (DataGridView tháng/quý)
             TableLayoutPanel tlpCharts = new TableLayoutPanel
             {
                 Dock = DockStyle.Top,
-                Height = 250,
+                Height = 260,
                 ColumnCount = 3,
                 RowCount = 1,
                 Padding = new Padding(0, 6, 0, 6)
             };
+            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
             tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 41F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
             tlpCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             // Khu vực 2: ProgressBar tình trạng phòng & tỷ lệ lấp đầy
@@ -151,32 +151,54 @@ namespace QuanLyKyTucXa.GUI
             pnlDashRoomBox.Controls.Add(lblDashOccupancyInfo);
             pnlDashRoomBox.Controls.Add(lblDashRoomTitle);
 
-            // Khu vực 3A: Biểu đồ doanh thu tháng + chọn năm
-            Panel pnlDashMonthBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(3, 0, 3, 0) };
+            // Khu vực 3A: Bảng thống kê doanh thu theo tháng + chọn năm
+            Panel pnlDashMonthBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(3, 0, 3, 0), Padding = new Padding(8, 6, 8, 8) };
+            Panel pnlMonthHeader = new Panel { Dock = DockStyle.Top, Height = 32, BackColor = Color.White };
+            Label lblMonthTitle = new Label
+            {
+                Text = "THỐNG KÊ DOANH THU THEO THÁNG",
+                Dock = DockStyle.Left,
+                AutoSize = true,
+                Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(30, 41, 59),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
             cboDashYear = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
-                Width = 82,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(pnlDashMonthBox.Width - 92, 6),
+                Width = 78,
+                Dock = DockStyle.Right,
                 Font = new Font("Segoe UI", 8.5F)
             };
             cboDashYear.SelectedIndexChanged += cboDashYear_SelectedIndexChanged;
-            pnlChartDashMonth = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
-            pnlChartDashMonth.Paint += pnlChartDashMonth_Paint;
-            pnlChartDashMonth.Resize += (s, e) => pnlChartDashMonth.Invalidate();
-            pnlDashMonthBox.Controls.Add(cboDashYear);
-            pnlDashMonthBox.Controls.Add(pnlChartDashMonth);
-            cboDashYear.BringToFront();
+            pnlMonthHeader.Controls.Add(cboDashYear);
+            pnlMonthHeader.Controls.Add(lblMonthTitle);
 
-            // Khu vực 3B: Biểu đồ doanh thu quý
-            pnlChartDashQuarter = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(6, 0, 0, 0) };
-            pnlChartDashQuarter.Paint += pnlChartDashQuarter_Paint;
-            pnlChartDashQuarter.Resize += (s, e) => pnlChartDashQuarter.Invalidate();
+            dgvDashRevMonth = new DataGridView { Dock = DockStyle.Fill };
+            pnlDashMonthBox.Controls.Add(dgvDashRevMonth);
+            pnlDashMonthBox.Controls.Add(pnlMonthHeader);
+
+            // Khu vực 3B: Bảng thống kê doanh thu theo quý
+            Panel pnlDashQuarterBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(6, 0, 0, 0), Padding = new Padding(8, 6, 8, 8) };
+            Panel pnlQuarterHeader = new Panel { Dock = DockStyle.Top, Height = 32, BackColor = Color.White };
+            Label lblQuarterTitle = new Label
+            {
+                Text = "THỐNG KÊ DOANH THU THEO QUÝ",
+                Dock = DockStyle.Left,
+                AutoSize = true,
+                Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(30, 41, 59),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+            pnlQuarterHeader.Controls.Add(lblQuarterTitle);
+
+            dgvDashRevQuarter = new DataGridView { Dock = DockStyle.Fill };
+            pnlDashQuarterBox.Controls.Add(dgvDashRevQuarter);
+            pnlDashQuarterBox.Controls.Add(pnlQuarterHeader);
 
             tlpCharts.Controls.Add(pnlDashRoomBox, 0, 0);
             tlpCharts.Controls.Add(pnlDashMonthBox, 1, 0);
-            tlpCharts.Controls.Add(pnlChartDashQuarter, 2, 0);
+            tlpCharts.Controls.Add(pnlDashQuarterBox, 2, 0);
 
             // Khu vực 4: Bảng công nợ sinh viên (tiêu đề + bộ lọc + DataGridView)
             Panel pnlDashDebtBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 6, 10, 8) };
@@ -440,11 +462,10 @@ namespace QuanLyKyTucXa.GUI
         private Label lblDashOccupancyInfo, lblDashDebtSummary;
         private Label lblPbLapDayVal, lblPbPhongDaDayVal, lblPbPhongConChoVal, lblPbPhongTrongVal;
         private ProgressBar pbTyLeLapDay, pbPhongDaDay, pbPhongConCho, pbPhongTrong;
-        private Panel pnlChartDashMonth, pnlChartDashQuarter;
         private ComboBox cboDashYear;
         private TextBox txtDebtSearch;
         private ComboBox cboDebtRoom, cboDebtPayStatus, cboDebtOverdue;
         private Button btnDebtReset;
-        private DataGridView dgvDashDebt;
+        private DataGridView dgvDashRevMonth, dgvDashRevQuarter, dgvDashDebt;
     }
 }

@@ -3,9 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using QuanLyKyTucXa.BLL;
 using QuanLyKyTucXa.DTO;
@@ -35,20 +33,26 @@ namespace QuanLyKyTucXa.GUI
             if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 return;
 
-            BatDoubleBuffer(pnlChartDashMonth);
-            BatDoubleBuffer(pnlChartDashQuarter);
-
             UIHelper.FormatModernDataGridView(dgvDashDebt);
+            dgvDashDebt.ReadOnly = true;
+            dgvDashDebt.ScrollBars = ScrollBars.Both;
+
+            DinhDangBangDoanhThu(dgvDashRevMonth);
+            DinhDangBangDoanhThu(dgvDashRevQuarter);
 
             KhoiTaoBoLoc();
             TaiDashboard();
         }
 
-        private static void BatDoubleBuffer(Control c)
+        private static void DinhDangBangDoanhThu(DataGridView dgv)
         {
-            if (c == null) return;
-            typeof(Control).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)
-                ?.SetValue(c, true, null);
+            UIHelper.FormatModernDataGridView(dgv);
+            dgv.ReadOnly = true;
+            dgv.ScrollBars = ScrollBars.Both;
+            dgv.ColumnHeadersHeight = 32;
+            dgv.RowTemplate.Height = 28;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
         }
 
         public void RefreshAllData()
@@ -176,9 +180,9 @@ namespace QuanLyKyTucXa.GUI
                 cb.AddRange(dash.CongNo.CanhBao);
                 HienThiCanhBao(lblDashWarning, cb);
 
-                // Khu vực 3: Biểu đồ doanh thu
-                pnlChartDashMonth.Invalidate();
-                pnlChartDashQuarter.Invalidate();
+                // Khu vực 3: Bảng thống kê doanh thu theo tháng & quý
+                NapBangDoanhThuThang(dash.DoanhThu?.TheoThang);
+                NapBangDoanhThuQuy(dash.DoanhThu?.TheoQuy);
 
                 // Khu vực 4: Bảng công nợ sinh viên
                 TaiBangCongNo(!CoBoLocCongNoDangBat());
@@ -294,11 +298,11 @@ namespace QuanLyKyTucXa.GUI
 
             dgv.Columns.Add(TaoCot("STT", "STT", 48, DataGridViewContentAlignment.MiddleCenter));
             dgv.Columns.Add(TaoCot("MaSV", "Mã SV", 85, DataGridViewContentAlignment.MiddleCenter));
-            dgv.Columns.Add(TaoCot("HoTen", "Họ và tên", 145, DataGridViewContentAlignment.MiddleLeft));
-            dgv.Columns.Add(TaoCot("PhongDangO", "Phòng đang lưu trú", 115, DataGridViewContentAlignment.MiddleCenter));
-            dgv.Columns.Add(TaoCot("LoaiPhiConNo", "Loại khoản phí còn nợ", 165, DataGridViewContentAlignment.MiddleLeft));
-            dgv.Columns.Add(TaoCot("TongPhaiDong", "Phải thanh toán", 115, DataGridViewContentAlignment.MiddleRight, "N0"));
-            dgv.Columns.Add(TaoCot("DaThanhToan", "Đã thanh toán", 110, DataGridViewContentAlignment.MiddleRight, "N0"));
+            dgv.Columns.Add(TaoCot("HoTen", "Họ tên sinh viên", 150, DataGridViewContentAlignment.MiddleLeft));
+            dgv.Columns.Add(TaoCot("PhongDangO", "Mã phòng", 110, DataGridViewContentAlignment.MiddleCenter));
+            dgv.Columns.Add(TaoCot("LoaiPhiConNo", "Khoản phí còn nợ", 160, DataGridViewContentAlignment.MiddleLeft));
+            dgv.Columns.Add(TaoCot("TongPhaiDong", "Tổng phải thanh toán", 125, DataGridViewContentAlignment.MiddleRight, "N0"));
+            dgv.Columns.Add(TaoCot("DaThanhToan", "Đã thanh toán", 115, DataGridViewContentAlignment.MiddleRight, "N0"));
             dgv.Columns.Add(TaoCot("ConNo", "Số tiền còn nợ", 115, DataGridViewContentAlignment.MiddleRight, "N0"));
             dgv.Columns.Add(TaoCot("HanThanhToan", "Hạn TT", 95, DataGridViewContentAlignment.MiddleCenter, "dd/MM/yyyy"));
             dgv.Columns.Add(TaoCot("TrangThai", "Trạng thái thanh toán", 155, DataGridViewContentAlignment.MiddleLeft));
@@ -369,110 +373,38 @@ namespace QuanLyKyTucXa.GUI
         }
 
         // =====================================================================
-        // VẼ BIỂU ĐỒ CỘT DOANH THU GDI+
+        // BẢNG THỐNG KÊ DOANH THU THÁNG & QUÝ
         // =====================================================================
 
-        private void pnlChartDashMonth_Paint(object sender, PaintEventArgs e)
+        private void NapBangDoanhThuThang(List<DoanhThuKyDTO> ds)
         {
-            VeBieuDoCotDoanhThu(e.Graphics, pnlChartDashMonth.ClientRectangle,
-                duLieuDoanhThuDash?.TheoThang, "DOANH THU 12 THÁNG (VNĐ)", true);
+            dgvDashRevMonth.DataSource = null;
+            dgvDashRevMonth.Columns.Clear();
+            dgvDashRevMonth.AutoGenerateColumns = false;
+
+            dgvDashRevMonth.Columns.Add(TaoCot("TenKy", "Tháng", 80, DataGridViewContentAlignment.MiddleCenter));
+            dgvDashRevMonth.Columns.Add(TaoCot("TongThu", "Tổng doanh thu (VNĐ)", 135, DataGridViewContentAlignment.MiddleRight, "N0"));
+            dgvDashRevMonth.Columns.Add(TaoCot("SoGiaoDich", "Số giao dịch", 85, DataGridViewContentAlignment.MiddleCenter, "N0"));
+
+            dgvDashRevMonth.DataSource = ds != null
+                ? ds.OrderBy(x => x.Ky).ToList()
+                : new List<DoanhThuKyDTO>();
         }
 
-        private void pnlChartDashQuarter_Paint(object sender, PaintEventArgs e)
+        private void NapBangDoanhThuQuy(List<DoanhThuKyDTO> ds)
         {
-            VeBieuDoCotDoanhThu(e.Graphics, pnlChartDashQuarter.ClientRectangle,
-                duLieuDoanhThuDash?.TheoQuy, "DOANH THU 4 QUÝ", false);
-        }
+            dgvDashRevQuarter.DataSource = null;
+            dgvDashRevQuarter.Columns.Clear();
+            dgvDashRevQuarter.AutoGenerateColumns = false;
 
-        private static void VeBieuDoCotDoanhThu(Graphics g, Rectangle bounds, List<DoanhThuKyDTO> ds, string title, bool laThang)
-        {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Color.White);
-            VeTieuDeKhung(g, bounds, title);
+            dgvDashRevQuarter.Columns.Add(TaoCot("TenKy", "Quý", 75, DataGridViewContentAlignment.MiddleCenter));
+            dgvDashRevQuarter.Columns.Add(TaoCot("Nam", "Năm", 65, DataGridViewContentAlignment.MiddleCenter));
+            dgvDashRevQuarter.Columns.Add(TaoCot("TongThu", "Tổng doanh thu (VNĐ)", 135, DataGridViewContentAlignment.MiddleRight, "N0"));
+            dgvDashRevQuarter.Columns.Add(TaoCot("SoGiaoDich", "Số giao dịch", 85, DataGridViewContentAlignment.MiddleCenter, "N0"));
 
-            if (ds == null || ds.Count == 0 || ds.All(x => x.TongThu == 0))
-            {
-                VeTrangThaiTrong(g, bounds, "Chưa có giao dịch thanh toán trong kỳ đã chọn");
-                return;
-            }
-
-            int padLeft = 56, padRight = 14, padTop = 38, padBottom = 28;
-            Rectangle plot = new Rectangle(bounds.X + padLeft, bounds.Y + padTop,
-                Math.Max(40, bounds.Width - padLeft - padRight),
-                Math.Max(40, bounds.Height - padTop - padBottom));
-
-            decimal maxVal = ds.Max(x => Math.Max(0, x.TongThu));
-            if (maxVal <= 0) maxVal = 1;
-
-            using (Pen gridPen = new Pen(Color.FromArgb(226, 232, 240), 1f) { DashStyle = DashStyle.Dot })
-            using (Font fAxis = new Font("Segoe UI", 7.5F))
-            using (Brush brAxis = new SolidBrush(Color.FromArgb(100, 116, 139)))
-            {
-                for (int i = 0; i <= 4; i++)
-                {
-                    int y = plot.Bottom - (int)(plot.Height * (i / 4.0));
-                    g.DrawLine(gridPen, plot.Left, y, plot.Right, y);
-                    decimal v = maxVal * i / 4m;
-                    string lbl = DinhDangTienTruc(v);
-                    SizeF sz = g.MeasureString(lbl, fAxis);
-                    g.DrawString(lbl, fAxis, brAxis, plot.Left - sz.Width - 4, y - sz.Height / 2);
-                }
-            }
-
-            int n = ds.Count;
-            float slotW = (float)plot.Width / n;
-            float barW = Math.Max(8f, Math.Min(38f, slotW * 0.58f));
-
-            using (Font fLbl = new Font("Segoe UI", 7.5F))
-            using (Font fVal = new Font("Segoe UI Semibold", 7.25F, FontStyle.Bold))
-            using (Brush brText = new SolidBrush(Color.FromArgb(51, 65, 85)))
-            using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center })
-            {
-                for (int i = 0; i < n; i++)
-                {
-                    decimal val = Math.Max(0, ds[i].TongThu);
-                    float h = (float)(val / maxVal) * (plot.Height - 14);
-                    float x = plot.Left + i * slotW + (slotW - barW) / 2f;
-                    float y = plot.Bottom - h;
-
-                    Color barColor = laThang ? Color.FromArgb(37, 99, 235) : Color.FromArgb(14, 165, 233);
-                    if (val > 0)
-                    {
-                        using (SolidBrush br = new SolidBrush(barColor))
-                        {
-                            g.FillRectangle(br, x, y, barW, Math.Max(2f, h));
-                        }
-                        string valText = DinhDangTienTruc(val);
-                        g.DrawString(valText, fVal, brText, x + barW / 2f, y - 13, sf);
-                    }
-
-                    string xLbl = laThang ? ("T" + ds[i].Ky) : ("Q" + ds[i].Ky);
-                    g.DrawString(xLbl, fLbl, brText, x + barW / 2f, plot.Bottom + 4, sf);
-                }
-            }
-        }
-
-        private static void VeTieuDeKhung(Graphics g, Rectangle bounds, string title)
-        {
-            using (Font f = new Font("Segoe UI Semibold", 9.25F, FontStyle.Bold))
-            using (Brush br = new SolidBrush(Color.FromArgb(30, 41, 59)))
-            {
-                g.DrawString(title, f, br, bounds.X + 12, bounds.Y + 8);
-            }
-            using (Pen border = new Pen(Color.FromArgb(226, 232, 240)))
-            {
-                g.DrawRectangle(border, 0, 0, bounds.Width - 1, bounds.Height - 1);
-            }
-        }
-
-        private static void VeTrangThaiTrong(Graphics g, Rectangle bounds, string message)
-        {
-            using (Font f = new Font("Segoe UI", 9F, FontStyle.Italic))
-            using (Brush br = new SolidBrush(Color.FromArgb(148, 163, 184)))
-            using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-            {
-                g.DrawString(message, f, br, new Rectangle(bounds.X, bounds.Y + 24, bounds.Width, bounds.Height - 24), sf);
-            }
+            dgvDashRevQuarter.DataSource = ds != null
+                ? ds.OrderBy(x => x.Nam).ThenBy(x => x.Ky).ToList()
+                : new List<DoanhThuKyDTO>();
         }
 
         // =====================================================================
@@ -601,15 +533,6 @@ namespace QuanLyKyTucXa.GUI
             if (abs >= 1_000_000_000m) return $"{v / 1_000_000_000m:0.##} tỷ";
             if (abs >= 100_000_000m) return $"{v / 1_000_000m:0.#} tr";
             return $"{v:N0} đ";
-        }
-
-        private static string DinhDangTienTruc(decimal v)
-        {
-            decimal abs = Math.Abs(v);
-            if (abs >= 1_000_000_000m) return $"{v / 1_000_000_000m:0.#}B";
-            if (abs >= 1_000_000m) return $"{v / 1_000_000m:0.#}M";
-            if (abs >= 1_000m) return $"{v / 1_000m:0.#}K";
-            return $"{v:0}";
         }
     }
 }
