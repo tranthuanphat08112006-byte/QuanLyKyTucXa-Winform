@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -13,15 +12,8 @@ namespace QuanLyKyTucXa.GUI
     public partial class UCThongKe : UserControl
     {
         private readonly ThongKeBLL thongKeBLL = new ThongKeBLL();
-        private readonly PhongBLL phongBLL = new PhongBLL();
-
-        private BaoCaoDoanhThuDTO duLieuDoanhThuDash;
-        private KetQuaCongNoDTO duLieuCongNoDash;
-        private List<CongNoSinhVienDTO> dsCongNoHienTai = new List<CongNoSinhVienDTO>();
 
         private bool dangNapBoLoc = false;
-        private string sortColumnName = string.Empty;
-        private bool sortAscending = true;
 
         public UCThongKe()
         {
@@ -33,14 +25,10 @@ namespace QuanLyKyTucXa.GUI
             if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 return;
 
-            UIHelper.FormatModernDataGridView(dgvDashDebt);
-            dgvDashDebt.ReadOnly = true;
-            dgvDashDebt.ScrollBars = ScrollBars.Both;
-
             DinhDangBangDoanhThu(dgvDashRevMonth);
             DinhDangBangDoanhThu(dgvDashRevQuarter);
 
-            KhoiTaoBoLoc();
+            NapDanhSachNam();
             TaiDashboard();
         }
 
@@ -57,39 +45,11 @@ namespace QuanLyKyTucXa.GUI
 
         public void RefreshAllData()
         {
-            NapDanhSachNamVaPhong();
+            NapDanhSachNam();
             TaiDashboard();
         }
 
-        private void KhoiTaoBoLoc()
-        {
-            dangNapBoLoc = true;
-
-            // Trạng thái thanh toán công nợ
-            cboDebtPayStatus.Items.Clear();
-            cboDebtPayStatus.Items.AddRange(new object[]
-            {
-                "Tất cả",
-                ThongKeBLL.TTTT_CHUA,
-                ThongKeBLL.TTTT_MOT_PHAN
-            });
-            cboDebtPayStatus.SelectedIndex = 0;
-
-            // Tình trạng hạn
-            cboDebtOverdue.Items.Clear();
-            cboDebtOverdue.Items.AddRange(new object[]
-            {
-                "Tất cả",
-                ThongKeBLL.HAN_QUA_HAN,
-                ThongKeBLL.HAN_CHUA_DEN
-            });
-            cboDebtOverdue.SelectedIndex = 0;
-
-            NapDanhSachNamVaPhong();
-            dangNapBoLoc = false;
-        }
-
-        private void NapDanhSachNamVaPhong()
+        private void NapDanhSachNam()
         {
             bool prev = dangNapBoLoc;
             dangNapBoLoc = true;
@@ -97,25 +57,10 @@ namespace QuanLyKyTucXa.GUI
             {
                 List<int> dsNam = thongKeBLL.GetDanhSachNam();
                 CapNhatComboNam(cboDashYear, dsNam);
-
-                string chonPhongNo = cboDebtRoom.SelectedItem?.ToString();
-                cboDebtRoom.Items.Clear();
-                cboDebtRoom.Items.Add("Tất cả phòng");
-                DataTable dtPhong = phongBLL.GetAllPhong();
-                if (dtPhong != null)
-                {
-                    foreach (DataRow r in dtPhong.Rows)
-                    {
-                        cboDebtRoom.Items.Add(r["MaPhong"].ToString());
-                    }
-                }
-                int idx = !string.IsNullOrEmpty(chonPhongNo) ? cboDebtRoom.Items.IndexOf(chonPhongNo) : 0;
-                cboDebtRoom.SelectedIndex = idx >= 0 ? idx : 0;
             }
             catch
             {
                 if (cboDashYear.Items.Count == 0) { cboDashYear.Items.Add(DateTime.Today.Year); cboDashYear.SelectedIndex = 0; }
-                if (cboDebtRoom.Items.Count == 0) { cboDebtRoom.Items.Add("Tất cả phòng"); cboDebtRoom.SelectedIndex = 0; }
             }
             finally
             {
@@ -127,9 +72,13 @@ namespace QuanLyKyTucXa.GUI
         {
             object cur = cbo.SelectedItem;
             cbo.Items.Clear();
-            foreach (int y in dsNam) cbo.Items.Add(y);
+            if (dsNam != null)
+            {
+                foreach (int y in dsNam) cbo.Items.Add(y);
+            }
+            if (cbo.Items.Count == 0) cbo.Items.Add(DateTime.Today.Year);
             if (cur != null && cbo.Items.Contains(cur)) cbo.SelectedItem = cur;
-            else if (cbo.Items.Count > 0) cbo.SelectedIndex = 0;
+            else cbo.SelectedIndex = 0;
         }
 
         // =====================================================================
@@ -143,49 +92,47 @@ namespace QuanLyKyTucXa.GUI
                 Cursor = Cursors.WaitCursor;
                 int nam = LayNam(cboDashYear);
                 DashboardThongKeDTO dash = thongKeBLL.GetDashboard(nam);
-                duLieuDoanhThuDash = dash.DoanhThu;
-                duLieuCongNoDash = dash.CongNo;
+                ThongKePhongTongQuanDTO phong = dash?.Phong ?? new ThongKePhongTongQuanDTO();
+                BaoCaoDoanhThuDTO doanhThu = dash?.DoanhThu ?? new BaoCaoDoanhThuDTO();
+                KetQuaCongNoDTO congNo = dash?.CongNo ?? new KetQuaCongNoDTO();
 
                 // 7 thẻ chỉ số tổng quan
-                lblDashSVVal.Text = dash.Phong.SoSinhVienDangLuuTru.ToString("N0");
-                lblDashSVSub.Text = $"Giường đang dùng: {dash.Phong.SoGiuongDangSuDung:N0}/{dash.Phong.TongSoGiuong:N0}";
+                lblDashSVVal.Text = phong.SoSinhVienDangLuuTru.ToString("N0");
+                lblDashSVSub.Text = $"Giường đang dùng: {phong.SoGiuongDangSuDung:N0}/{phong.TongSoGiuong:N0}";
 
-                lblDashRoomVal.Text = dash.Phong.TongSoPhong.ToString("N0");
-                lblDashRoomSub.Text = $"Trống: {dash.Phong.SoPhongTrong} | Còn chỗ: {dash.Phong.SoPhongConCho}";
+                lblDashRoomVal.Text = phong.TongSoPhong.ToString("N0");
+                lblDashRoomSub.Text = $"Trống: {phong.SoPhongTrong} | Còn chỗ: {phong.SoPhongConCho}";
 
-                lblDashEmptyBedVal.Text = dash.Phong.SoGiuongTrong.ToString("N0");
-                lblDashEmptyBedSub.Text = $"Tỷ lệ lấp đầy: {dash.Phong.TyLeLapDay:0.#}%";
+                lblDashEmptyBedVal.Text = phong.SoGiuongTrong.ToString("N0");
+                lblDashEmptyBedSub.Text = $"Tỷ lệ lấp đầy: {phong.TyLeLapDay:0.#}%";
 
-                lblDashFullRoomVal.Text = dash.Phong.SoPhongDaDay.ToString("N0");
-                lblDashFullRoomSub.Text = dash.Phong.SoPhongBatThuong > 0
-                    ? $"Bất thường: {dash.Phong.SoPhongBatThuong} phòng"
-                    : $"Trên tổng {dash.Phong.TongSoPhong} phòng";
+                lblDashFullRoomVal.Text = phong.SoPhongDaDay.ToString("N0");
+                lblDashFullRoomSub.Text = phong.SoPhongBatThuong > 0
+                    ? $"Bất thường: {phong.SoPhongBatThuong} phòng"
+                    : $"Trên tổng {phong.TongSoPhong} phòng";
 
-                lblDashRevVal.Text = DinhDangTienRutGon(dash.DoanhThu.TongDoanhThu);
-                lblDashRevSub.Text = $"Năm {nam} ({dash.DoanhThu.SoGiaoDichThanhCong} giao dịch)";
+                lblDashRevVal.Text = DinhDangTienRutGon(doanhThu.TongDoanhThu);
+                lblDashRevSub.Text = $"Năm {nam} ({doanhThu.SoGiaoDichThanhCong} giao dịch)";
 
-                lblDashDebtSVVal.Text = dash.CongNo.TongSoSinhVienNo.ToString("N0");
-                lblDashDebtSVSub.Text = $"Quá hạn: {dash.CongNo.SoSinhVienQuaHan} sinh viên";
+                lblDashDebtSVVal.Text = congNo.TongSoSinhVienNo.ToString("N0");
+                lblDashDebtSVSub.Text = $"Quá hạn: {congNo.SoSinhVienQuaHan} sinh viên";
 
-                lblDashDebtMoneyVal.Text = DinhDangTienRutGon(dash.CongNo.TongConNo);
-                lblDashDebtMoneySub.Text = $"Quá hạn: {dash.CongNo.TongNoQuaHan:N0} đ";
+                lblDashDebtMoneyVal.Text = DinhDangTienRutGon(congNo.TongConNo);
+                lblDashDebtMoneySub.Text = $"Quá hạn: {congNo.TongNoQuaHan:N0} đ";
 
                 // Khu vực 2: ProgressBar tình trạng phòng & tỷ lệ lấp đầy
-                CapNhatProgressBarPhong(dash.Phong);
+                CapNhatProgressBarPhong(phong);
 
                 // Cảnh báo tổng hợp
                 List<string> cb = new List<string>();
-                cb.AddRange(dash.Phong.CanhBao);
-                cb.AddRange(dash.DoanhThu.CanhBao);
-                cb.AddRange(dash.CongNo.CanhBao);
+                if (phong.CanhBao != null) cb.AddRange(phong.CanhBao);
+                if (doanhThu.CanhBao != null) cb.AddRange(doanhThu.CanhBao);
+                if (congNo.CanhBao != null) cb.AddRange(congNo.CanhBao);
                 HienThiCanhBao(lblDashWarning, cb);
 
                 // Khu vực 3: Bảng thống kê doanh thu theo tháng & quý
-                NapBangDoanhThuThang(dash.DoanhThu?.TheoThang);
-                NapBangDoanhThuQuy(dash.DoanhThu?.TheoQuy);
-
-                // Khu vực 4: Bảng công nợ sinh viên
-                TaiBangCongNo(!CoBoLocCongNoDangBat());
+                NapBangDoanhThuThang(doanhThu.TheoThang);
+                NapBangDoanhThuQuy(doanhThu.TheoQuy);
             }
             catch (Exception ex)
             {
@@ -247,132 +194,6 @@ namespace QuanLyKyTucXa.GUI
         }
 
         // =====================================================================
-        // CÔNG NỢ SINH VIÊN TRÊN DASHBOARD
-        // =====================================================================
-
-        private bool CoBoLocCongNoDangBat()
-        {
-            return !string.IsNullOrWhiteSpace(txtDebtSearch.Text)
-                || cboDebtRoom.SelectedIndex > 0
-                || cboDebtPayStatus.SelectedIndex > 0
-                || cboDebtOverdue.SelectedIndex > 0;
-        }
-
-        private CongNoFilterDTO TaoBoLocCongNo()
-        {
-            return new CongNoFilterDTO
-            {
-                TuKhoa = txtDebtSearch.Text.Trim(),
-                MaPhong = cboDebtRoom.SelectedIndex > 0 ? cboDebtRoom.SelectedItem.ToString() : null,
-                LoaiPhi = -1,
-                TrangThaiThanhToan = cboDebtPayStatus.SelectedIndex > 0 ? cboDebtPayStatus.SelectedItem.ToString() : null,
-                TinhTrangHan = cboDebtOverdue.SelectedIndex > 0 ? cboDebtOverdue.SelectedItem.ToString() : null
-            };
-        }
-
-        private void TaiBangCongNo(bool dungDuLieuSanCo = false)
-        {
-            KetQuaCongNoDTO kq = (dungDuLieuSanCo && duLieuCongNoDash != null)
-                ? duLieuCongNoDash
-                : thongKeBLL.GetCongNo(TaoBoLocCongNo());
-
-            dsCongNoHienTai = kq.DanhSach != null
-                ? kq.DanhSach.ToList()
-                : new List<CongNoSinhVienDTO>();
-
-            ApDungSapXepCongNo();
-            NapBangCongNo(dgvDashDebt, dsCongNoHienTai);
-            CapNhatSortGlyph();
-
-            lblDashDebtSummary.Text =
-                $"Hiển thị: {kq.TongSoSinhVienNo:N0} SV   |   " +
-                $"Quá hạn: {kq.SoSinhVienQuaHan:N0} SV   |   " +
-                $"Tổng còn nợ: {kq.TongConNo:N0} đ";
-        }
-
-        private void NapBangCongNo(DataGridView dgv, List<CongNoSinhVienDTO> ds)
-        {
-            dgv.DataSource = null;
-            dgv.Columns.Clear();
-            dgv.AutoGenerateColumns = false;
-
-            dgv.Columns.Add(TaoCot("STT", "STT", 48, DataGridViewContentAlignment.MiddleCenter));
-            dgv.Columns.Add(TaoCot("MaSV", "Mã SV", 85, DataGridViewContentAlignment.MiddleCenter));
-            dgv.Columns.Add(TaoCot("HoTen", "Họ tên sinh viên", 150, DataGridViewContentAlignment.MiddleLeft));
-            dgv.Columns.Add(TaoCot("PhongDangO", "Mã phòng", 110, DataGridViewContentAlignment.MiddleCenter));
-            dgv.Columns.Add(TaoCot("LoaiPhiConNo", "Khoản phí còn nợ", 160, DataGridViewContentAlignment.MiddleLeft));
-            dgv.Columns.Add(TaoCot("TongPhaiDong", "Tổng phải thanh toán", 125, DataGridViewContentAlignment.MiddleRight, "N0"));
-            dgv.Columns.Add(TaoCot("DaThanhToan", "Đã thanh toán", 115, DataGridViewContentAlignment.MiddleRight, "N0"));
-            dgv.Columns.Add(TaoCot("ConNo", "Số tiền còn nợ", 115, DataGridViewContentAlignment.MiddleRight, "N0"));
-            dgv.Columns.Add(TaoCot("HanThanhToan", "Hạn TT", 95, DataGridViewContentAlignment.MiddleCenter, "dd/MM/yyyy"));
-            dgv.Columns.Add(TaoCot("TrangThai", "Trạng thái thanh toán", 155, DataGridViewContentAlignment.MiddleLeft));
-
-            dgv.DataSource = ds;
-        }
-
-        private void ApDungSapXepCongNo()
-        {
-            if (string.IsNullOrEmpty(sortColumnName) || dsCongNoHienTai == null || dsCongNoHienTai.Count <= 1)
-                return;
-
-            IEnumerable<CongNoSinhVienDTO> query;
-            switch (sortColumnName)
-            {
-                case "STT":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.STT) : dsCongNoHienTai.OrderByDescending(x => x.STT);
-                    break;
-                case "MaSV":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.MaSV) : dsCongNoHienTai.OrderByDescending(x => x.MaSV);
-                    break;
-                case "HoTen":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.HoTen) : dsCongNoHienTai.OrderByDescending(x => x.HoTen);
-                    break;
-                case "PhongDangO":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.PhongDangO) : dsCongNoHienTai.OrderByDescending(x => x.PhongDangO);
-                    break;
-                case "LoaiPhiConNo":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.LoaiPhiConNo) : dsCongNoHienTai.OrderByDescending(x => x.LoaiPhiConNo);
-                    break;
-                case "TongPhaiDong":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.TongPhaiDong) : dsCongNoHienTai.OrderByDescending(x => x.TongPhaiDong);
-                    break;
-                case "DaThanhToan":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.DaThanhToan) : dsCongNoHienTai.OrderByDescending(x => x.DaThanhToan);
-                    break;
-                case "ConNo":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.ConNo) : dsCongNoHienTai.OrderByDescending(x => x.ConNo);
-                    break;
-                case "HanThanhToan":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.HanThanhToan) : dsCongNoHienTai.OrderByDescending(x => x.HanThanhToan);
-                    break;
-                case "TrangThai":
-                    query = sortAscending ? dsCongNoHienTai.OrderBy(x => x.TrangThai) : dsCongNoHienTai.OrderByDescending(x => x.TrangThai);
-                    break;
-                default:
-                    return;
-            }
-
-            dsCongNoHienTai = query.ToList();
-        }
-
-        private void CapNhatSortGlyph()
-        {
-            foreach (DataGridViewColumn col in dgvDashDebt.Columns)
-            {
-                if (!string.IsNullOrEmpty(sortColumnName) && col.DataPropertyName == sortColumnName)
-                {
-                    col.HeaderCell.SortGlyphDirection = sortAscending
-                        ? SortOrder.Ascending
-                        : SortOrder.Descending;
-                }
-                else
-                {
-                    col.HeaderCell.SortGlyphDirection = SortOrder.None;
-                }
-            }
-        }
-
-        // =====================================================================
         // BẢNG THỐNG KÊ DOANH THU THÁNG & QUÝ
         // =====================================================================
 
@@ -419,71 +240,6 @@ namespace QuanLyKyTucXa.GUI
             TaiDashboard();
         }
 
-        private void DebtFilter_Changed(object sender, EventArgs e)
-        {
-            if (dangNapBoLoc) return;
-            try
-            {
-                Cursor = Cursors.WaitCursor;
-                TaiBangCongNo(false);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không thể lọc dữ liệu công nợ: " + ex.Message,
-                    "Lỗi thống kê", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                Cursor = Cursors.Default;
-            }
-        }
-
-        private void btnDebtReset_Click(object sender, EventArgs e)
-        {
-            dangNapBoLoc = true;
-            txtDebtSearch.Text = "";
-            if (cboDebtRoom.Items.Count > 0) cboDebtRoom.SelectedIndex = 0;
-            if (cboDebtPayStatus.Items.Count > 0) cboDebtPayStatus.SelectedIndex = 0;
-            if (cboDebtOverdue.Items.Count > 0) cboDebtOverdue.SelectedIndex = 0;
-            dangNapBoLoc = false;
-            TaiBangCongNo(true);
-        }
-
-        private void dgvDashDebt_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (e.ColumnIndex < 0 || e.ColumnIndex >= dgvDashDebt.Columns.Count) return;
-            string prop = dgvDashDebt.Columns[e.ColumnIndex].DataPropertyName;
-            if (string.IsNullOrEmpty(prop)) return;
-
-            if (sortColumnName == prop)
-                sortAscending = !sortAscending;
-            else
-            {
-                sortColumnName = prop;
-                sortAscending = true;
-            }
-
-            ApDungSapXepCongNo();
-            NapBangCongNo(dgvDashDebt, dsCongNoHienTai);
-            CapNhatSortGlyph();
-        }
-
-        private void dgvDashDebt_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            DataGridView dgv = sender as DataGridView;
-            if (dgv == null || e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            string prop = dgv.Columns[e.ColumnIndex].DataPropertyName;
-            if (prop == "ConNo")
-            {
-                e.CellStyle.ForeColor = Color.FromArgb(220, 38, 38);
-                e.CellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            }
-            else if (prop == "TrangThai" && e.Value != null && e.Value.ToString().Contains(ThongKeBLL.HAN_QUA_HAN))
-            {
-                e.CellStyle.ForeColor = Color.FromArgb(220, 38, 38);
-            }
-        }
-
         // =====================================================================
         // TIỆN ÍCH ĐỊNH DẠNG
         // =====================================================================
@@ -498,7 +254,7 @@ namespace QuanLyKyTucXa.GUI
                 HeaderText = header,
                 FillWeight = fillWeight,
                 ReadOnly = true,
-                SortMode = DataGridViewColumnSortMode.Programmatic
+                SortMode = DataGridViewColumnSortMode.NotSortable
             };
             col.DefaultCellStyle.Alignment = align;
             col.HeaderCell.Style.Alignment = align;
@@ -533,6 +289,11 @@ namespace QuanLyKyTucXa.GUI
             if (abs >= 1_000_000_000m) return $"{v / 1_000_000_000m:0.##} tỷ";
             if (abs >= 100_000_000m) return $"{v / 1_000_000m:0.#} tr";
             return $"{v:N0} đ";
+        }
+
+        private void pnlTopNav_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
