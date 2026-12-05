@@ -1,0 +1,73 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ lớp UC03: Quản lý phòng và dãy nhà
+class "DayNha" as DayNha {
+  + MaKhu : string
+  + TenKhu : string
+  + LoaiKhu : string
+  + MoTa : string
+  + TrangThai : string
+  --
+  + DayNha()
+  + DayNha(maKhu, tenKhu, loaiKhu, moTa, trangThai)
+}
+class "Phong" as Phong {
+  + MaPhong : string
+  + TenPhong : string
+  + TenKhu : string
+  + LoaiPhong : string
+  + SoGiuongToiDa : int
+  + SoGiuongTrong : int
+  + DonGia : decimal
+  + TrangThai : string
+  --
+  + SoNguoiHienTai : int
+  + Phong(...)
+}
+class "PhongBLL" as PhongBLL {
+  - phongDAL : PhongDAL
+  --
+  + GetAllPhong() : DataTable
+  + FilterPhong(...) : DataTable
+  + InsertPhong(p) : bool
+  + UpdatePhong(p) : bool
+  + DeletePhong(maPhong) : bool
+  + InsertDayNha(d) : bool
+  + UpdateDayNha(d, old) : bool
+  + DeleteDayNha(ma, ten) : bool
+}
+class "PhongDAL" as PhongDAL {
+  - dbHelper : DatabaseHelper
+  --
+  + EnsureSchema() : void
+  + CheckMaPhongExists(ma) : bool
+  + CheckPhongHasActiveStudentsOrContracts(ma) : bool
+  + InsertPhong(p) : bool
+  + UpdatePhong(p) : bool
+  + DeletePhong(ma) : bool
+  + GetAllDayNha(kw) : DataTable
+}
+DayNha "1" -- "0..*" Phong : chứa (TenKhu)
+PhongBLL "1" -- "1" PhongDAL : sử dụng
+PhongBLL ..> Phong : kiểm tra
+PhongBLL ..> DayNha : kiểm tra
+@enduml

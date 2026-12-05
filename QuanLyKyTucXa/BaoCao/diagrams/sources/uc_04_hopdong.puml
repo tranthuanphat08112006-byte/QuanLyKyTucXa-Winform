@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+left to right direction
+title Biểu đồ Use Case phân rã UC04: Quản lý hợp đồng lưu trú
+actor "Nhân viên quản lý KTX" as NV
+actor "Quản trị viên (Admin)" as Admin
+rectangle "Module Quản lý Hợp đồng lưu trú" {
+  usecase "Xem, tìm kiếm & lọc hợp đồng" as UC04_1
+  usecase "Lập hợp đồng lưu trú mới" as UC04_2
+  usecase "Chuyển phòng lưu trú" as UC04_3
+  usecase "Thanh lý hợp đồng" as UC04_4
+  usecase "Quét cập nhật hợp đồng hết hạn" as UC04_5
+}
+NV --> UC04_1
+NV --> UC04_2
+NV --> UC04_3
+NV --> UC04_4
+NV --> UC04_5
+Admin --> UC04_1
+Admin --> UC04_2
+Admin --> UC04_3
+Admin --> UC04_4
+Admin --> UC04_5
+UC04_3 ..> UC04_1 : <<include>>
+UC04_4 ..> UC04_1 : <<include>>
+@enduml

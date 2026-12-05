@@ -1,0 +1,14 @@
+@startuml
+title Biểu đồ cộng tác UC07: Tạo mới tài khoản người dùng
+object ":Quản trị viên (Admin)" as Actor
+object ":frmChiTietTaiKhoan" as UI
+object ":TaiKhoanBLL" as BLL
+object ":PasswordCheck" as UTIL
+object ":TaiKhoanDAL" as DAL
+object ":CSDL QuanLyKyTucXa" as DB
+Actor -- UI : 1: Nhập thông tin và Lưu / 10: Thông báo thành công
+UI -- BLL : 2: InsertTaiKhoan(tk, plainPassword)
+BLL -- UTIL : 6: Validate & HashPassword() / 7: Trả về MatKhauHash
+BLL -- DAL : 3: CheckUsernameExists() / 8: InsertTaiKhoan(tk)
+DAL -- DB : 4: SELECT COUNT(*) / 5: Trả về 0 / 9: INSERT INTO TaiKhoan
+@enduml

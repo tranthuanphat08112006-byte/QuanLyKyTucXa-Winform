@@ -1,0 +1,50 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+top to bottom direction
+title Biểu đồ thành phần kiến trúc 3 tầng + DTO Hệ thống QuanLyKyTucXa
+package "Tầng Giao diện (QuanLyKyTucXa.GUI - .NET 4.8)" {
+  [MainForm & frmDangNhap] as GUI_Shell
+  [6 UserControl nghiệp vụ] as GUI_UC
+  [11 Form chi tiết & UIHelper/ReaLTaiizor] as GUI_Forms
+}
+package "Tầng Nghiệp vụ (QuanLyKyTucXa.BLL - .NET 4.7.2)" {
+  [7 lớp BLL (SV, Phong, HD, DN, HoaDon, TT, TK/VT)] as BLL_Core
+  [ThongKeBLL & XlsxWriter] as BLL_Stat
+  [PasswordCheck & BCrypt.Net-Next] as BLL_Sec
+}
+package "Tầng Truy cập Dữ liệu & Thực thể (DAL & DTO - .NET 4.7.2)" {
+  [9 lớp DAL + DatabaseHelper (ADO.NET)] as DAL_Layer
+  [QuanLyKyTucXa.DTO (Models, ModuleSystem, UserSession)] as DTO_Layer
+}
+package "Tầng Cơ sở dữ liệu" {
+  [SQL Server / LocalDB (CSDL QuanLyKyTucXa - 11 bảng)] as SQL_DB
+}
+GUI_Shell ..> BLL_Core : gọi xác thực/phiên
+GUI_UC ..> BLL_Core : CRUD & lọc
+GUI_UC ..> BLL_Stat : thống kê & xuất xlsx
+GUI_Forms ..> DTO_Layer : truyền DTO
+BLL_Core ..> BLL_Sec : băm/kiểm tra mật khẩu
+BLL_Core ..> DAL_Layer : truy vấn & giao dịch
+BLL_Stat ..> DAL_Layer : đọc dữ liệu tổng hợp
+DAL_Layer ..> DTO_Layer : ánh xạ thực thể
+DAL_Layer ..> SQL_DB : ADO.NET SqlClient
+@enduml

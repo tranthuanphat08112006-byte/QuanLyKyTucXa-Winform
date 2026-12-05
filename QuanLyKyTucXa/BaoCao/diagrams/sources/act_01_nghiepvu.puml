@@ -1,0 +1,41 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Quy trình nghiệp vụ tổng thể Quản lý Ký túc xá
+|Nhân viên / Quản trị viên|
+start
+|Nhân viên / Quản trị viên|
+:Tiếp nhận và nhập hồ sơ sinh viên (MaSV, CCCD, Giới tính);
+|Hệ thống QuanLyKyTucXa|
+:Kiểm tra điều kiện phòng trống, loại phòng và lập hợp đồng lưu trú;
+|Nhân viên / Quản trị viên|
+:Ghi nhận chỉ số điện, nước định kỳ theo phòng và tháng;
+|Hệ thống QuanLyKyTucXa|
+:Tổng hợp tiền phòng, điện, nước, dịch vụ khác và lập hóa đơn;
+repeat
+|Nhân viên / Quản trị viên|
+:Thu tiền thanh toán (một phần hoặc toàn bộ) và ghi phiếu thu;
+|Hệ thống QuanLyKyTucXa|
+repeat while (Hóa đơn đã thanh toán đủ?) is ([Còn nợ]) not ([Đã đủ])
+|Hệ thống QuanLyKyTucXa|
+:Cập nhật thống kê phòng, doanh thu và xuất Excel công nợ;
+stop
+@enduml

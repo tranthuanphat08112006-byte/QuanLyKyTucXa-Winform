@@ -358,5 +358,10 @@ namespace QuanLyKyTucXa.GUI
         private void pnlMenu_Paint(object sender, PaintEventArgs e)
         {
         }
+
+        private void pnlContainer_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

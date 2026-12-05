@@ -114,100 +114,14 @@ namespace QuanLyKyTucXa.DTO
         public static readonly string[] Ten = { "Tiền phòng", "Tiền điện", "Tiền nước", "Dịch vụ khác" };
     }
 
-    /// <summary>
-    /// Phần nghĩa vụ của 1 sinh viên trong 1 hóa đơn phòng còn nợ.
-    /// </summary>
-    public class CongNoChiTietDTO
-    {
-        public int MaHoaDon { get; set; }
-        public string MaSV { get; set; }
-        public string MaPhong { get; set; }
-        public string TenPhong { get; set; }
-        public int Thang { get; set; }
-        public int Nam { get; set; }
-        public string KyHoaDon => $"{Thang:D2}/{Nam}";
-        public int SoSinhVienChiaSe { get; set; }
-        public DateTime NgayLap { get; set; }
-        public DateTime HanThanhToan { get; set; }
-        /// <summary>Số tiền phải đóng theo loại phí (index theo LoaiPhi)</summary>
-        public decimal[] PhaiDongTheoLoai { get; set; } = new decimal[4];
-        /// <summary>Số tiền đã đóng theo loại phí (index theo LoaiPhi)</summary>
-        public decimal[] DaDongTheoLoai { get; set; } = new decimal[4];
-
-        public decimal TongPhaiDong { get; set; }
-        public decimal DaThanhToan { get; set; }
-        public decimal ConNo => Math.Max(0, TongPhaiDong - DaThanhToan);
-        public string LoaiPhiConNo { get; set; }
-        public bool QuaHan { get; set; }
-        public string TrangThai { get; set; }
-    }
-
-    /// <summary>
-    /// Công nợ tổng hợp theo sinh viên.
-    /// </summary>
-    public class CongNoSinhVienDTO
-    {
-        public int STT { get; set; }
-        public string MaSV { get; set; }
-        public string HoTen { get; set; }
-        public string SDT { get; set; }
-        public string PhongDangO { get; set; }
-        public string LoaiPhiConNo { get; set; }
-        public int SoKhoanNo { get; set; }
-        public decimal TongPhaiDong { get; set; }
-        public decimal DaThanhToan { get; set; }
-        public decimal ConNo { get; set; }
-        /// <summary>Hạn thanh toán sớm nhất trong các khoản còn nợ</summary>
-        public DateTime HanThanhToan { get; set; }
-        public bool CoKhoanQuaHan { get; set; }
-        public decimal SoTienQuaHan { get; set; }
-        public string TrangThai { get; set; }
-        public List<CongNoChiTietDTO> ChiTiet { get; set; } = new List<CongNoChiTietDTO>();
-    }
-
-    /// <summary>
-    /// Bộ lọc danh sách công nợ.
-    /// </summary>
-    public class CongNoFilterDTO
-    {
-        public string TuKhoa { get; set; }
-        public string MaPhong { get; set; }
-        /// <summary>-1 = tất cả, còn lại theo LoaiPhi</summary>
-        public int LoaiPhi { get; set; } = -1;
-        /// <summary>Tất cả / Chưa thanh toán / Thanh toán một phần</summary>
-        public string TrangThaiThanhToan { get; set; }
-        /// <summary>Tất cả / Quá hạn / Chưa đến hạn</summary>
-        public string TinhTrangHan { get; set; }
-        /// <summary>Kỳ hóa đơn từ (chỉ dùng Tháng/Năm)</summary>
-        public DateTime? TuKy { get; set; }
-        /// <summary>Kỳ hóa đơn đến (chỉ dùng Tháng/Năm)</summary>
-        public DateTime? DenKy { get; set; }
-    }
-
-    public class KetQuaCongNoDTO
-    {
-        public List<CongNoSinhVienDTO> DanhSach { get; set; } = new List<CongNoSinhVienDTO>();
-        public int TongSoSinhVienNo { get; set; }
-        public int SoSinhVienQuaHan { get; set; }
-        public decimal TongPhaiDong { get; set; }
-        public decimal TongDaThanhToan { get; set; }
-        public decimal TongConNo { get; set; }
-        public decimal TongNoQuaHan { get; set; }
-        /// <summary>Hóa đơn còn nợ nhưng không xác định được sinh viên lưu trú trong kỳ</summary>
-        public int SoHoaDonKhongXacDinhSV { get; set; }
-        public decimal TienNoKhongXacDinhSV { get; set; }
-        public List<string> CanhBao { get; set; } = new List<string>();
-    }
-
     // =====================================================================
-    // 4. DASHBOARD
+    // 3. DASHBOARD
     // =====================================================================
 
     public class DashboardThongKeDTO
     {
         public ThongKePhongTongQuanDTO Phong { get; set; }
         public BaoCaoDoanhThuDTO DoanhThu { get; set; }
-        public KetQuaCongNoDTO CongNo { get; set; }
     }
 }
 

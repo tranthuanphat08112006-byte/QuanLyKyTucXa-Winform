@@ -1,7 +1,3 @@
-using System;
-using System.Drawing;
-using System.Windows.Forms;
-
 namespace QuanLyKyTucXa.GUI
 {
     partial class UCThongKe
@@ -17,732 +13,982 @@ namespace QuanLyKyTucXa.GUI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
         private void InitializeComponent()
         {
+            this.pnlTopNav = new System.Windows.Forms.Panel();
+            this.btnRefreshAll = new System.Windows.Forms.Button();
+            this.lblDashHeader = new System.Windows.Forms.Label();
+            this.pnlPageDashboard = new System.Windows.Forms.Panel();
+            this.tlpCharts = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlDashRoomBox = new System.Windows.Forms.Panel();
+            this.tlpProgress = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlPbRow1 = new System.Windows.Forms.Panel();
+            this.pbTyLeLapDay = new System.Windows.Forms.ProgressBar();
+            this.pnlPbHdr1 = new System.Windows.Forms.Panel();
+            this.lblPbLapDayVal = new System.Windows.Forms.Label();
+            this.lblPbLapDayTitle = new System.Windows.Forms.Label();
+            this.pnlPbRow2 = new System.Windows.Forms.Panel();
+            this.pbPhongDaDay = new System.Windows.Forms.ProgressBar();
+            this.pnlPbHdr2 = new System.Windows.Forms.Panel();
+            this.lblPbPhongDaDayVal = new System.Windows.Forms.Label();
+            this.lblPbPhongDaDayTitle = new System.Windows.Forms.Label();
+            this.pnlPbRow3 = new System.Windows.Forms.Panel();
+            this.pbPhongConCho = new System.Windows.Forms.ProgressBar();
+            this.pnlPbHdr3 = new System.Windows.Forms.Panel();
+            this.lblPbPhongConChoVal = new System.Windows.Forms.Label();
+            this.lblPbPhongConChoTitle = new System.Windows.Forms.Label();
+            this.pnlPbRow4 = new System.Windows.Forms.Panel();
+            this.pbPhongTrong = new System.Windows.Forms.ProgressBar();
+            this.pnlPbHdr4 = new System.Windows.Forms.Panel();
+            this.lblPbPhongTrongVal = new System.Windows.Forms.Label();
+            this.lblPbPhongTrongTitle = new System.Windows.Forms.Label();
+            this.lblDashOccupancyInfo = new System.Windows.Forms.Label();
+            this.lblDashRoomTitle = new System.Windows.Forms.Label();
+            this.pnlDashMonthBox = new System.Windows.Forms.Panel();
+            this.dgvDashRevMonth = new System.Windows.Forms.DataGridView();
+            this.pnlMonthHeader = new System.Windows.Forms.Panel();
+            this.cboDashYear = new System.Windows.Forms.ComboBox();
+            this.lblMonthTitle = new System.Windows.Forms.Label();
+            this.pnlDashQuarterBox = new System.Windows.Forms.Panel();
+            this.dgvDashRevQuarter = new System.Windows.Forms.DataGridView();
+            this.pnlQuarterHeader = new System.Windows.Forms.Panel();
+            this.lblQuarterTitle = new System.Windows.Forms.Label();
+            this.tlpCards = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlCardSV = new System.Windows.Forms.Panel();
+            this.lblDashSVSub = new System.Windows.Forms.Label();
+            this.lblDashSVVal = new System.Windows.Forms.Label();
+            this.lblDashSVTitle = new System.Windows.Forms.Label();
+            this.pnlCardSVAccent = new System.Windows.Forms.Panel();
+            this.pnlCardRoom = new System.Windows.Forms.Panel();
+            this.lblDashRoomSub = new System.Windows.Forms.Label();
+            this.lblDashRoomVal = new System.Windows.Forms.Label();
+            this.lblDashRoomCardTitle = new System.Windows.Forms.Label();
+            this.pnlCardRoomAccent = new System.Windows.Forms.Panel();
+            this.pnlCardEmptyBed = new System.Windows.Forms.Panel();
+            this.lblDashEmptyBedSub = new System.Windows.Forms.Label();
+            this.lblDashEmptyBedVal = new System.Windows.Forms.Label();
+            this.lblDashEmptyBedTitle = new System.Windows.Forms.Label();
+            this.pnlCardEmptyBedAccent = new System.Windows.Forms.Panel();
+            this.pnlCardFullRoom = new System.Windows.Forms.Panel();
+            this.lblDashFullRoomSub = new System.Windows.Forms.Label();
+            this.lblDashFullRoomVal = new System.Windows.Forms.Label();
+            this.lblDashFullRoomTitle = new System.Windows.Forms.Label();
+            this.pnlCardFullRoomAccent = new System.Windows.Forms.Panel();
+            this.pnlCardRev = new System.Windows.Forms.Panel();
+            this.lblDashRevSub = new System.Windows.Forms.Label();
+            this.lblDashRevVal = new System.Windows.Forms.Label();
+            this.lblDashRevTitle = new System.Windows.Forms.Label();
+            this.pnlCardRevAccent = new System.Windows.Forms.Panel();
+            this.lblDashWarning = new System.Windows.Forms.Label();
+            this.pnlTopNav.SuspendLayout();
+            this.pnlPageDashboard.SuspendLayout();
+            this.tlpCharts.SuspendLayout();
+            this.pnlDashRoomBox.SuspendLayout();
+            this.tlpProgress.SuspendLayout();
+            this.pnlPbRow1.SuspendLayout();
+            this.pnlPbHdr1.SuspendLayout();
+            this.pnlPbRow2.SuspendLayout();
+            this.pnlPbHdr2.SuspendLayout();
+            this.pnlPbRow3.SuspendLayout();
+            this.pnlPbHdr3.SuspendLayout();
+            this.pnlPbRow4.SuspendLayout();
+            this.pnlPbHdr4.SuspendLayout();
+            this.pnlDashMonthBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDashRevMonth)).BeginInit();
+            this.pnlMonthHeader.SuspendLayout();
+            this.pnlDashQuarterBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDashRevQuarter)).BeginInit();
+            this.pnlQuarterHeader.SuspendLayout();
+            this.tlpCards.SuspendLayout();
+            this.pnlCardSV.SuspendLayout();
+            this.pnlCardRoom.SuspendLayout();
+            this.pnlCardEmptyBed.SuspendLayout();
+            this.pnlCardFullRoom.SuspendLayout();
+            this.pnlCardRev.SuspendLayout();
             this.SuspendLayout();
-            this.BackColor = Color.FromArgb(243, 244, 246);
-            this.Font = new Font("Segoe UI", 9F);
-            this.Name = "UCThongKe";
-            this.Size = new Size(1060, 740);
-            this.Padding = new Padding(14, 10, 14, 12);
-
-            BuildTopNavBar();
-            BuildPageDashboard();
-            BuildPagePhong();
-            BuildPageDoanhThu();
-            BuildPageCongNo();
-
+            // 
+            // pnlTopNav
+            // 
+            this.pnlTopNav.BackColor = System.Drawing.Color.Transparent;
+            this.pnlTopNav.Controls.Add(this.btnRefreshAll);
+            this.pnlTopNav.Controls.Add(this.lblDashHeader);
+            this.pnlTopNav.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTopNav.Location = new System.Drawing.Point(14, 10);
+            this.pnlTopNav.Name = "pnlTopNav";
+            this.pnlTopNav.Padding = new System.Windows.Forms.Padding(0, 2, 0, 6);
+            this.pnlTopNav.Size = new System.Drawing.Size(1032, 44);
+            this.pnlTopNav.TabIndex = 1;
+            this.pnlTopNav.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTopNav_Paint);
+            // 
+            // btnRefreshAll
+            // 
+            this.btnRefreshAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnRefreshAll.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRefreshAll.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnRefreshAll.FlatAppearance.BorderSize = 0;
+            this.btnRefreshAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRefreshAll.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRefreshAll.ForeColor = System.Drawing.Color.White;
+            this.btnRefreshAll.Location = new System.Drawing.Point(892, 2);
+            this.btnRefreshAll.Name = "btnRefreshAll";
+            this.btnRefreshAll.Size = new System.Drawing.Size(140, 36);
+            this.btnRefreshAll.TabIndex = 0;
+            this.btnRefreshAll.Text = "↻ Làm mới dữ liệu";
+            this.btnRefreshAll.UseVisualStyleBackColor = false;
+            this.btnRefreshAll.Click += new System.EventHandler(this.btnRefreshAll_Click);
+            // 
+            // lblDashHeader
+            // 
+            this.lblDashHeader.AutoSize = true;
+            this.lblDashHeader.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblDashHeader.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold);
+            this.lblDashHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashHeader.Location = new System.Drawing.Point(0, 2);
+            this.lblDashHeader.Name = "lblDashHeader";
+            this.lblDashHeader.Size = new System.Drawing.Size(269, 20);
+            this.lblDashHeader.TabIndex = 1;
+            this.lblDashHeader.Text = "TỔNG QUAN DASHBOARD THỐNG KÊ";
+            this.lblDashHeader.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // pnlPageDashboard
+            // 
+            this.pnlPageDashboard.BackColor = System.Drawing.Color.Transparent;
+            this.pnlPageDashboard.Controls.Add(this.tlpCharts);
+            this.pnlPageDashboard.Controls.Add(this.tlpCards);
+            this.pnlPageDashboard.Controls.Add(this.lblDashWarning);
+            this.pnlPageDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPageDashboard.Location = new System.Drawing.Point(14, 54);
+            this.pnlPageDashboard.Name = "pnlPageDashboard";
+            this.pnlPageDashboard.Size = new System.Drawing.Size(1032, 674);
+            this.pnlPageDashboard.TabIndex = 0;
+            // 
+            // tlpCharts
+            // 
+            this.tlpCharts.ColumnCount = 3;
+            this.tlpCharts.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 32F));
+            this.tlpCharts.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 34F));
+            this.tlpCharts.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 34F));
+            this.tlpCharts.Controls.Add(this.pnlDashRoomBox, 0, 0);
+            this.tlpCharts.Controls.Add(this.pnlDashMonthBox, 1, 0);
+            this.tlpCharts.Controls.Add(this.pnlDashQuarterBox, 2, 0);
+            this.tlpCharts.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpCharts.Location = new System.Drawing.Point(0, 110);
+            this.tlpCharts.Name = "tlpCharts";
+            this.tlpCharts.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
+            this.tlpCharts.RowCount = 1;
+            this.tlpCharts.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpCharts.Size = new System.Drawing.Size(1032, 564);
+            this.tlpCharts.TabIndex = 0;
+            // 
+            // pnlDashRoomBox
+            // 
+            this.pnlDashRoomBox.BackColor = System.Drawing.Color.White;
+            this.pnlDashRoomBox.Controls.Add(this.tlpProgress);
+            this.pnlDashRoomBox.Controls.Add(this.lblDashOccupancyInfo);
+            this.pnlDashRoomBox.Controls.Add(this.lblDashRoomTitle);
+            this.pnlDashRoomBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDashRoomBox.Location = new System.Drawing.Point(0, 6);
+            this.pnlDashRoomBox.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.pnlDashRoomBox.Name = "pnlDashRoomBox";
+            this.pnlDashRoomBox.Size = new System.Drawing.Size(324, 558);
+            this.pnlDashRoomBox.TabIndex = 0;
+            // 
+            // tlpProgress
+            // 
+            this.tlpProgress.ColumnCount = 1;
+            this.tlpProgress.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpProgress.Controls.Add(this.pnlPbRow1, 0, 0);
+            this.tlpProgress.Controls.Add(this.pnlPbRow2, 0, 1);
+            this.tlpProgress.Controls.Add(this.pnlPbRow3, 0, 2);
+            this.tlpProgress.Controls.Add(this.pnlPbRow4, 0, 3);
+            this.tlpProgress.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpProgress.Location = new System.Drawing.Point(0, 30);
+            this.tlpProgress.Name = "tlpProgress";
+            this.tlpProgress.Padding = new System.Windows.Forms.Padding(12, 2, 12, 4);
+            this.tlpProgress.RowCount = 5;
+            this.tlpProgress.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.tlpProgress.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.tlpProgress.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.tlpProgress.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.tlpProgress.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpProgress.Size = new System.Drawing.Size(324, 502);
+            this.tlpProgress.TabIndex = 0;
+            // 
+            // pnlPbRow1
+            // 
+            this.pnlPbRow1.Controls.Add(this.pbTyLeLapDay);
+            this.pnlPbRow1.Controls.Add(this.pnlPbHdr1);
+            this.pnlPbRow1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPbRow1.Location = new System.Drawing.Point(12, 4);
+            this.pnlPbRow1.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.pnlPbRow1.Name = "pnlPbRow1";
+            this.pnlPbRow1.Size = new System.Drawing.Size(300, 48);
+            this.pnlPbRow1.TabIndex = 0;
+            // 
+            // pbTyLeLapDay
+            // 
+            this.pbTyLeLapDay.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pbTyLeLapDay.Location = new System.Drawing.Point(0, 32);
+            this.pbTyLeLapDay.Name = "pbTyLeLapDay";
+            this.pbTyLeLapDay.Size = new System.Drawing.Size(300, 16);
+            this.pbTyLeLapDay.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.pbTyLeLapDay.TabIndex = 0;
+            // 
+            // pnlPbHdr1
+            // 
+            this.pnlPbHdr1.Controls.Add(this.lblPbLapDayVal);
+            this.pnlPbHdr1.Controls.Add(this.lblPbLapDayTitle);
+            this.pnlPbHdr1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPbHdr1.Location = new System.Drawing.Point(0, 0);
+            this.pnlPbHdr1.Name = "pnlPbHdr1";
+            this.pnlPbHdr1.Size = new System.Drawing.Size(300, 18);
+            this.pnlPbHdr1.TabIndex = 1;
+            // 
+            // lblPbLapDayVal
+            // 
+            this.lblPbLapDayVal.AutoSize = true;
+            this.lblPbLapDayVal.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblPbLapDayVal.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPbLapDayVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblPbLapDayVal.Location = new System.Drawing.Point(276, 0);
+            this.lblPbLapDayVal.Name = "lblPbLapDayVal";
+            this.lblPbLapDayVal.Size = new System.Drawing.Size(24, 15);
+            this.lblPbLapDayVal.TabIndex = 0;
+            this.lblPbLapDayVal.Text = "0%";
+            // 
+            // lblPbLapDayTitle
+            // 
+            this.lblPbLapDayTitle.AutoSize = true;
+            this.lblPbLapDayTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblPbLapDayTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblPbLapDayTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.lblPbLapDayTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblPbLapDayTitle.Name = "lblPbLapDayTitle";
+            this.lblPbLapDayTitle.Size = new System.Drawing.Size(114, 15);
+            this.lblPbLapDayTitle.TabIndex = 1;
+            this.lblPbLapDayTitle.Text = "Tỷ lệ lấp đầy giường";
+            // 
+            // pnlPbRow2
+            // 
+            this.pnlPbRow2.Controls.Add(this.pbPhongDaDay);
+            this.pnlPbRow2.Controls.Add(this.pnlPbHdr2);
+            this.pnlPbRow2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPbRow2.Location = new System.Drawing.Point(12, 56);
+            this.pnlPbRow2.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.pnlPbRow2.Name = "pnlPbRow2";
+            this.pnlPbRow2.Size = new System.Drawing.Size(300, 48);
+            this.pnlPbRow2.TabIndex = 1;
+            // 
+            // pbPhongDaDay
+            // 
+            this.pbPhongDaDay.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pbPhongDaDay.Location = new System.Drawing.Point(0, 32);
+            this.pbPhongDaDay.Name = "pbPhongDaDay";
+            this.pbPhongDaDay.Size = new System.Drawing.Size(300, 16);
+            this.pbPhongDaDay.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.pbPhongDaDay.TabIndex = 0;
+            // 
+            // pnlPbHdr2
+            // 
+            this.pnlPbHdr2.Controls.Add(this.lblPbPhongDaDayVal);
+            this.pnlPbHdr2.Controls.Add(this.lblPbPhongDaDayTitle);
+            this.pnlPbHdr2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPbHdr2.Location = new System.Drawing.Point(0, 0);
+            this.pnlPbHdr2.Name = "pnlPbHdr2";
+            this.pnlPbHdr2.Size = new System.Drawing.Size(300, 18);
+            this.pnlPbHdr2.TabIndex = 1;
+            // 
+            // lblPbPhongDaDayVal
+            // 
+            this.lblPbPhongDaDayVal.AutoSize = true;
+            this.lblPbPhongDaDayVal.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblPbPhongDaDayVal.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPbPhongDaDayVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblPbPhongDaDayVal.Location = new System.Drawing.Point(276, 0);
+            this.lblPbPhongDaDayVal.Name = "lblPbPhongDaDayVal";
+            this.lblPbPhongDaDayVal.Size = new System.Drawing.Size(24, 15);
+            this.lblPbPhongDaDayVal.TabIndex = 0;
+            this.lblPbPhongDaDayVal.Text = "0%";
+            // 
+            // lblPbPhongDaDayTitle
+            // 
+            this.lblPbPhongDaDayTitle.AutoSize = true;
+            this.lblPbPhongDaDayTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblPbPhongDaDayTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblPbPhongDaDayTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.lblPbPhongDaDayTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblPbPhongDaDayTitle.Name = "lblPbPhongDaDayTitle";
+            this.lblPbPhongDaDayTitle.Size = new System.Drawing.Size(80, 15);
+            this.lblPbPhongDaDayTitle.TabIndex = 1;
+            this.lblPbPhongDaDayTitle.Text = "Phòng đã đầy";
+            // 
+            // pnlPbRow3
+            // 
+            this.pnlPbRow3.Controls.Add(this.pbPhongConCho);
+            this.pnlPbRow3.Controls.Add(this.pnlPbHdr3);
+            this.pnlPbRow3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPbRow3.Location = new System.Drawing.Point(12, 108);
+            this.pnlPbRow3.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.pnlPbRow3.Name = "pnlPbRow3";
+            this.pnlPbRow3.Size = new System.Drawing.Size(300, 48);
+            this.pnlPbRow3.TabIndex = 2;
+            // 
+            // pbPhongConCho
+            // 
+            this.pbPhongConCho.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pbPhongConCho.Location = new System.Drawing.Point(0, 32);
+            this.pbPhongConCho.Name = "pbPhongConCho";
+            this.pbPhongConCho.Size = new System.Drawing.Size(300, 16);
+            this.pbPhongConCho.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.pbPhongConCho.TabIndex = 0;
+            // 
+            // pnlPbHdr3
+            // 
+            this.pnlPbHdr3.Controls.Add(this.lblPbPhongConChoVal);
+            this.pnlPbHdr3.Controls.Add(this.lblPbPhongConChoTitle);
+            this.pnlPbHdr3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPbHdr3.Location = new System.Drawing.Point(0, 0);
+            this.pnlPbHdr3.Name = "pnlPbHdr3";
+            this.pnlPbHdr3.Size = new System.Drawing.Size(300, 18);
+            this.pnlPbHdr3.TabIndex = 1;
+            // 
+            // lblPbPhongConChoVal
+            // 
+            this.lblPbPhongConChoVal.AutoSize = true;
+            this.lblPbPhongConChoVal.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblPbPhongConChoVal.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPbPhongConChoVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblPbPhongConChoVal.Location = new System.Drawing.Point(276, 0);
+            this.lblPbPhongConChoVal.Name = "lblPbPhongConChoVal";
+            this.lblPbPhongConChoVal.Size = new System.Drawing.Size(24, 15);
+            this.lblPbPhongConChoVal.TabIndex = 0;
+            this.lblPbPhongConChoVal.Text = "0%";
+            // 
+            // lblPbPhongConChoTitle
+            // 
+            this.lblPbPhongConChoTitle.AutoSize = true;
+            this.lblPbPhongConChoTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblPbPhongConChoTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblPbPhongConChoTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.lblPbPhongConChoTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblPbPhongConChoTitle.Name = "lblPbPhongConChoTitle";
+            this.lblPbPhongConChoTitle.Size = new System.Drawing.Size(88, 15);
+            this.lblPbPhongConChoTitle.TabIndex = 1;
+            this.lblPbPhongConChoTitle.Text = "Phòng còn chỗ";
+            // 
+            // pnlPbRow4
+            // 
+            this.pnlPbRow4.Controls.Add(this.pbPhongTrong);
+            this.pnlPbRow4.Controls.Add(this.pnlPbHdr4);
+            this.pnlPbRow4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPbRow4.Location = new System.Drawing.Point(12, 160);
+            this.pnlPbRow4.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.pnlPbRow4.Name = "pnlPbRow4";
+            this.pnlPbRow4.Size = new System.Drawing.Size(300, 48);
+            this.pnlPbRow4.TabIndex = 3;
+            // 
+            // pbPhongTrong
+            // 
+            this.pbPhongTrong.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pbPhongTrong.Location = new System.Drawing.Point(0, 32);
+            this.pbPhongTrong.Name = "pbPhongTrong";
+            this.pbPhongTrong.Size = new System.Drawing.Size(300, 16);
+            this.pbPhongTrong.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.pbPhongTrong.TabIndex = 0;
+            // 
+            // pnlPbHdr4
+            // 
+            this.pnlPbHdr4.Controls.Add(this.lblPbPhongTrongVal);
+            this.pnlPbHdr4.Controls.Add(this.lblPbPhongTrongTitle);
+            this.pnlPbHdr4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPbHdr4.Location = new System.Drawing.Point(0, 0);
+            this.pnlPbHdr4.Name = "pnlPbHdr4";
+            this.pnlPbHdr4.Size = new System.Drawing.Size(300, 18);
+            this.pnlPbHdr4.TabIndex = 1;
+            // 
+            // lblPbPhongTrongVal
+            // 
+            this.lblPbPhongTrongVal.AutoSize = true;
+            this.lblPbPhongTrongVal.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblPbPhongTrongVal.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPbPhongTrongVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblPbPhongTrongVal.Location = new System.Drawing.Point(276, 0);
+            this.lblPbPhongTrongVal.Name = "lblPbPhongTrongVal";
+            this.lblPbPhongTrongVal.Size = new System.Drawing.Size(24, 15);
+            this.lblPbPhongTrongVal.TabIndex = 0;
+            this.lblPbPhongTrongVal.Text = "0%";
+            // 
+            // lblPbPhongTrongTitle
+            // 
+            this.lblPbPhongTrongTitle.AutoSize = true;
+            this.lblPbPhongTrongTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblPbPhongTrongTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblPbPhongTrongTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.lblPbPhongTrongTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblPbPhongTrongTitle.Name = "lblPbPhongTrongTitle";
+            this.lblPbPhongTrongTitle.Size = new System.Drawing.Size(74, 15);
+            this.lblPbPhongTrongTitle.TabIndex = 1;
+            this.lblPbPhongTrongTitle.Text = "Phòng trống";
+            // 
+            // lblDashOccupancyInfo
+            // 
+            this.lblDashOccupancyInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.lblDashOccupancyInfo.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblDashOccupancyInfo.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblDashOccupancyInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblDashOccupancyInfo.Location = new System.Drawing.Point(0, 532);
+            this.lblDashOccupancyInfo.Name = "lblDashOccupancyInfo";
+            this.lblDashOccupancyInfo.Size = new System.Drawing.Size(324, 26);
+            this.lblDashOccupancyInfo.TabIndex = 1;
+            this.lblDashOccupancyInfo.Text = "Tỷ lệ lấp đầy: 0%";
+            this.lblDashOccupancyInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblDashRoomTitle
+            // 
+            this.lblDashRoomTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblDashRoomTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F, System.Drawing.FontStyle.Bold);
+            this.lblDashRoomTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblDashRoomTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblDashRoomTitle.Name = "lblDashRoomTitle";
+            this.lblDashRoomTitle.Padding = new System.Windows.Forms.Padding(12, 6, 12, 0);
+            this.lblDashRoomTitle.Size = new System.Drawing.Size(324, 30);
+            this.lblDashRoomTitle.TabIndex = 2;
+            this.lblDashRoomTitle.Text = "TÌNH TRẠNG PHÒNG & LẤP ĐẦY";
+            this.lblDashRoomTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // pnlDashMonthBox
+            // 
+            this.pnlDashMonthBox.BackColor = System.Drawing.Color.White;
+            this.pnlDashMonthBox.Controls.Add(this.dgvDashRevMonth);
+            this.pnlDashMonthBox.Controls.Add(this.pnlMonthHeader);
+            this.pnlDashMonthBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDashMonthBox.Location = new System.Drawing.Point(333, 6);
+            this.pnlDashMonthBox.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlDashMonthBox.Name = "pnlDashMonthBox";
+            this.pnlDashMonthBox.Padding = new System.Windows.Forms.Padding(8, 6, 8, 8);
+            this.pnlDashMonthBox.Size = new System.Drawing.Size(344, 558);
+            this.pnlDashMonthBox.TabIndex = 1;
+            // 
+            // dgvDashRevMonth
+            // 
+            this.dgvDashRevMonth.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDashRevMonth.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvDashRevMonth.Location = new System.Drawing.Point(8, 38);
+            this.dgvDashRevMonth.Name = "dgvDashRevMonth";
+            this.dgvDashRevMonth.Size = new System.Drawing.Size(328, 512);
+            this.dgvDashRevMonth.TabIndex = 0;
+            // 
+            // pnlMonthHeader
+            // 
+            this.pnlMonthHeader.BackColor = System.Drawing.Color.White;
+            this.pnlMonthHeader.Controls.Add(this.cboDashYear);
+            this.pnlMonthHeader.Controls.Add(this.lblMonthTitle);
+            this.pnlMonthHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlMonthHeader.Location = new System.Drawing.Point(8, 6);
+            this.pnlMonthHeader.Name = "pnlMonthHeader";
+            this.pnlMonthHeader.Size = new System.Drawing.Size(328, 32);
+            this.pnlMonthHeader.TabIndex = 1;
+            // 
+            // cboDashYear
+            // 
+            this.cboDashYear.Dock = System.Windows.Forms.DockStyle.Right;
+            this.cboDashYear.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDashYear.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.cboDashYear.FormattingEnabled = true;
+            this.cboDashYear.Location = new System.Drawing.Point(250, 0);
+            this.cboDashYear.Name = "cboDashYear";
+            this.cboDashYear.Size = new System.Drawing.Size(78, 21);
+            this.cboDashYear.TabIndex = 0;
+            this.cboDashYear.SelectedIndexChanged += new System.EventHandler(this.cboDashYear_SelectedIndexChanged);
+            // 
+            // lblMonthTitle
+            // 
+            this.lblMonthTitle.AutoSize = true;
+            this.lblMonthTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblMonthTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.lblMonthTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblMonthTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblMonthTitle.Name = "lblMonthTitle";
+            this.lblMonthTitle.Size = new System.Drawing.Size(217, 15);
+            this.lblMonthTitle.TabIndex = 1;
+            this.lblMonthTitle.Text = "THỐNG KÊ DOANH THU THEO THÁNG";
+            this.lblMonthTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // pnlDashQuarterBox
+            // 
+            this.pnlDashQuarterBox.BackColor = System.Drawing.Color.White;
+            this.pnlDashQuarterBox.Controls.Add(this.dgvDashRevQuarter);
+            this.pnlDashQuarterBox.Controls.Add(this.pnlQuarterHeader);
+            this.pnlDashQuarterBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDashQuarterBox.Location = new System.Drawing.Point(686, 6);
+            this.pnlDashQuarterBox.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.pnlDashQuarterBox.Name = "pnlDashQuarterBox";
+            this.pnlDashQuarterBox.Padding = new System.Windows.Forms.Padding(8, 6, 8, 8);
+            this.pnlDashQuarterBox.Size = new System.Drawing.Size(346, 558);
+            this.pnlDashQuarterBox.TabIndex = 2;
+            // 
+            // dgvDashRevQuarter
+            // 
+            this.dgvDashRevQuarter.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDashRevQuarter.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvDashRevQuarter.Location = new System.Drawing.Point(8, 38);
+            this.dgvDashRevQuarter.Name = "dgvDashRevQuarter";
+            this.dgvDashRevQuarter.Size = new System.Drawing.Size(330, 512);
+            this.dgvDashRevQuarter.TabIndex = 0;
+            // 
+            // pnlQuarterHeader
+            // 
+            this.pnlQuarterHeader.BackColor = System.Drawing.Color.White;
+            this.pnlQuarterHeader.Controls.Add(this.lblQuarterTitle);
+            this.pnlQuarterHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlQuarterHeader.Location = new System.Drawing.Point(8, 6);
+            this.pnlQuarterHeader.Name = "pnlQuarterHeader";
+            this.pnlQuarterHeader.Size = new System.Drawing.Size(330, 32);
+            this.pnlQuarterHeader.TabIndex = 1;
+            // 
+            // lblQuarterTitle
+            // 
+            this.lblQuarterTitle.AutoSize = true;
+            this.lblQuarterTitle.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblQuarterTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.lblQuarterTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblQuarterTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblQuarterTitle.Name = "lblQuarterTitle";
+            this.lblQuarterTitle.Size = new System.Drawing.Size(200, 15);
+            this.lblQuarterTitle.TabIndex = 0;
+            this.lblQuarterTitle.Text = "THỐNG KÊ DOANH THU THEO QUÝ";
+            this.lblQuarterTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // tlpCards
+            // 
+            this.tlpCards.ColumnCount = 5;
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.Controls.Add(this.pnlCardSV, 0, 0);
+            this.tlpCards.Controls.Add(this.pnlCardRoom, 1, 0);
+            this.tlpCards.Controls.Add(this.pnlCardEmptyBed, 2, 0);
+            this.tlpCards.Controls.Add(this.pnlCardFullRoom, 3, 0);
+            this.tlpCards.Controls.Add(this.pnlCardRev, 4, 0);
+            this.tlpCards.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpCards.Location = new System.Drawing.Point(0, 28);
+            this.tlpCards.Name = "tlpCards";
+            this.tlpCards.Padding = new System.Windows.Forms.Padding(0, 2, 0, 6);
+            this.tlpCards.RowCount = 1;
+            this.tlpCards.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpCards.Size = new System.Drawing.Size(1032, 82);
+            this.tlpCards.TabIndex = 1;
+            // 
+            // pnlCardSV
+            // 
+            this.pnlCardSV.BackColor = System.Drawing.Color.White;
+            this.pnlCardSV.Controls.Add(this.lblDashSVSub);
+            this.pnlCardSV.Controls.Add(this.lblDashSVVal);
+            this.pnlCardSV.Controls.Add(this.lblDashSVTitle);
+            this.pnlCardSV.Controls.Add(this.pnlCardSVAccent);
+            this.pnlCardSV.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCardSV.Location = new System.Drawing.Point(3, 2);
+            this.pnlCardSV.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlCardSV.Name = "pnlCardSV";
+            this.pnlCardSV.Size = new System.Drawing.Size(200, 74);
+            this.pnlCardSV.TabIndex = 0;
+            // 
+            // lblDashSVSub
+            // 
+            this.lblDashSVSub.AutoSize = true;
+            this.lblDashSVSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblDashSVSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashSVSub.Location = new System.Drawing.Point(10, 52);
+            this.lblDashSVSub.Name = "lblDashSVSub";
+            this.lblDashSVSub.Size = new System.Drawing.Size(0, 12);
+            this.lblDashSVSub.TabIndex = 0;
+            // 
+            // lblDashSVVal
+            // 
+            this.lblDashSVVal.AutoSize = true;
+            this.lblDashSVVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashSVVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashSVVal.Location = new System.Drawing.Point(10, 23);
+            this.lblDashSVVal.Name = "lblDashSVVal";
+            this.lblDashSVVal.Size = new System.Drawing.Size(22, 25);
+            this.lblDashSVVal.TabIndex = 1;
+            this.lblDashSVVal.Text = "0";
+            // 
+            // lblDashSVTitle
+            // 
+            this.lblDashSVTitle.AutoSize = true;
+            this.lblDashSVTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
+            this.lblDashSVTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashSVTitle.Location = new System.Drawing.Point(10, 6);
+            this.lblDashSVTitle.Name = "lblDashSVTitle";
+            this.lblDashSVTitle.Size = new System.Drawing.Size(102, 13);
+            this.lblDashSVTitle.TabIndex = 2;
+            this.lblDashSVTitle.Text = "SV ĐANG LƯU TRÚ";
+            // 
+            // pnlCardSVAccent
+            // 
+            this.pnlCardSVAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.pnlCardSVAccent.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCardSVAccent.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardSVAccent.Name = "pnlCardSVAccent";
+            this.pnlCardSVAccent.Size = new System.Drawing.Size(4, 74);
+            this.pnlCardSVAccent.TabIndex = 3;
+            // 
+            // pnlCardRoom
+            // 
+            this.pnlCardRoom.BackColor = System.Drawing.Color.White;
+            this.pnlCardRoom.Controls.Add(this.lblDashRoomSub);
+            this.pnlCardRoom.Controls.Add(this.lblDashRoomVal);
+            this.pnlCardRoom.Controls.Add(this.lblDashRoomCardTitle);
+            this.pnlCardRoom.Controls.Add(this.pnlCardRoomAccent);
+            this.pnlCardRoom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCardRoom.Location = new System.Drawing.Point(209, 2);
+            this.pnlCardRoom.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlCardRoom.Name = "pnlCardRoom";
+            this.pnlCardRoom.Size = new System.Drawing.Size(200, 74);
+            this.pnlCardRoom.TabIndex = 1;
+            // 
+            // lblDashRoomSub
+            // 
+            this.lblDashRoomSub.AutoSize = true;
+            this.lblDashRoomSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblDashRoomSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashRoomSub.Location = new System.Drawing.Point(10, 52);
+            this.lblDashRoomSub.Name = "lblDashRoomSub";
+            this.lblDashRoomSub.Size = new System.Drawing.Size(0, 12);
+            this.lblDashRoomSub.TabIndex = 0;
+            // 
+            // lblDashRoomVal
+            // 
+            this.lblDashRoomVal.AutoSize = true;
+            this.lblDashRoomVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashRoomVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashRoomVal.Location = new System.Drawing.Point(10, 23);
+            this.lblDashRoomVal.Name = "lblDashRoomVal";
+            this.lblDashRoomVal.Size = new System.Drawing.Size(22, 25);
+            this.lblDashRoomVal.TabIndex = 1;
+            this.lblDashRoomVal.Text = "0";
+            // 
+            // lblDashRoomCardTitle
+            // 
+            this.lblDashRoomCardTitle.AutoSize = true;
+            this.lblDashRoomCardTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
+            this.lblDashRoomCardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashRoomCardTitle.Location = new System.Drawing.Point(10, 6);
+            this.lblDashRoomCardTitle.Name = "lblDashRoomCardTitle";
+            this.lblDashRoomCardTitle.Size = new System.Drawing.Size(95, 13);
+            this.lblDashRoomCardTitle.TabIndex = 2;
+            this.lblDashRoomCardTitle.Text = "TỔNG SỐ PHÒNG";
+            // 
+            // pnlCardRoomAccent
+            // 
+            this.pnlCardRoomAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
+            this.pnlCardRoomAccent.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCardRoomAccent.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardRoomAccent.Name = "pnlCardRoomAccent";
+            this.pnlCardRoomAccent.Size = new System.Drawing.Size(4, 74);
+            this.pnlCardRoomAccent.TabIndex = 3;
+            // 
+            // pnlCardEmptyBed
+            // 
+            this.pnlCardEmptyBed.BackColor = System.Drawing.Color.White;
+            this.pnlCardEmptyBed.Controls.Add(this.lblDashEmptyBedSub);
+            this.pnlCardEmptyBed.Controls.Add(this.lblDashEmptyBedVal);
+            this.pnlCardEmptyBed.Controls.Add(this.lblDashEmptyBedTitle);
+            this.pnlCardEmptyBed.Controls.Add(this.pnlCardEmptyBedAccent);
+            this.pnlCardEmptyBed.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCardEmptyBed.Location = new System.Drawing.Point(415, 2);
+            this.pnlCardEmptyBed.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlCardEmptyBed.Name = "pnlCardEmptyBed";
+            this.pnlCardEmptyBed.Size = new System.Drawing.Size(200, 74);
+            this.pnlCardEmptyBed.TabIndex = 2;
+            // 
+            // lblDashEmptyBedSub
+            // 
+            this.lblDashEmptyBedSub.AutoSize = true;
+            this.lblDashEmptyBedSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblDashEmptyBedSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashEmptyBedSub.Location = new System.Drawing.Point(10, 52);
+            this.lblDashEmptyBedSub.Name = "lblDashEmptyBedSub";
+            this.lblDashEmptyBedSub.Size = new System.Drawing.Size(0, 12);
+            this.lblDashEmptyBedSub.TabIndex = 0;
+            // 
+            // lblDashEmptyBedVal
+            // 
+            this.lblDashEmptyBedVal.AutoSize = true;
+            this.lblDashEmptyBedVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashEmptyBedVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashEmptyBedVal.Location = new System.Drawing.Point(10, 23);
+            this.lblDashEmptyBedVal.Name = "lblDashEmptyBedVal";
+            this.lblDashEmptyBedVal.Size = new System.Drawing.Size(22, 25);
+            this.lblDashEmptyBedVal.TabIndex = 1;
+            this.lblDashEmptyBedVal.Text = "0";
+            // 
+            // lblDashEmptyBedTitle
+            // 
+            this.lblDashEmptyBedTitle.AutoSize = true;
+            this.lblDashEmptyBedTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
+            this.lblDashEmptyBedTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashEmptyBedTitle.Location = new System.Drawing.Point(10, 6);
+            this.lblDashEmptyBedTitle.Name = "lblDashEmptyBedTitle";
+            this.lblDashEmptyBedTitle.Size = new System.Drawing.Size(107, 13);
+            this.lblDashEmptyBedTitle.TabIndex = 2;
+            this.lblDashEmptyBedTitle.Text = "SỐ GIƯỜNG TRỐNG";
+            // 
+            // pnlCardEmptyBedAccent
+            // 
+            this.pnlCardEmptyBedAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(185)))), ((int)(((byte)(129)))));
+            this.pnlCardEmptyBedAccent.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCardEmptyBedAccent.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardEmptyBedAccent.Name = "pnlCardEmptyBedAccent";
+            this.pnlCardEmptyBedAccent.Size = new System.Drawing.Size(4, 74);
+            this.pnlCardEmptyBedAccent.TabIndex = 3;
+            // 
+            // pnlCardFullRoom
+            // 
+            this.pnlCardFullRoom.BackColor = System.Drawing.Color.White;
+            this.pnlCardFullRoom.Controls.Add(this.lblDashFullRoomSub);
+            this.pnlCardFullRoom.Controls.Add(this.lblDashFullRoomVal);
+            this.pnlCardFullRoom.Controls.Add(this.lblDashFullRoomTitle);
+            this.pnlCardFullRoom.Controls.Add(this.pnlCardFullRoomAccent);
+            this.pnlCardFullRoom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCardFullRoom.Location = new System.Drawing.Point(621, 2);
+            this.pnlCardFullRoom.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlCardFullRoom.Name = "pnlCardFullRoom";
+            this.pnlCardFullRoom.Size = new System.Drawing.Size(200, 74);
+            this.pnlCardFullRoom.TabIndex = 3;
+            // 
+            // lblDashFullRoomSub
+            // 
+            this.lblDashFullRoomSub.AutoSize = true;
+            this.lblDashFullRoomSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblDashFullRoomSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashFullRoomSub.Location = new System.Drawing.Point(10, 52);
+            this.lblDashFullRoomSub.Name = "lblDashFullRoomSub";
+            this.lblDashFullRoomSub.Size = new System.Drawing.Size(0, 12);
+            this.lblDashFullRoomSub.TabIndex = 0;
+            // 
+            // lblDashFullRoomVal
+            // 
+            this.lblDashFullRoomVal.AutoSize = true;
+            this.lblDashFullRoomVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashFullRoomVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashFullRoomVal.Location = new System.Drawing.Point(10, 23);
+            this.lblDashFullRoomVal.Name = "lblDashFullRoomVal";
+            this.lblDashFullRoomVal.Size = new System.Drawing.Size(22, 25);
+            this.lblDashFullRoomVal.TabIndex = 1;
+            this.lblDashFullRoomVal.Text = "0";
+            // 
+            // lblDashFullRoomTitle
+            // 
+            this.lblDashFullRoomTitle.AutoSize = true;
+            this.lblDashFullRoomTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
+            this.lblDashFullRoomTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashFullRoomTitle.Location = new System.Drawing.Point(10, 6);
+            this.lblDashFullRoomTitle.Name = "lblDashFullRoomTitle";
+            this.lblDashFullRoomTitle.Size = new System.Drawing.Size(87, 13);
+            this.lblDashFullRoomTitle.TabIndex = 2;
+            this.lblDashFullRoomTitle.Text = "PHÒNG ĐÃ ĐẦY";
+            // 
+            // pnlCardFullRoomAccent
+            // 
+            this.pnlCardFullRoomAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(92)))), ((int)(((byte)(246)))));
+            this.pnlCardFullRoomAccent.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCardFullRoomAccent.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardFullRoomAccent.Name = "pnlCardFullRoomAccent";
+            this.pnlCardFullRoomAccent.Size = new System.Drawing.Size(4, 74);
+            this.pnlCardFullRoomAccent.TabIndex = 3;
+            // 
+            // pnlCardRev
+            // 
+            this.pnlCardRev.BackColor = System.Drawing.Color.White;
+            this.pnlCardRev.Controls.Add(this.lblDashRevSub);
+            this.pnlCardRev.Controls.Add(this.lblDashRevVal);
+            this.pnlCardRev.Controls.Add(this.lblDashRevTitle);
+            this.pnlCardRev.Controls.Add(this.pnlCardRevAccent);
+            this.pnlCardRev.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCardRev.Location = new System.Drawing.Point(827, 2);
+            this.pnlCardRev.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.pnlCardRev.Name = "pnlCardRev";
+            this.pnlCardRev.Size = new System.Drawing.Size(202, 74);
+            this.pnlCardRev.TabIndex = 4;
+            // 
+            // lblDashRevSub
+            // 
+            this.lblDashRevSub.AutoSize = true;
+            this.lblDashRevSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblDashRevSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashRevSub.Location = new System.Drawing.Point(10, 52);
+            this.lblDashRevSub.Name = "lblDashRevSub";
+            this.lblDashRevSub.Size = new System.Drawing.Size(0, 12);
+            this.lblDashRevSub.TabIndex = 0;
+            // 
+            // lblDashRevVal
+            // 
+            this.lblDashRevVal.AutoSize = true;
+            this.lblDashRevVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashRevVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblDashRevVal.Location = new System.Drawing.Point(10, 23);
+            this.lblDashRevVal.Name = "lblDashRevVal";
+            this.lblDashRevVal.Size = new System.Drawing.Size(22, 25);
+            this.lblDashRevVal.TabIndex = 1;
+            this.lblDashRevVal.Text = "0";
+            // 
+            // lblDashRevTitle
+            // 
+            this.lblDashRevTitle.AutoSize = true;
+            this.lblDashRevTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
+            this.lblDashRevTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDashRevTitle.Location = new System.Drawing.Point(10, 6);
+            this.lblDashRevTitle.Name = "lblDashRevTitle";
+            this.lblDashRevTitle.Size = new System.Drawing.Size(104, 13);
+            this.lblDashRevTitle.TabIndex = 2;
+            this.lblDashRevTitle.Text = "TỔNG DOANH THU";
+            // 
+            // pnlCardRevAccent
+            // 
+            this.pnlCardRevAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.pnlCardRevAccent.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCardRevAccent.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardRevAccent.Name = "pnlCardRevAccent";
+            this.pnlCardRevAccent.Size = new System.Drawing.Size(4, 74);
+            this.pnlCardRevAccent.TabIndex = 3;
+            // 
+            // lblDashWarning
+            // 
+            this.lblDashWarning.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(243)))), ((int)(((byte)(199)))));
+            this.lblDashWarning.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblDashWarning.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblDashWarning.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(64)))), ((int)(((byte)(14)))));
+            this.lblDashWarning.Location = new System.Drawing.Point(0, 0);
+            this.lblDashWarning.Name = "lblDashWarning";
+            this.lblDashWarning.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.lblDashWarning.Size = new System.Drawing.Size(1032, 28);
+            this.lblDashWarning.TabIndex = 2;
+            this.lblDashWarning.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblDashWarning.Visible = false;
+            // 
+            // UCThongKe
+            // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.Controls.Add(this.pnlPageDashboard);
-            this.Controls.Add(this.pnlPagePhong);
-            this.Controls.Add(this.pnlPageDoanhThu);
-            this.Controls.Add(this.pnlPageCongNo);
             this.Controls.Add(this.pnlTopNav);
-
-            this.Load += new EventHandler(this.UCThongKe_Load);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Name = "UCThongKe";
+            this.Padding = new System.Windows.Forms.Padding(14, 10, 14, 12);
+            this.Size = new System.Drawing.Size(1060, 740);
+            this.Load += new System.EventHandler(this.UCThongKe_Load);
+            this.pnlTopNav.ResumeLayout(false);
+            this.pnlTopNav.PerformLayout();
+            this.pnlPageDashboard.ResumeLayout(false);
+            this.tlpCharts.ResumeLayout(false);
+            this.pnlDashRoomBox.ResumeLayout(false);
+            this.tlpProgress.ResumeLayout(false);
+            this.pnlPbRow1.ResumeLayout(false);
+            this.pnlPbHdr1.ResumeLayout(false);
+            this.pnlPbHdr1.PerformLayout();
+            this.pnlPbRow2.ResumeLayout(false);
+            this.pnlPbHdr2.ResumeLayout(false);
+            this.pnlPbHdr2.PerformLayout();
+            this.pnlPbRow3.ResumeLayout(false);
+            this.pnlPbHdr3.ResumeLayout(false);
+            this.pnlPbHdr3.PerformLayout();
+            this.pnlPbRow4.ResumeLayout(false);
+            this.pnlPbHdr4.ResumeLayout(false);
+            this.pnlPbHdr4.PerformLayout();
+            this.pnlDashMonthBox.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDashRevMonth)).EndInit();
+            this.pnlMonthHeader.ResumeLayout(false);
+            this.pnlMonthHeader.PerformLayout();
+            this.pnlDashQuarterBox.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDashRevQuarter)).EndInit();
+            this.pnlQuarterHeader.ResumeLayout(false);
+            this.pnlQuarterHeader.PerformLayout();
+            this.tlpCards.ResumeLayout(false);
+            this.pnlCardSV.ResumeLayout(false);
+            this.pnlCardSV.PerformLayout();
+            this.pnlCardRoom.ResumeLayout(false);
+            this.pnlCardRoom.PerformLayout();
+            this.pnlCardEmptyBed.ResumeLayout(false);
+            this.pnlCardEmptyBed.PerformLayout();
+            this.pnlCardFullRoom.ResumeLayout(false);
+            this.pnlCardFullRoom.PerformLayout();
+            this.pnlCardRev.ResumeLayout(false);
+            this.pnlCardRev.PerformLayout();
             this.ResumeLayout(false);
+
         }
 
-        private void BuildTopNavBar()
-        {
-            pnlTopNav = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 46,
-                BackColor = Color.Transparent,
-                Padding = new Padding(0, 2, 0, 8)
-            };
-
-            btnTabDashboard = CreateTabButton("1. Tổng quan Dashboard", 0, 185, btnTabDashboard_Click);
-            btnTabPhong = CreateTabButton("2. Thống kê Phòng", 193, 165, btnTabPhong_Click);
-            btnTabDoanhThu = CreateTabButton("3. Báo cáo Doanh thu", 366, 175, btnTabDoanhThu_Click);
-            btnTabCongNo = CreateTabButton("4. Công nợ & Xuất Excel", 549, 185, btnTabCongNo_Click);
-
-            btnRefreshAll = new Button
-            {
-                Text = "↻ Làm mới dữ liệu",
-                Size = new Size(140, 34),
-                Dock = DockStyle.Right,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(15, 23, 42),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btnRefreshAll.FlatAppearance.BorderSize = 0;
-            btnRefreshAll.Click += btnRefreshAll_Click;
-
-            pnlTopNav.Controls.Add(btnRefreshAll);
-            pnlTopNav.Controls.Add(btnTabDashboard);
-            pnlTopNav.Controls.Add(btnTabPhong);
-            pnlTopNav.Controls.Add(btnTabDoanhThu);
-            pnlTopNav.Controls.Add(btnTabCongNo);
-        }
-
-        // =====================================================================
-        // PAGE 0: DASHBOARD TỔNG QUAN (4 KHU VỰC)
-        // =====================================================================
-        private void BuildPageDashboard()
-        {
-            pnlPageDashboard = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
-
-            lblDashWarning = CreateWarningBanner();
-
-            // Khu vực 1: 7 thẻ thông tin tổng quan
-            TableLayoutPanel tlpCards = CreateCardGrid(7, 82);
-            tlpCards.Controls.Add(CreateKpiCard("SV ĐANG LƯU TRÚ", Color.FromArgb(37, 99, 235), out lblDashSVVal, out lblDashSVSub), 0, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG SỐ PHÒNG", Color.FromArgb(14, 165, 233), out lblDashRoomVal, out lblDashRoomSub), 1, 0);
-            tlpCards.Controls.Add(CreateKpiCard("SỐ GIƯỜNG TRỐNG", Color.FromArgb(16, 185, 129), out lblDashEmptyBedVal, out lblDashEmptyBedSub), 2, 0);
-            tlpCards.Controls.Add(CreateKpiCard("PHÒNG ĐÃ ĐẦY", Color.FromArgb(139, 92, 246), out lblDashFullRoomVal, out lblDashFullRoomSub), 3, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG DOANH THU", Color.FromArgb(245, 158, 11), out lblDashRevVal, out lblDashRevSub), 4, 0);
-            tlpCards.Controls.Add(CreateKpiCard("SV ĐANG NỢ PHÍ", Color.FromArgb(239, 68, 68), out lblDashDebtSVVal, out lblDashDebtSVSub), 5, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG TIỀN CÔNG NỢ", Color.FromArgb(220, 38, 38), out lblDashDebtMoneyVal, out lblDashDebtMoneySub), 6, 0);
-
-            // Khu vực 2 & 3: Thống kê phòng + Báo cáo doanh thu (nửa trên)
-            TableLayoutPanel tlpCharts = new TableLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                Height = 260,
-                ColumnCount = 3,
-                RowCount = 1,
-                Padding = new Padding(0, 6, 0, 6)
-            };
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tlpCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            // Khu vực 2: Biểu đồ phòng + thanh chỉ số giường
-            Panel pnlDashRoomBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(0, 0, 6, 0) };
-            lblDashOccupancyInfo = new Label
-            {
-                Dock = DockStyle.Bottom,
-                Height = 26,
-                BackColor = Color.FromArgb(248, 250, 252),
-                ForeColor = Color.FromArgb(30, 41, 59),
-                Font = new Font("Segoe UI Semibold", 8.25F, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleCenter,
-                Text = "Tỷ lệ lấp đầy: 0%"
-            };
-            pnlChartDashPie = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
-            pnlChartDashPie.Paint += pnlChartDashPie_Paint;
-            pnlChartDashPie.Resize += (s, e) => pnlChartDashPie.Invalidate();
-            pnlDashRoomBox.Controls.Add(pnlChartDashPie);
-            pnlDashRoomBox.Controls.Add(lblDashOccupancyInfo);
-
-            // Khu vực 3A: Biểu đồ doanh thu tháng + chọn năm
-            Panel pnlDashMonthBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(3, 0, 3, 0) };
-            cboDashYear = new ComboBox
-            {
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                Width = 82,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(pnlDashMonthBox.Width - 92, 6),
-                Font = new Font("Segoe UI", 8.5F)
-            };
-            cboDashYear.SelectedIndexChanged += cboDashYear_SelectedIndexChanged;
-            pnlChartDashMonth = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
-            pnlChartDashMonth.Paint += pnlChartDashMonth_Paint;
-            pnlChartDashMonth.Resize += (s, e) => pnlChartDashMonth.Invalidate();
-            pnlDashMonthBox.Controls.Add(cboDashYear);
-            pnlDashMonthBox.Controls.Add(pnlChartDashMonth);
-            cboDashYear.BringToFront();
-
-            // Khu vực 3B: Biểu đồ doanh thu quý
-            pnlChartDashQuarter = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(6, 0, 0, 0) };
-            pnlChartDashQuarter.Paint += pnlChartDashQuarter_Paint;
-            pnlChartDashQuarter.Resize += (s, e) => pnlChartDashQuarter.Invalidate();
-
-            tlpCharts.Controls.Add(pnlDashRoomBox, 0, 0);
-            tlpCharts.Controls.Add(pnlDashMonthBox, 1, 0);
-            tlpCharts.Controls.Add(pnlChartDashQuarter, 2, 0);
-
-            // Khu vực 4: Công nợ sinh viên (bảng + tổng hợp + nút xuất Excel)
-            Panel pnlDashDebtBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 6, 10, 8) };
-            Panel pnlDashDebtHeader = new Panel { Dock = DockStyle.Top, Height = 36, BackColor = Color.White };
-            Label lblDashDebtTitle = new Label
-            {
-                Text = "CÔNG NỢ SINH VIÊN (TOP CÁC KHOẢN NỢ CẦN THU)",
-                Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(15, 23, 42),
-                AutoSize = true,
-                Location = new Point(2, 8)
-            };
-            lblDashDebtSummary = new Label
-            {
-                Text = "Tổng SV nợ: 0",
-                Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(220, 38, 38),
-                AutoSize = true,
-                Location = new Point(350, 9)
-            };
-            btnDashExport = CreateActionButton("Xuất Excel (.xlsx)", Color.FromArgb(22, 163, 74), 140);
-            btnDashExport.Dock = DockStyle.Right;
-            btnDashExport.Click += btnDashExport_Click;
-
-            pnlDashDebtHeader.Controls.Add(btnDashExport);
-            pnlDashDebtHeader.Controls.Add(lblDashDebtTitle);
-            pnlDashDebtHeader.Controls.Add(lblDashDebtSummary);
-
-            dgvDashDebt = new DataGridView { Dock = DockStyle.Fill };
-            dgvDashDebt.CellFormatting += dgvDebt_CellFormatting;
-
-            pnlDashDebtBox.Controls.Add(dgvDashDebt);
-            pnlDashDebtBox.Controls.Add(pnlDashDebtHeader);
-
-            pnlPageDashboard.Controls.Add(pnlDashDebtBox);
-            pnlPageDashboard.Controls.Add(tlpCharts);
-            pnlPageDashboard.Controls.Add(tlpCards);
-            pnlPageDashboard.Controls.Add(lblDashWarning);
-        }
-
-        // =====================================================================
-        // PAGE 1: THỐNG KÊ TÌNH TRẠNG PHÒNG
-        // =====================================================================
-        private void BuildPagePhong()
-        {
-            pnlPagePhong = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Visible = false };
-            lblRoomWarning = CreateWarningBanner();
-
-            TableLayoutPanel tlpCards = CreateCardGrid(6, 82);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG SỐ PHÒNG", Color.FromArgb(37, 99, 235), out lblRoomTotalVal, out lblRoomTotalSub), 0, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG SỐ GIƯỜNG", Color.FromArgb(14, 165, 233), out lblRoomBedsVal, out lblRoomBedsSub), 1, 0);
-            tlpCards.Controls.Add(CreateKpiCard("GIƯỜNG ĐANG DÙNG", Color.FromArgb(16, 185, 129), out lblRoomUsedBedsVal, out lblRoomUsedBedsSub), 2, 0);
-            tlpCards.Controls.Add(CreateKpiCard("PHÒNG TRỐNG (0 SV)", Color.FromArgb(100, 116, 139), out lblRoomEmptyVal, out lblRoomEmptySub), 3, 0);
-            tlpCards.Controls.Add(CreateKpiCard("PHÒNG CÒN CHỖ", Color.FromArgb(245, 158, 11), out lblRoomAvailVal, out lblRoomAvailSub), 4, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỶ LỆ LẤP ĐẦY", Color.FromArgb(139, 92, 246), out lblRoomRateVal, out lblRoomRateSub), 5, 0);
-
-            // Thanh bộ lọc
-            Panel pnlFilter = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 46,
-                BackColor = Color.White,
-                Padding = new Padding(10, 8, 10, 8)
-            };
-            pnlFilter.Controls.Add(CreateFilterLabel("Tìm phòng:", 10, 13));
-            txtRoomSearch = new TextBox { Location = new Point(82, 10), Width = 160, Font = new Font("Segoe UI", 9F) };
-            txtRoomSearch.TextChanged += RoomFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Khu/Dãy:", 256, 13));
-            cboRoomArea = new ComboBox { Location = new Point(318, 9), Width = 140, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRoomArea.SelectedIndexChanged += RoomFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Loại phòng:", 472, 13));
-            cboRoomType = new ComboBox { Location = new Point(546, 9), Width = 135, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRoomType.SelectedIndexChanged += RoomFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Trạng thái:", 695, 13));
-            cboRoomStatus = new ComboBox { Location = new Point(765, 9), Width = 140, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRoomStatus.SelectedIndexChanged += RoomFilter_Changed;
-
-            btnRoomReset = CreateActionButton("Đặt lại", Color.FromArgb(100, 116, 139), 80);
-            btnRoomReset.Location = new Point(915, 8);
-            btnRoomReset.Height = 28;
-            btnRoomReset.Click += btnRoomReset_Click;
-
-            pnlFilter.Controls.AddRange(new Control[] { txtRoomSearch, cboRoomArea, cboRoomType, cboRoomStatus, btnRoomReset });
-
-            // Phần chính: bên trái biểu đồ tròn, bên phải bảng chi tiết phòng
-            TableLayoutPanel tlpBody = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                RowCount = 1,
-                Padding = new Padding(0, 8, 0, 0)
-            };
-            tlpBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 31F));
-            tlpBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 69F));
-            tlpBody.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            pnlChartRoomPie = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(0, 0, 8, 0) };
-            pnlChartRoomPie.Paint += pnlChartRoomPie_Paint;
-            pnlChartRoomPie.Resize += (s, e) => pnlChartRoomPie.Invalidate();
-
-            Panel pnlRoomGridBox = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 6, 10, 8) };
-            lblRoomTableTitle = new Label
-            {
-                Dock = DockStyle.Top,
-                Height = 28,
-                Text = "DANH SÁCH CHI TIẾT PHÒNG",
-                Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(15, 23, 42),
-                TextAlign = ContentAlignment.MiddleLeft
-            };
-            dgvRoom = new DataGridView { Dock = DockStyle.Fill };
-            dgvRoom.CellFormatting += dgvRoom_CellFormatting;
-            pnlRoomGridBox.Controls.Add(dgvRoom);
-            pnlRoomGridBox.Controls.Add(lblRoomTableTitle);
-
-            tlpBody.Controls.Add(pnlChartRoomPie, 0, 0);
-            tlpBody.Controls.Add(pnlRoomGridBox, 1, 0);
-
-            pnlPagePhong.Controls.Add(tlpBody);
-            pnlPagePhong.Controls.Add(pnlFilter);
-            pnlPagePhong.Controls.Add(tlpCards);
-            pnlPagePhong.Controls.Add(lblRoomWarning);
-        }
-
-        // =====================================================================
-        // PAGE 2: BÁO CÁO DOANH THU THEO THÁNG / QUÝ
-        // =====================================================================
-        private void BuildPageDoanhThu()
-        {
-            pnlPageDoanhThu = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Visible = false };
-            lblRevWarning = CreateWarningBanner();
-
-            TableLayoutPanel tlpCards = CreateCardGrid(6, 82);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG DOANH THU (ĐÃ THU)", Color.FromArgb(22, 163, 74), out lblRevTotalVal, out lblRevTotalSub), 0, 0);
-            tlpCards.Controls.Add(CreateKpiCard("DOANH THU TIỀN PHÒNG", Color.FromArgb(37, 99, 235), out lblRevRoomVal, out lblRevRoomSub), 1, 0);
-            tlpCards.Controls.Add(CreateKpiCard("DOANH THU DỊCH VỤ", Color.FromArgb(14, 165, 233), out lblRevServiceVal, out lblRevServiceSub), 2, 0);
-            tlpCards.Controls.Add(CreateKpiCard("KHOẢN THU KHÁC", Color.FromArgb(245, 158, 11), out lblRevOtherVal, out lblRevOtherSub), 3, 0);
-            tlpCards.Controls.Add(CreateKpiCard("GIAO DỊCH & TB THÁNG", Color.FromArgb(139, 92, 246), out lblRevTxVal, out lblRevTxSub), 4, 0);
-            tlpCards.Controls.Add(CreateKpiCard("CÒN PHẢI THU TRONG KỲ", Color.FromArgb(220, 38, 38), out lblRevRemainVal, out lblRevRemainSub), 5, 0);
-
-            // Bộ lọc năm & khoảng tháng
-            Panel pnlFilter = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 44,
-                BackColor = Color.White,
-                Padding = new Padding(10, 7, 10, 7)
-            };
-            pnlFilter.Controls.Add(CreateFilterLabel("Năm thống kê:", 10, 12));
-            cboRevYear = new ComboBox { Location = new Point(105, 8), Width = 100, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRevYear.SelectedIndexChanged += RevFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Từ tháng:", 225, 12));
-            cboRevFromMonth = new ComboBox { Location = new Point(290, 8), Width = 105, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRevFromMonth.SelectedIndexChanged += RevFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Đến tháng:", 415, 12));
-            cboRevToMonth = new ComboBox { Location = new Point(488, 8), Width = 105, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboRevToMonth.SelectedIndexChanged += RevFilter_Changed;
-
-            Label lblNote = new Label
-            {
-                Text = "● Doanh thu ghi nhận theo ngày thanh toán thực tế trên phiếu thu (LichSuThanhToan)",
-                Location = new Point(615, 12),
-                AutoSize = true,
-                ForeColor = Color.FromArgb(100, 116, 139),
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Italic)
-            };
-            pnlFilter.Controls.AddRange(new Control[] { cboRevYear, cboRevFromMonth, cboRevToMonth, lblNote });
-
-            // 3 biểu đồ: 12 tháng, 4 quý, phân loại nguồn thu
-            TableLayoutPanel tlpCharts = new TableLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                Height = 225,
-                ColumnCount = 3,
-                RowCount = 1,
-                Padding = new Padding(0, 6, 0, 6)
-            };
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 46F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 24F));
-            tlpCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
-            tlpCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            pnlChartRevMonth = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(0, 0, 5, 0) };
-            pnlChartRevMonth.Paint += pnlChartRevMonth_Paint;
-            pnlChartRevMonth.Resize += (s, e) => pnlChartRevMonth.Invalidate();
-
-            pnlChartRevQuarter = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(3, 0, 3, 0) };
-            pnlChartRevQuarter.Paint += pnlChartRevQuarter_Paint;
-            pnlChartRevQuarter.Resize += (s, e) => pnlChartRevQuarter.Invalidate();
-
-            pnlChartRevSource = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(5, 0, 0, 0) };
-            pnlChartRevSource.Paint += pnlChartRevSource_Paint;
-            pnlChartRevSource.Resize += (s, e) => pnlChartRevSource.Invalidate();
-
-            tlpCharts.Controls.Add(pnlChartRevMonth, 0, 0);
-            tlpCharts.Controls.Add(pnlChartRevQuarter, 1, 0);
-            tlpCharts.Controls.Add(pnlChartRevSource, 2, 0);
-
-            // 2 bảng chi tiết: theo tháng (trái) và theo quý (phải)
-            TableLayoutPanel tlpTables = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                RowCount = 1
-            };
-            tlpTables.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
-            tlpTables.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42F));
-            tlpTables.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            Panel pnlMonthTbl = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(8, 4, 8, 6), Margin = new Padding(0, 0, 5, 0) };
-            Label lblMT = new Label { Dock = DockStyle.Top, Height = 24, Text = "BẢNG DOANH THU CHI TIẾT THEO THÁNG", Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42) };
-            dgvRevMonth = new DataGridView { Dock = DockStyle.Fill };
-            pnlMonthTbl.Controls.Add(dgvRevMonth);
-            pnlMonthTbl.Controls.Add(lblMT);
-
-            Panel pnlQuarterTbl = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(8, 4, 8, 6), Margin = new Padding(5, 0, 0, 0) };
-            Label lblQT = new Label { Dock = DockStyle.Top, Height = 24, Text = "BẢNG TỔNG HỢP DOANH THU THEO QUÝ", Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42) };
-            dgvRevQuarter = new DataGridView { Dock = DockStyle.Fill };
-            pnlQuarterTbl.Controls.Add(dgvRevQuarter);
-            pnlQuarterTbl.Controls.Add(lblQT);
-
-            tlpTables.Controls.Add(pnlMonthTbl, 0, 0);
-            tlpTables.Controls.Add(pnlQuarterTbl, 1, 0);
-
-            pnlPageDoanhThu.Controls.Add(tlpTables);
-            pnlPageDoanhThu.Controls.Add(tlpCharts);
-            pnlPageDoanhThu.Controls.Add(pnlFilter);
-            pnlPageDoanhThu.Controls.Add(tlpCards);
-            pnlPageDoanhThu.Controls.Add(lblRevWarning);
-        }
-
-        // =====================================================================
-        // PAGE 3: CÔNG NỢ SINH VIÊN & XUẤT EXCEL
-        // =====================================================================
-        private void BuildPageCongNo()
-        {
-            pnlPageCongNo = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Visible = false };
-            lblDebtWarning = CreateWarningBanner();
-
-            TableLayoutPanel tlpCards = CreateCardGrid(4, 80);
-            tlpCards.Controls.Add(CreateKpiCard("SỐ SINH VIÊN CÒN NỢ", Color.FromArgb(239, 68, 68), out lblDebtCountVal, out lblDebtCountSub), 0, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG PHẢI THANH TOÁN", Color.FromArgb(37, 99, 235), out lblDebtMustPayVal, out lblDebtMustPaySub), 1, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG SỐ TIỀN CÒN NỢ", Color.FromArgb(220, 38, 38), out lblDebtRemainVal, out lblDebtRemainSub), 2, 0);
-            tlpCards.Controls.Add(CreateKpiCard("TỔNG NỢ QUÁ HẠN", Color.FromArgb(217, 119, 6), out lblDebtOverdueVal, out lblDebtOverdueSub), 3, 0);
-
-            // Thanh bộ lọc công nợ (2 dòng gọn)
-            Panel pnlFilter = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 76,
-                BackColor = Color.White,
-                Padding = new Padding(10, 6, 10, 6)
-            };
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Tìm SV:", 10, 11));
-            txtDebtSearch = new TextBox { Location = new Point(64, 8), Width = 160 };
-            txtDebtSearch.TextChanged += DebtFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Phòng:", 236, 11));
-            cboDebtRoom = new ComboBox { Location = new Point(286, 7), Width = 115, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboDebtRoom.SelectedIndexChanged += DebtFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Loại phí:", 413, 11));
-            cboDebtFeeType = new ComboBox { Location = new Point(470, 7), Width = 135, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboDebtFeeType.SelectedIndexChanged += DebtFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("TT thanh toán:", 617, 11));
-            cboDebtPayStatus = new ComboBox { Location = new Point(710, 7), Width = 150, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboDebtPayStatus.SelectedIndexChanged += DebtFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("Tình trạng hạn:", 10, 44));
-            cboDebtOverdue = new ComboBox { Location = new Point(108, 40), Width = 125, DropDownStyle = ComboBoxStyle.DropDownList };
-            cboDebtOverdue.SelectedIndexChanged += DebtFilter_Changed;
-
-            chkDebtPeriod = new CheckBox
-            {
-                Text = "Lọc theo kỳ HĐ từ:",
-                Location = new Point(248, 42),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 8.75F)
-            };
-            chkDebtPeriod.CheckedChanged += chkDebtPeriod_CheckedChanged;
-
-            dtpDebtFrom = new DateTimePicker
-            {
-                Location = new Point(382, 40),
-                Width = 90,
-                Format = DateTimePickerFormat.Custom,
-                CustomFormat = "MM/yyyy",
-                ShowUpDown = true
-            };
-            dtpDebtFrom.ValueChanged += DebtFilter_Changed;
-
-            pnlFilter.Controls.Add(CreateFilterLabel("đến:", 478, 44));
-            dtpDebtTo = new DateTimePicker
-            {
-                Location = new Point(510, 40),
-                Width = 90,
-                Format = DateTimePickerFormat.Custom,
-                CustomFormat = "MM/yyyy",
-                ShowUpDown = true
-            };
-            dtpDebtTo.ValueChanged += DebtFilter_Changed;
-
-            btnDebtReset = CreateActionButton("Đặt lại bộ lọc", Color.FromArgb(100, 116, 139), 110);
-            btnDebtReset.Location = new Point(615, 38);
-            btnDebtReset.Height = 30;
-            btnDebtReset.Click += btnDebtReset_Click;
-
-            btnDebtExport = CreateActionButton("Xuất Excel danh sách nợ (.xlsx)", Color.FromArgb(22, 163, 74), 215);
-            btnDebtExport.Location = new Point(735, 38);
-            btnDebtExport.Height = 30;
-            btnDebtExport.Click += btnDebtExport_Click;
-
-            pnlFilter.Controls.AddRange(new Control[]
-            {
-                txtDebtSearch, cboDebtRoom, cboDebtFeeType, cboDebtPayStatus,
-                cboDebtOverdue, chkDebtPeriod, dtpDebtFrom, dtpDebtTo, btnDebtReset, btnDebtExport
-            });
-
-            // 2 bảng: Tổng hợp theo sinh viên (trên) và Chi tiết từng khoản nợ của SV đang chọn (dưới)
-            TableLayoutPanel tlpGrids = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 2,
-                Padding = new Padding(0, 6, 0, 0)
-            };
-            tlpGrids.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tlpGrids.RowStyles.Add(new RowStyle(SizeType.Percent, 62F));
-            tlpGrids.RowStyles.Add(new RowStyle(SizeType.Percent, 38F));
-
-            Panel pnlMaster = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 4, 10, 6), Margin = new Padding(0, 0, 0, 4) };
-            Panel pnlMasterHeader = new Panel { Dock = DockStyle.Top, Height = 30 };
-            Label lblMasterTitle = new Label
-            {
-                Text = "DANH SÁCH TỔNG HỢP CÔNG NỢ THEO SINH VIÊN (Chọn 1 sinh viên để xem chi tiết từng khoản bên dưới)",
-                Font = new Font("Segoe UI Semibold", 9.25F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(15, 23, 42),
-                AutoSize = true,
-                Location = new Point(0, 6)
-            };
-
-            btnDebtNext = CreateActionButton("Sau ▶", Color.FromArgb(71, 85, 105), 64);
-            btnDebtNext.Dock = DockStyle.Right;
-            btnDebtNext.Click += btnDebtNext_Click;
-
-            lblDebtPageInfo = new Label
-            {
-                Text = "Trang 1/1",
-                Dock = DockStyle.Right,
-                Width = 130,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold)
-            };
-
-            btnDebtPrev = CreateActionButton("◀ Trước", Color.FromArgb(71, 85, 105), 68);
-            btnDebtPrev.Dock = DockStyle.Right;
-            btnDebtPrev.Click += btnDebtPrev_Click;
-
-            pnlMasterHeader.Controls.Add(lblMasterTitle);
-            pnlMasterHeader.Controls.Add(btnDebtPrev);
-            pnlMasterHeader.Controls.Add(lblDebtPageInfo);
-            pnlMasterHeader.Controls.Add(btnDebtNext);
-
-            dgvDebtStudents = new DataGridView { Dock = DockStyle.Fill };
-            dgvDebtStudents.SelectionChanged += dgvDebtStudents_SelectionChanged;
-            dgvDebtStudents.CellFormatting += dgvDebt_CellFormatting;
-            pnlMaster.Controls.Add(dgvDebtStudents);
-            pnlMaster.Controls.Add(pnlMasterHeader);
-
-            Panel pnlDetail = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 4, 10, 6) };
-            lblDebtDetailTitle = new Label
-            {
-                Dock = DockStyle.Top,
-                Height = 24,
-                Text = "CHI TIẾT KHOẢN NỢ CỦA SINH VIÊN",
-                Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(37, 99, 235)
-            };
-            dgvDebtDetails = new DataGridView { Dock = DockStyle.Fill };
-            dgvDebtDetails.CellFormatting += dgvDebt_CellFormatting;
-            pnlDetail.Controls.Add(dgvDebtDetails);
-            pnlDetail.Controls.Add(lblDebtDetailTitle);
-
-            tlpGrids.Controls.Add(pnlMaster, 0, 0);
-            tlpGrids.Controls.Add(pnlDetail, 0, 1);
-
-            pnlPageCongNo.Controls.Add(tlpGrids);
-            pnlPageCongNo.Controls.Add(pnlFilter);
-            pnlPageCongNo.Controls.Add(tlpCards);
-            pnlPageCongNo.Controls.Add(lblDebtWarning);
-        }
-
-        // =====================================================================
-        // HÀM DỰNG CONTROL CHUẨN MODERN FLAT
-        // =====================================================================
-
-        private static Button CreateTabButton(string text, int x, int width, EventHandler onClick)
-        {
-            Button btn = new Button
-            {
-                Text = text,
-                Location = new Point(x, 2),
-                Size = new Size(width, 34),
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI Semibold", 9.25F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btn.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btn.FlatAppearance.BorderSize = 1;
-            btn.Click += onClick;
-            return btn;
-        }
-
-        private static Button CreateActionButton(string text, Color bg, int width)
-        {
-            Button btn = new Button
-            {
-                Text = text,
-                Width = width,
-                Height = 28,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = bg,
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btn.FlatAppearance.BorderSize = 0;
-            return btn;
-        }
-
-        private static Label CreateFilterLabel(string text, int x, int y)
-        {
-            return new Label
-            {
-                Text = text,
-                Location = new Point(x, y),
-                AutoSize = true,
-                ForeColor = Color.FromArgb(71, 85, 105),
-                Font = new Font("Segoe UI", 8.75F)
-            };
-        }
-
-        private static Label CreateWarningBanner()
-        {
-            return new Label
-            {
-                Dock = DockStyle.Top,
-                AutoSize = false,
-                Height = 28,
-                BackColor = Color.FromArgb(254, 243, 199),
-                ForeColor = Color.FromArgb(146, 64, 14),
-                Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleLeft,
-                Padding = new Padding(10, 0, 10, 0),
-                Visible = false
-            };
-        }
-
-        private static TableLayoutPanel CreateCardGrid(int columns, int height)
-        {
-            TableLayoutPanel tlp = new TableLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                Height = height,
-                ColumnCount = columns,
-                RowCount = 1,
-                Padding = new Padding(0, 2, 0, 6)
-            };
-            float pct = 100F / columns;
-            for (int i = 0; i < columns; i++)
-                tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, pct));
-            tlp.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            return tlp;
-        }
-
-        private static Panel CreateKpiCard(string title, Color accentColor, out Label lblVal, out Label lblSub)
-        {
-            Panel card = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.White,
-                Margin = new Padding(3, 0, 3, 0)
-            };
-            Panel accent = new Panel
-            {
-                Dock = DockStyle.Left,
-                Width = 4,
-                BackColor = accentColor
-            };
-            Label lblTitle = new Label
-            {
-                Text = title,
-                Location = new Point(10, 6),
-                AutoSize = true,
-                Font = new Font("Segoe UI Semibold", 7.75F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(100, 116, 139)
-            };
-            lblVal = new Label
-            {
-                Text = "0",
-                Location = new Point(10, 23),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 13.5F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(15, 23, 42)
-            };
-            lblSub = new Label
-            {
-                Text = "",
-                Location = new Point(10, 52),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 7.5F),
-                ForeColor = Color.FromArgb(100, 116, 139)
-            };
-            card.Controls.Add(lblSub);
-            card.Controls.Add(lblVal);
-            card.Controls.Add(lblTitle);
-            card.Controls.Add(accent);
-            return card;
-        }
-
-        // Khai báo controls
-        private Panel pnlTopNav;
-        private Button btnTabDashboard, btnTabPhong, btnTabDoanhThu, btnTabCongNo, btnRefreshAll;
-
-        // Page 0: Dashboard
-        private Panel pnlPageDashboard;
-        private Label lblDashWarning;
-        private Label lblDashSVVal, lblDashSVSub;
-        private Label lblDashRoomVal, lblDashRoomSub;
-        private Label lblDashEmptyBedVal, lblDashEmptyBedSub;
-        private Label lblDashFullRoomVal, lblDashFullRoomSub;
-        private Label lblDashRevVal, lblDashRevSub;
-        private Label lblDashDebtSVVal, lblDashDebtSVSub;
-        private Label lblDashDebtMoneyVal, lblDashDebtMoneySub;
-        private Label lblDashOccupancyInfo, lblDashDebtSummary;
-        private Panel pnlChartDashPie, pnlChartDashMonth, pnlChartDashQuarter;
-        private ComboBox cboDashYear;
-        private Button btnDashExport;
-        private DataGridView dgvDashDebt;
-
-        // Page 1: Phòng
-        private Panel pnlPagePhong;
-        private Label lblRoomWarning, lblRoomTableTitle;
-        private Label lblRoomTotalVal, lblRoomTotalSub;
-        private Label lblRoomBedsVal, lblRoomBedsSub;
-        private Label lblRoomUsedBedsVal, lblRoomUsedBedsSub;
-        private Label lblRoomEmptyVal, lblRoomEmptySub;
-        private Label lblRoomAvailVal, lblRoomAvailSub;
-        private Label lblRoomRateVal, lblRoomRateSub;
-        private TextBox txtRoomSearch;
-        private ComboBox cboRoomArea, cboRoomType, cboRoomStatus;
-        private Button btnRoomReset;
-        private Panel pnlChartRoomPie;
-        private DataGridView dgvRoom;
-
-        // Page 2: Doanh thu
-        private Panel pnlPageDoanhThu;
-        private Label lblRevWarning;
-        private Label lblRevTotalVal, lblRevTotalSub;
-        private Label lblRevRoomVal, lblRevRoomSub;
-        private Label lblRevServiceVal, lblRevServiceSub;
-        private Label lblRevOtherVal, lblRevOtherSub;
-        private Label lblRevTxVal, lblRevTxSub;
-        private Label lblRevRemainVal, lblRevRemainSub;
-        private ComboBox cboRevYear, cboRevFromMonth, cboRevToMonth;
-        private Panel pnlChartRevMonth, pnlChartRevQuarter, pnlChartRevSource;
-        private DataGridView dgvRevMonth, dgvRevQuarter;
-
-        // Page 3: Công nợ
-        private Panel pnlPageCongNo;
-        private Label lblDebtWarning, lblDebtDetailTitle, lblDebtPageInfo;
-        private Label lblDebtCountVal, lblDebtCountSub;
-        private Label lblDebtMustPayVal, lblDebtMustPaySub;
-        private Label lblDebtRemainVal, lblDebtRemainSub;
-        private Label lblDebtOverdueVal, lblDebtOverdueSub;
-        private TextBox txtDebtSearch;
-        private ComboBox cboDebtRoom, cboDebtFeeType, cboDebtPayStatus, cboDebtOverdue;
-        private CheckBox chkDebtPeriod;
-        private DateTimePicker dtpDebtFrom, dtpDebtTo;
-        private Button btnDebtReset, btnDebtExport, btnDebtPrev, btnDebtNext;
-        private DataGridView dgvDebtStudents, dgvDebtDetails;
+        #endregion
+
+        private System.Windows.Forms.Panel pnlTopNav;
+        private System.Windows.Forms.Label lblDashHeader;
+        private System.Windows.Forms.Button btnRefreshAll;
+        private System.Windows.Forms.Panel pnlPageDashboard;
+        private System.Windows.Forms.Label lblDashWarning;
+        private System.Windows.Forms.TableLayoutPanel tlpCards;
+        private System.Windows.Forms.Panel pnlCardSV;
+        private System.Windows.Forms.Panel pnlCardSVAccent;
+        private System.Windows.Forms.Label lblDashSVTitle;
+        private System.Windows.Forms.Label lblDashSVVal;
+        private System.Windows.Forms.Label lblDashSVSub;
+        private System.Windows.Forms.Panel pnlCardRoom;
+        private System.Windows.Forms.Panel pnlCardRoomAccent;
+        private System.Windows.Forms.Label lblDashRoomCardTitle;
+        private System.Windows.Forms.Label lblDashRoomVal;
+        private System.Windows.Forms.Label lblDashRoomSub;
+        private System.Windows.Forms.Panel pnlCardEmptyBed;
+        private System.Windows.Forms.Panel pnlCardEmptyBedAccent;
+        private System.Windows.Forms.Label lblDashEmptyBedTitle;
+        private System.Windows.Forms.Label lblDashEmptyBedVal;
+        private System.Windows.Forms.Label lblDashEmptyBedSub;
+        private System.Windows.Forms.Panel pnlCardFullRoom;
+        private System.Windows.Forms.Panel pnlCardFullRoomAccent;
+        private System.Windows.Forms.Label lblDashFullRoomTitle;
+        private System.Windows.Forms.Label lblDashFullRoomVal;
+        private System.Windows.Forms.Label lblDashFullRoomSub;
+        private System.Windows.Forms.Panel pnlCardRev;
+        private System.Windows.Forms.Panel pnlCardRevAccent;
+        private System.Windows.Forms.Label lblDashRevTitle;
+        private System.Windows.Forms.Label lblDashRevVal;
+        private System.Windows.Forms.Label lblDashRevSub;
+        private System.Windows.Forms.TableLayoutPanel tlpCharts;
+        private System.Windows.Forms.Panel pnlDashRoomBox;
+        private System.Windows.Forms.Label lblDashRoomTitle;
+        private System.Windows.Forms.Label lblDashOccupancyInfo;
+        private System.Windows.Forms.TableLayoutPanel tlpProgress;
+        private System.Windows.Forms.Panel pnlPbRow1;
+        private System.Windows.Forms.Panel pnlPbHdr1;
+        private System.Windows.Forms.Label lblPbLapDayTitle;
+        private System.Windows.Forms.Label lblPbLapDayVal;
+        private System.Windows.Forms.ProgressBar pbTyLeLapDay;
+        private System.Windows.Forms.Panel pnlPbRow2;
+        private System.Windows.Forms.Panel pnlPbHdr2;
+        private System.Windows.Forms.Label lblPbPhongDaDayTitle;
+        private System.Windows.Forms.Label lblPbPhongDaDayVal;
+        private System.Windows.Forms.ProgressBar pbPhongDaDay;
+        private System.Windows.Forms.Panel pnlPbRow3;
+        private System.Windows.Forms.Panel pnlPbHdr3;
+        private System.Windows.Forms.Label lblPbPhongConChoTitle;
+        private System.Windows.Forms.Label lblPbPhongConChoVal;
+        private System.Windows.Forms.ProgressBar pbPhongConCho;
+        private System.Windows.Forms.Panel pnlPbRow4;
+        private System.Windows.Forms.Panel pnlPbHdr4;
+        private System.Windows.Forms.Label lblPbPhongTrongTitle;
+        private System.Windows.Forms.Label lblPbPhongTrongVal;
+        private System.Windows.Forms.ProgressBar pbPhongTrong;
+        private System.Windows.Forms.Panel pnlDashMonthBox;
+        private System.Windows.Forms.Panel pnlMonthHeader;
+        private System.Windows.Forms.Label lblMonthTitle;
+        private System.Windows.Forms.ComboBox cboDashYear;
+        private System.Windows.Forms.DataGridView dgvDashRevMonth;
+        private System.Windows.Forms.Panel pnlDashQuarterBox;
+        private System.Windows.Forms.Panel pnlQuarterHeader;
+        private System.Windows.Forms.Label lblQuarterTitle;
+        private System.Windows.Forms.DataGridView dgvDashRevQuarter;
     }
 }
-

@@ -206,6 +206,9 @@
     <EmbeddedResource Include="UCSinhVien.resx">
       <DependentUpon>UCSinhVien.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UCThongKe.resx">
+      <DependentUpon>UCThongKe.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

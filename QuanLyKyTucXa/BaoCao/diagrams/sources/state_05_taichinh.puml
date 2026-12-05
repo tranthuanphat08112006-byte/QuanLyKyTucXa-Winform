@@ -1,0 +1,38 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trạng thái đối tượng Hóa đơn (HoaDon)
+state "Chưa thanh toán" as hdn1
+hdn1 : DaThanhToan = 0
+state "Thanh toán một phần" as hdn2
+hdn2 : 0 < DaThanhToan < TongTien
+state "Đã thanh toán" as hdn3
+hdn3 : DaThanhToan >= TongTien
+state "Đã xóa" as hdn4
+hdn4 : Chỉ xóa khi DaThanhToan = 0
+[*] --> hdn1 : LapHoaDonMoi()
+hdn1 --> hdn2 : ThanhToan [0 < soTien < ConNo]
+hdn1 --> hdn3 : ThanhToan [soTien = ConNo]
+hdn2 --> hdn3 : ThanhToan [TongDaTra >= TongTien]
+hdn1 --> hdn4 : DeleteHoaDon [DaThanhToan = 0]
+hdn3 --> [*] : Hoàn tất
+hdn4 --> [*] : Kết thúc
+@enduml

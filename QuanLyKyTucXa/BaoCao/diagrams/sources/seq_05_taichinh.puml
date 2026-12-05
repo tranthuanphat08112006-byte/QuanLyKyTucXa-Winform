@@ -1,0 +1,38 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trình tự UC05: Thanh toán hóa đơn phòng
+actor "Nhân viên / Admin" as Actor
+boundary "frmThanhToanHoaDon" as UI
+control "ThanhToanBLL" as BLL
+entity "HoaDonDAL" as HD_DAL
+entity "ThanhToanDAL" as TT_DAL
+entity "CSDL QuanLyKyTucXa" as DB
+Actor -> UI : 1: Nhập số tiền thu, phương thức và xác nhận
+UI -> BLL : 2: ThanhToanHoaDon(maHD, soTien, phuongThuc, nguoiNop, ghiChu)
+BLL -> HD_DAL : 3: GetHoaDonById(maHD)
+HD_DAL -> DB : 4: SELECT TongTien, DaThanhToan FROM HoaDon
+DB --> BLL : 5: Trả về thông tin công nợ hóa đơn
+BLL -> TT_DAL : 6: ThanhToanHoaDon(maHD, soTien, ...)
+TT_DAL -> DB : 7: Tx UPDLOCK: UPDATE HoaDon + INSERT LichSuThanhToan
+DB --> TT_DAL : 8: Commit giao dịch thành công (true)
+UI --> Actor : 9: Hiển thị thanh toán thành công và làm mới bảng
+@enduml

@@ -1,0 +1,1098 @@
+{
+  "page_number_position": "top_center",
+  "cover": {
+    "university": "TRƯỜNG ĐẠI HỌC ĐIỆN LỰC",
+    "faculty": "KHOA CÔNG NGHỆ THÔNG TIN",
+    "show_logo": true,
+    "report_type": "BÁO CÁO BÀI TẬP LỚN HỌC PHẦN",
+    "course_name": "HỌC PHẦN .NET (NGÔN NGỮ C#)",
+    "topic": "XÂY DỰNG HỆ THỐNG QUẢN LÝ KÝ TÚC XÁ SINH VIÊN (WINFORMS C#)",
+    "student_name": "[CẦN BỔ SUNG: HỌ VÀ TÊN SINH VIÊN]",
+    "student_id": "[CẦN BỔ SUNG: MÃ SINH VIÊN]",
+    "instructor": "[CẦN BỔ SUNG: HỌ VÀ TÊN GIẢNG VIÊN HƯỚNG DẪN]",
+    "major": "CÔNG NGHỆ THÔNG TIN",
+    "specialization": "[CẦN BỔ SUNG: CHUYÊN NGÀNH]",
+    "class_name": "[CẦN BỔ SUNG: LỚP]",
+    "cohort": "[CẦN BỔ SUNG: KHÓA]",
+    "place_year": "[CẦN BỔ SUNG: Hà Nội, tháng ... năm ...]",
+    "is_placeholder": true
+  },
+  "grading_sheet": true,
+  "toc_title": "MỤC LỤC",
+  "include_figures_list": true,
+  "figures_list_title": "DANH MỤC HÌNH ẢNH",
+  "include_tables_list": true,
+  "tables_list_title": "DANH MỤC BẢNG BIỂU",
+  "abbreviations": [
+    {"abbr": "ADO.NET", "english": "ActiveX Data Objects .NET", "vietnamese": "Công nghệ truy cập dữ liệu của .NET Framework"},
+    {"abbr": "BLL", "english": "Business Logic Layer", "vietnamese": "Tầng xử lý nghiệp vụ"},
+    {"abbr": "CCCD", "english": "Citizen Identity Card", "vietnamese": "Căn cước công dân"},
+    {"abbr": "CSDL", "english": "Database", "vietnamese": "Cơ sở dữ liệu"},
+    {"abbr": "DAL", "english": "Data Access Layer", "vietnamese": "Tầng truy cập dữ liệu"},
+    {"abbr": "DTO", "english": "Data Transfer Object", "vietnamese": "Đối tượng truyền tải dữ liệu"},
+    {"abbr": "EPU", "english": "Electric Power University", "vietnamese": "Trường Đại học Điện lực"},
+    {"abbr": "FK", "english": "Foreign Key", "vietnamese": "Khóa ngoại"},
+    {"abbr": "GUI", "english": "Graphical User Interface", "vietnamese": "Giao diện đồ họa người dùng"},
+    {"abbr": "KTX", "english": "Dormitory", "vietnamese": "Ký túc xá"},
+    {"abbr": "OOXML", "english": "Office Open XML", "vietnamese": "Chuẩn định dạng tài liệu văn phòng mở"},
+    {"abbr": "PK", "english": "Primary Key", "vietnamese": "Khóa chính"},
+    {"abbr": "PTTKHĐT", "english": "Object-Oriented System Analysis and Design", "vietnamese": "Phân tích thiết kế hệ thống hướng đối tượng"},
+    {"abbr": "RBAC", "english": "Role-Based Access Control", "vietnamese": "Kiểm soát truy cập dựa trên vai trò"},
+    {"abbr": "SQL", "english": "Structured Query Language", "vietnamese": "Ngôn ngữ truy vấn có cấu trúc"},
+    {"abbr": "UC", "english": "Use Case", "vietnamese": "Ca sử dụng"},
+    {"abbr": "UI", "english": "User Interface", "vietnamese": "Giao diện người dùng"},
+    {"abbr": "UML", "english": "Unified Modeling Language", "vietnamese": "Ngôn ngữ mô hình hóa thống nhất"}
+  ],
+  "introduction": {
+    "title": "MỞ ĐẦU",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Trong hoạt động đào tạo tại các trường đại học và cao đẳng, công tác quản lý ký túc xá (KTX) đóng vai trò thiết yếu nhằm bảo đảm điều kiện sinh hoạt, học tập ổn định cho sinh viên nội trú. Khối lượng dữ liệu cần theo dõi tại một khu nội trú bao gồm hồ sơ sinh viên, danh mục dãy nhà và phòng ở, biến động hợp đồng lưu trú (nhận phòng, chuyển phòng, thanh lý, hết hạn), chỉ số điện nước hàng tháng, hóa đơn thu phí và tình hình công nợ. Khi thực hiện thủ công trên sổ sách hoặc tệp bảng tính rời rạc, bộ phận quản lý thường gặp khó khăn trong việc đối chiếu sĩ số phòng trống, kiểm soát trùng lặp giấy tờ định danh, tính toán công nợ chia sẻ theo phòng và bảo đảm tính nhất quán giữa số liệu lưu trú với doanh thu thực tế."
+      },
+      {
+        "type": "paragraph",
+        "text": "Xuất phát từ bài toán thực tiễn đó, đề tài \"Xây dựng Hệ thống Quản lý Ký túc xá Sinh viên (WinForms C#)\" được lựa chọn thực hiện trong khuôn khổ học phần .NET (ngôn ngữ C#), kết hợp phương pháp luận chuẩn của môn Phân tích thiết kế hệ thống hướng đối tượng (PTTKHĐT) tại Khoa Công nghệ thông tin – Trường Đại học Điện lực (EPU). Ghi chú về tính trung thực học thuật: bối cảnh nghiệp vụ trong báo cáo được phân tích dựa trên bài toán mô phỏng phục vụ mục đích học tập và đối chiếu trực tiếp với mã nguồn thực tế của giải pháp QuanLyKyTucXa; các số liệu khảo sát định lượng hoặc ảnh chụp màn hình chưa thu thập từ môi trường vận hành thực tế không được tự suy đoán mà được đánh dấu rõ để sinh viên hoàn thiện."
+      },
+      {
+        "type": "paragraph",
+        "text": "Mục tiêu của đề tài là phân tích, thiết kế theo hướng đối tượng bằng ngôn ngữ mô hình hóa thống nhất (UML) và hiện thực hóa một ứng dụng desktop hoàn chỉnh trên nền tảng .NET Framework (Windows Forms) kết nối cơ sở dữ liệu (CSDL) Microsoft SQL Server qua ADO.NET. Hệ thống đáp ứng đầy đủ các nghiệp vụ cốt lõi gồm: xác thực và phân quyền động theo vai trò (RBAC), quản lý sinh viên, quản lý phòng và dãy nhà, quản lý hợp đồng lưu trú có giao dịch toàn vẹn, quản lý điện nước – hóa đơn – thanh toán nhiều đợt, thống kê tổng hợp kèm xuất báo cáo Excel theo chuẩn OOXML."
+      },
+      {
+        "type": "paragraph",
+        "text": "Đối tượng nghiên cứu của báo cáo là quy trình nghiệp vụ quản trị nội bộ KTX sinh viên và kiến trúc phân tầng 3 lớp kết hợp đối tượng truyền tải dữ liệu (DTO). Phạm vi cài đặt giới hạn ở ứng dụng Windows Forms nội bộ dành cho Quản trị viên và Nhân viên quản lý KTX, chưa bao gồm cổng tự phục vụ trực tuyến cho sinh viên trên Web hoặc thiết bị di động. Báo cáo được thực hiện bằng phương pháp khảo sát mã nguồn và lược đồ SQL thực tế, đặc tả mô hình hóa bằng biểu đồ UML và kiểm chứng logic nghiệp vụ theo từng tầng kiến trúc."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục, nội dung chính của báo cáo được tổ chức thành 3 chương: Chương 1 trình bày khảo sát hiện trạng, quy trình nghiệp vụ và xác lập yêu cầu, phạm vi dự án; Chương 2 tập trung phân tích thiết kế hệ thống theo chuẩn UML từ danh sách tác nhân, Use Case tổng quát, phân rã chi tiết 4 Use Case trọng tâm (đủ 7 thành phần cho mỗi Use Case), đến biểu đồ lớp tổng quát, biểu đồ thành phần và biểu đồ triển khai; Chương 3 trình bày chi tiết cấu trúc mã nguồn C#, các đoạn mã nghiệp vụ tiêu biểu và thiết kế giao diện đồ họa (GUI) của các màn hình chức năng."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "CHƯƠNG 1: KHẢO SÁT HIỆN TRẠNG VÀ XÁC LẬP DỰ ÁN",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "1.1. Khảo sát hiện trạng",
+          "blocks": [],
+          "subsections": [
+            {
+              "title": "1.1.1. Tổng quan",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Hoạt động quản lý KTX sinh viên là một bài toán nghiệp vụ tổng hợp, đòi hỏi sự liên kết chặt chẽ giữa công tác quản lý nhân sự lưu trú, quản lý cơ sở vật chất phòng ở và quản lý tài chính dịch vụ hàng tháng. Trong mô hình KTX truyền thống khi chưa có phần mềm quản lý tập trung, cán bộ phụ trách thường lưu trữ thông tin sinh viên, hợp đồng nội trú và bảng kê thu tiền trên nhiều bảng tính rời rạc hoặc hồ sơ giấy. Cách làm này dẫn đến tình trạng phân tán dữ liệu, khó kiểm tra nhanh số giường trống thực tế tại từng dãy nhà và dễ phát sinh sai sót khi đối chiếu giới tính sinh viên với quy định khu nam/nữ."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bên cạnh đó, việc ghi nhận chỉ số điện nước tiêu thụ hàng tháng, áp dụng đơn giá dịch vụ thay đổi theo từng thời kỳ và theo dõi hóa đơn thanh toán một phần hoặc quá hạn thường mất nhiều thời gian tra cứu thủ công. Đối với công tác báo cáo quản trị, ban quản lý gặp trở ngại khi cần tổng hợp tỷ lệ lấp đầy phòng, doanh thu thực nhận theo từng nguồn thu (tiền phòng, tiền điện, tiền nước, dịch vụ khác) cũng như phân bổ nghĩa vụ công nợ của từng sinh viên lưu trú trong phòng ở chung. Vì vậy, việc xây dựng phần mềm quản lý tập trung với cơ sở dữ liệu (CSDL) quan hệ thống nhất là yêu cầu cấp thiết nhằm chuẩn hóa quy trình vận hành."
+                }
+              ]
+            },
+            {
+              "title": "1.1.2. Hoạt động nghiệp vụ",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Qua phân tích bài toán quản lý KTX, quy trình vận hành nghiệp vụ hàng ngày xoay quanh các nhóm hoạt động chính: quản lý hồ sơ sinh viên, quản lý hạ tầng dãy nhà – phòng, xử lý vòng đời hợp đồng lưu trú, ghi nhận chỉ số điện nước – lập hóa đơn – thu phí, và tổng hợp báo cáo thống kê. Trình tự phối hợp giữa cán bộ quản lý và hệ thống phần mềm trong quy trình nghiệp vụ tổng thể được minh họa tại Hình 1.1."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/act_01_nghiepvu.png",
+                  "caption": "Quy trình nghiệp vụ tổng thể quản lý ký túc xá sinh viên",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 11.2
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Để làm rõ đối tượng tham gia, chứng từ đầu vào, kết quả đầu ra và các điểm nghẽn cần khắc phục của từng hoạt động nghiệp vụ, Bảng 1.1 tổng hợp chi tiết 5 nhóm quy trình nghiệp vụ cốt lõi trong hệ thống quản lý KTX."
+                },
+                {
+                  "type": "table",
+                  "caption": "Tổng hợp các hoạt động nghiệp vụ và bất cập hiện trạng",
+                  "col_widths_cm": [3.2, 2.8, 3.3, 3.3, 3.4],
+                  "col_alignments": ["left", "left", "left", "left", "left"],
+                  "font_size_pt": 12.0,
+                  "headers": ["Hoạt động nghiệp vụ", "Đối tượng tham gia", "Dữ liệu đầu vào", "Dữ liệu đầu ra", "Bất cập cần giải quyết"],
+                  "rows": [
+                    ["Tiếp nhận & quản lý hồ sơ sinh viên", "Nhân viên KTX, Quản trị viên", "Mã SV, họ tên, ngày sinh, số CCCD, SĐT, giới tính", "Hồ sơ sinh viên, trạng thái lưu trú", "Dễ trùng lặp số CCCD hoặc xóa nhầm sinh viên đang có hợp đồng."],
+                    ["Quản lý dãy nhà & phòng ở", "Nhân viên KTX, Quản trị viên", "Mã/tên khu, mã/tên phòng, loại phòng, sức chứa, đơn giá", "Danh mục phòng, số giường trống, trạng thái phòng", "Khó cập nhật đồng bộ khi đổi tên dãy nhà hoặc tính số giường trống thực tế."],
+                    ["Lập, chuyển & thanh lý hợp đồng", "Nhân viên KTX, Quản trị viên", "Thông tin SV, phòng chọn, ngày bắt đầu, ngày kết thúc", "Hợp đồng lưu trú, biến động số giường trống", "Nguy cơ 1 SV có nhiều HĐ hiệu lực, xếp nhầm giới tính hoặc quên trả giường khi hết hạn."],
+                    ["Ghi điện nước, lập hóa đơn & thu tiền", "Nhân viên KTX, Quản trị viên", "Chỉ số điện/nước cũ – mới, đơn giá dịch vụ, số tiền nộp", "Chỉ số tiêu thụ, hóa đơn phòng, phiếu thu lịch sử", "Tính tiền dễ sai sót; khó kiểm soát thanh toán nhiều đợt và công nợ còn lại."],
+                    ["Thống kê & báo cáo quản trị", "Nhân viên KTX, Quản trị viên", "Dữ liệu phòng, hợp đồng, hóa đơn, phiếu thu theo kỳ", "Biểu đồ tổng quan, báo cáo doanh thu, tệp Excel công nợ", "Mất nhiều công sức đối soát lệch bộ đếm phòng, phân bổ tỷ trọng thu và xuất báo cáo."]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "1.2. Xác lập dự án",
+          "blocks": [],
+          "subsections": [
+            {
+              "title": "1.2.1. Yêu cầu",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Trên cơ sở khảo sát hoạt động nghiệp vụ tại mục 1.1, hệ thống yêu cầu chức năng được xác lập theo từng nhóm nghiệp vụ cụ thể và ánh xạ trực tiếp sang các Use Case (UC) phân tích ở Chương 2, như trình bày trong Bảng 1.2."
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng ánh xạ yêu cầu chức năng hệ thống sang Use Case",
+                  "col_widths_cm": [2.2, 4.2, 7.6, 2.0],
+                  "col_alignments": ["center", "left", "left", "center"],
+                  "font_size_pt": 12.0,
+                  "headers": ["Mã YC", "Nhóm chức năng", "Mô tả yêu cầu nghiệp vụ chi tiết", "Ánh xạ UC"],
+                  "rows": [
+                    ["YC-01", "Xác thực & phiên làm việc", "Đăng nhập bằng tên đăng nhập và mật khẩu băm BCrypt; nạp ma trận quyền RBAC vào phiên; đổi mật khẩu cá nhân; đăng xuất an toàn.", "UC01"],
+                    ["YC-02", "Quản lý hồ sơ sinh viên", "Thêm, xem chi tiết, sửa, xóa, tìm kiếm và lọc giới tính sinh viên; kiểm tra trùng MaSV và CCCD; chặn xóa nếu đã có hợp đồng.", "UC02"],
+                    ["YC-03", "Quản lý phòng & dãy nhà", "CRUD dãy nhà và phòng; đồng bộ tên dãy nhà sang bảng phòng; tự động tính giường trống và trạng thái (Còn trống/Đã đầy/Bảo trì); chặn xóa khi có ràng buộc.", "UC03"],
+                    ["YC-04", "Quản lý hợp đồng lưu trú", "Lập hợp đồng tối thiểu 30 ngày, kiểm tra chưa có HĐ hiệu lực, đúng giới tính và còn giường trống; chuyển phòng lưu lịch sử; thanh lý; tự động quét hợp đồng hết hạn trong SqlTransaction.", "UC04"],
+                    ["YC-05", "Quản lý dịch vụ & tài chính", "Cấu hình đơn giá điện/nước/vệ sinh; ghi chỉ số điện nước kèm gợi ý tháng trước; lập hóa đơn tự động; thu tiền toàn bộ hoặc từng phần với khóa dòng UPDLOCK và lưu lịch sử thu.", "UC05"],
+                    ["YC-06", "Thống kê & xuất báo cáo", "Hiển thị Dashboard 7 chỉ số và biểu đồ GDI+; thống kê tình trạng phòng kèm cảnh báo bất thường; báo cáo doanh thu tháng/quý; tổng hợp công nợ chia đều theo SV và xuất tệp .xlsx 2 sheet.", "UC06"],
+                    ["YC-07", "Quản trị tài khoản & RBAC", "CRUD tài khoản, khóa/mở khóa, đặt lại mật khẩu mặc định; chặn tự khóa hoặc xóa Admin cuối cùng; quản lý vai trò động và ma trận phân quyền Xem/Thêm/Sửa/Xóa theo 6 module.", "UC07"]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bên cạnh các yêu cầu chức năng nêu trên, hệ thống phải đáp ứng các yêu cầu phi chức năng cốt lõi về bảo mật, tính toàn vẹn dữ liệu và trải nghiệm giao diện người dùng (UI):"
+                },
+                {
+                  "type": "bullets",
+                  "items": [
+                    "Bảo mật xác thực và phân quyền: mật khẩu người dùng được băm bằng thuật toán BCrypt (work factor = 11), kiểm tra độ mạnh 6 tiêu chí (tối thiểu 6 ký tự, có chữ hoa, chữ thường, chữ số, ký tự đặc biệt, không khoảng trắng); áp dụng mô hình kiểm soát truy cập dựa trên vai trò (RBAC) ở cả tầng giao diện (GUI) lẫn tầng xử lý nghiệp vụ (BLL).",
+                    "An toàn truy vấn và giao dịch CSDL: toàn bộ câu lệnh SQL sử dụng tham số hóa SqlParameter nhằm chống tấn công SQL Injection; các nghiệp vụ ghi dữ liệu liên bảng (lập/chuyển/thanh lý hợp đồng, thanh toán hóa đơn, thêm vai trò kèm phân quyền) bắt buộc bọc trong SqlTransaction.",
+                    "Phân định vai trò người sử dụng: hệ thống phục vụ hai nhóm người dùng nội bộ là Quản trị viên (Admin – toàn quyền cả 6 module bao gồm quản trị tài khoản và cấu hình phân quyền) và Nhân viên quản lý KTX (NhanVien – mặc định thao tác 5 module nghiệp vụ và thống kê, hoặc theo ma trận quyền được Admin cấu hình động).",
+                    "Giao diện thân thiện, phản hồi nhanh: thiết kế theo phong cách Modern Flat Design với thanh điều hướng bên trái, thẻ chỉ số tổng quan, bảng dữ liệu định dạng rõ ràng theo trạng thái màu sắc và biểu đồ trực quan vẽ bằng GDI+."
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "1.2.2. Phạm vi thực hiện",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Phạm vi thực hiện của dự án được xác định rõ ràng dựa trên kiến trúc và các thành phần đã triển khai trong giải pháp phần mềm:"
+                },
+                {
+                  "type": "bullets",
+                  "items": [
+                    "Phạm vi chức năng: bao gồm 7 nhóm chức năng tương ứng từ UC01 đến UC07 đã liệt kê ở Bảng 1.2, đáp ứng trọn vẹn quy trình quản lý sinh viên, dãy nhà, phòng, hợp đồng lưu trú, điện nước, hóa đơn, thu tiền, thống kê và phân quyền hệ thống.",
+                    "Đối tượng sử dụng mục tiêu: cán bộ quản lý KTX (Quản trị viên và Nhân viên) sử dụng trực tiếp trên máy trạm hệ điều hành Windows.",
+                    "Phạm vi dữ liệu quản lý: lưu trữ tập trung trên hệ quản trị CSDL SQL Server (tên CSDL QuanLyKyTucXa) với 11 bảng quan hệ gồm SinhVien, DayNha, Phong, HopDong, DienNuoc, CauHinhDichVu, HoaDon, LichSuThanhToan, VaiTro, TaiKhoan và PhanQuyen.",
+                    "Phạm vi triển khai công nghệ: ứng dụng Desktop Windows Forms phát triển bằng ngôn ngữ C# trên nền tảng .NET Framework 4.8 (tầng GUI) và .NET Framework 4.7.2 (các tầng DTO, DAL, BLL), kết nối SQL Server LocalDB hoặc SQL Server nội bộ qua ADO.NET.",
+                    "Nội dung nằm ngoài phạm vi đề tài: hệ thống chưa triển khai cổng đăng nhập trực tuyến cho sinh viên tự đăng ký phòng qua Web/Mobile, chưa kết nối cổng thanh toán trực tuyến (VNPay/MoMo) và chưa tích hợp xuất/in trực tiếp phiếu thu hoặc hóa đơn ra định dạng PDF/máy in."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "CHƯƠNG 2: PHÂN TÍCH THIẾT KẾ HỆ THỐNG",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "2.1. Xác định các Actor và Use Case tổng quát của hệ thống",
+          "blocks": [],
+          "subsections": [
+            {
+              "title": "2.1.1. Các Actor",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Do ứng dụng QuanLyKyTucXa được thiết kế làm phần mềm quản trị nội bộ cho ban quản lý KTX, hệ thống xác định hai tác nhân (Actor) trực tiếp tương tác thông qua tài khoản đăng nhập. Thông tin vai trò, quyền hạn mặc định và phạm vi chức năng của từng Actor được tổng hợp trong Bảng 2.1."
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng mô tả các Actor của hệ thống Quản lý Ký túc xá",
+                  "col_widths_cm": [3.5, 3.0, 9.5],
+                  "col_alignments": ["left", "center", "left"],
+                  "font_size_pt": 12.5,
+                  "headers": ["Tên Actor", "Mã vai trò", "Vai trò, quyền hạn và nhóm chức năng tương tác"],
+                  "rows": [
+                    ["Nhân viên quản lý KTX", "NhanVien", "Tác nhân nghiệp vụ vận hành hằng ngày. Mặc định có đầy đủ quyền Xem/Thêm/Sửa/Xóa trên 5 module: Quản lý Sinh viên (UC02), Phòng & Dãy nhà (UC03), Hợp đồng (UC04), Dịch vụ & Tài chính (UC05) và Thống kê & Báo cáo (UC06), cùng quyền xác thực/đổi mật khẩu cá nhân (UC01). Quyền chi tiết có thể được Admin điều chỉnh trong bảng PhanQuyen."],
+                    ["Quản trị viên (Admin)", "Admin", "Tác nhân có quyền cao nhất trong hệ thống (UserSession.IsAdmin luôn trả về toàn quyền trên cả 6 module). Ngoài các nghiệp vụ KTX (UC01–UC06), Admin độc quyền quản trị tài khoản, tạo/xóa vai trò động và cấu hình ma trận phân quyền RBAC (UC07)."]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "2.1.2. Use Case tổng quát của hệ thống",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Từ các yêu cầu chức năng tại mục 1.2.1 và hai Actor tại mục 2.1.1, hệ thống được mô hình hóa thành 7 nhóm Use Case tổng quát (UC01 đến UC07) bên trong ranh giới hệ thống. Mọi Use Case nghiệp vụ và quản trị đều có quan hệ phụ thuộc bắt buộc <<include>> tới UC01 (Xác thực và quản lý phiên), bảo đảm người dùng phải đăng nhập hợp lệ trước khi thao tác. Danh sách Use Case tổng quát được liệt kê trong Bảng 2.2 và trực quan hóa tại Hình 2.1."
+                },
+                {
+                  "type": "table",
+                  "caption": "Danh sách Use Case tổng quát của hệ thống",
+                  "col_widths_cm": [2.2, 4.8, 3.5, 5.5],
+                  "col_alignments": ["center", "left", "center", "left"],
+                  "font_size_pt": 12.0,
+                  "headers": ["Mã UC", "Tên Use Case", "Actor tham gia", "Chức năng bao hàm chính"],
+                  "rows": [
+                    ["UC01", "Xác thực & quản lý phiên", "Nhân viên KTX, Admin", "Đăng nhập, nạp phân quyền UserSession, đổi mật khẩu cá nhân, đăng xuất."],
+                    ["UC02", "Quản lý hồ sơ sinh viên", "Nhân viên KTX, Admin", "Xem danh sách, tìm kiếm/lọc giới tính, thêm, xem chi tiết, sửa, xóa hồ sơ sinh viên."],
+                    ["UC03", "Quản lý phòng và dãy nhà", "Nhân viên KTX, Admin", "CRUD phòng, CRUD dãy nhà, đồng bộ tên dãy nhà, lọc trạng thái và kiểm tra ràng buộc xóa."],
+                    ["UC04", "Quản lý hợp đồng lưu trú", "Nhân viên KTX, Admin", "Lập hợp đồng mới, chuyển phòng, thanh lý hợp đồng, tự động cập nhật hợp đồng hết hạn."],
+                    ["UC05", "Quản lý dịch vụ & tài chính", "Nhân viên KTX, Admin", "Cấu hình đơn giá, ghi chỉ số điện nước, lập hóa đơn phòng, thanh toán hóa đơn và xem lịch sử thu."],
+                    ["UC06", "Thống kê & xuất báo cáo", "Nhân viên KTX, Admin", "Dashboard 7 chỉ số, thống kê phòng, báo cáo doanh thu tháng/quý, công nợ SV và xuất Excel .xlsx."],
+                    ["UC07", "Quản trị tài khoản & phân quyền", "Admin", "CRUD tài khoản (BCrypt), khóa/mở khóa, đặt lại mật khẩu, CRUD vai trò và cấu hình ma trận phân quyền."]
+                  ]
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/uc_tongquat.png",
+                  "caption": "Biểu đồ Use Case tổng quát của Hệ thống Quản lý Ký túc xá",
+                  "max_width_cm": 15.0,
+                  "max_height_cm": 11.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2.2. Phân rã Use Case",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Để làm rõ cấu trúc hành vi và thiết kế hướng đối tượng chi tiết, bốn Use Case trọng tâm mang tính cốt lõi về dữ liệu hạ tầng, giao dịch nghiệp vụ, tài chính và bảo mật phân quyền (UC03, UC04, UC05, UC07) được phân rã đầy đủ cả 7 thành phần chuẩn PTTKHĐT gồm: (1) Biểu đồ Use Case phân rã, (2) Bảng đặc tả Use Case 10 mục, (3) Biểu đồ hoạt động, (4) Biểu đồ trình tự, (5) Biểu đồ cộng tác có đánh số thông điệp, (6) Biểu đồ trạng thái và (7) Biểu đồ lớp mức Use Case. Các Use Case bổ trợ còn lại (UC01, UC02, UC06) được tổng hợp chi tiết ở tiểu mục 2.2.5."
+            }
+          ],
+          "subsections": [
+            {
+              "title": "2.2.1. Phân rã Use Case Quản lý phòng và dãy nhà (UC03)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Use Case UC03 quản lý hạ tầng lưu trú gồm hai thực thể liên kết chặt chẽ là Dãy nhà (DayNha) và Phòng (Phong). Biểu đồ Use Case phân rã của UC03 được thể hiện tại Hình 2.2, mô tả 5 chức năng con phục vụ Nhân viên quản lý KTX và Quản trị viên."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/uc_03_phong.png",
+                  "caption": "Biểu đồ Use Case phân rã UC03: Quản lý phòng và dãy nhà",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 9.8
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Đặc tả chi tiết luồng nghiệp vụ thêm và cập nhật thông tin phòng của UC03 được trình bày đầy đủ 10 hạng mục chuẩn trong Bảng 2.3."
+                },
+                {
+                  "type": "use_case_spec",
+                  "caption": "Đặc tả Use Case UC03: Quản lý phòng và dãy nhà",
+                  "name": "Quản lý phòng và dãy nhà (Thêm / Cập nhật phòng)",
+                  "code": "UC03",
+                  "description": "Cho phép Nhân viên KTX hoặc Admin xem danh sách, tìm kiếm, lọc và thực hiện thêm mới, chỉnh sửa, xóa phòng ký túc xá cũng như dãy nhà trực thuộc, tự động đồng bộ số giường trống.",
+                  "primary_actor": "Nhân viên quản lý KTX, Quản trị viên (Admin)",
+                  "secondary_actor": "Không có",
+                  "preconditions": "Người dùng đã đăng nhập hệ thống và có quyền Xem/Thêm/Sửa/Xóa trên module Phong (UserSession.CanView/CanAdd/CanEdit/CanDelete).",
+                  "postconditions": "Thông tin phòng hoặc dãy nhà được lưu chính xác xuống bảng Phong/DayNha; số liệu thẻ tổng quan và lưới dữ liệu trên UCPhong được làm mới.",
+                  "main_flow": [
+                    "1. Người dùng chọn mục 'Quản lý Phòng' trên thanh điều hướng MainForm để mở UCPhong.",
+                    "2. Người dùng nhấn nút 'Thêm mới' (hoặc chọn dòng và nhấn 'Sửa') để mở form frmChiTietPhong.",
+                    "3. Người dùng nhập mã phòng, tên phòng, chọn dãy nhà, loại phòng (Nam/Nữ), sức chứa tối đa, số người hiện tại và đơn giá.",
+                    "4. Giao diện tự động tính SoGiuongTrong = SoGiuongToiDa - SoNguoiHienTai và gợi ý trạng thái phòng.",
+                    "5. Người dùng nhấn 'Lưu'; GUI gọi PhongBLL.InsertPhong(p) hoặc UpdatePhong(p).",
+                    "6. PhongBLL kiểm tra các ràng buộc dữ liệu, gọi PhongDAL.CheckMaPhongExists và lưu bản ghi xuống bảng Phong.",
+                    "7. Hệ thống thông báo lưu thành công và cập nhật lại danh sách phòng cùng các thẻ thống kê."
+                  ],
+                  "alt_flow": [
+                    "A1 (Quản lý Dãy nhà): Người dùng chuyển sang tab Dãy nhà trên UCPhong để thêm/sửa/xóa qua frmChiTietDayNha; khi đổi TenKhu, PhongDAL.UpdateDayNha tự động đồng bộ TenKhu trong bảng Phong.",
+                    "A2 (Xóa phòng): Người dùng chọn phòng và nhấn Xóa; hệ thống gọi CheckPhongHasActiveStudentsOrContracts, nếu không có sinh viên và hợp đồng mới cho phép xóa."
+                  ],
+                  "exception_flow": [
+                    "E1 (Thiếu hoặc sai dữ liệu): Mã phòng/dãy nhà rỗng, sức chứa <= 0, số giường trống vượt sức chứa hoặc đơn giá <= 0 → hệ thống ném ngoại lệ cảnh báo và giữ lại form để nhập lại.",
+                    "E2 (Trùng mã phòng/dãy nhà): CheckMaPhongExists trả về true → thông báo lỗi trùng mã.",
+                    "E3 (Vi phạm ràng buộc xóa): Phòng đang có sinh viên lưu trú hoặc hợp đồng liên kết (hoặc dãy nhà còn phòng trực thuộc) → chặn thao tác xóa."
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dựa trên bảng đặc tả Bảng 2.3, luồng xử lý kiểm tra tính hợp lệ lặp lại khi có sai sót và ghi dữ liệu xuống bảng Phong được mô tả qua Biểu đồ hoạt động tại Hình 2.3."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/act_03_phong.png",
+                  "caption": "Biểu đồ hoạt động UC03: Thêm / Cập nhật thông tin phòng",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.8
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Sự tương tác theo trục thời gian giữa tác nhân, form giao diện frmChiTietPhong, lớp điều khiển PhongBLL, lớp truy cập dữ liệu PhongDAL và CSDL QuanLyKyTucXa trong thao tác thêm mới phòng được trình bày ở Biểu đồ trình tự Hình 2.4 và biểu diễn tương đương theo cấu trúc liên kết đối tượng với 9 thông điệp đánh số tại Biểu đồ cộng tác Hình 2.5."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/seq_03_phong.png",
+                  "caption": "Biểu đồ trình tự UC03: Thêm mới phòng ký túc xá",
+                  "max_width_cm": 15.0,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/comm_03_phong.png",
+                  "caption": "Biểu đồ cộng tác UC03: Thêm mới phòng ký túc xá",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Vòng đời trạng thái của thực thể Phòng (Còn trống, Đã đầy, Bảo trì) dưới tác động của thao tác quản lý phòng và nghiệp vụ hợp đồng được thể hiện tại Hình 2.6, còn cấu trúc các lớp tham gia vào UC03 được mô hình hóa ở Biểu đồ lớp Hình 2.7."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/state_03_phong.png",
+                  "caption": "Biểu đồ trạng thái đối tượng Phòng (Phong)",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 8.8
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/cls_03_phong.png",
+                  "caption": "Biểu đồ lớp UC03: Quản lý phòng và dãy nhà",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 11.2
+                }
+              ]
+            },
+            {
+              "title": "2.2.2. Phân rã Use Case Quản lý hợp đồng lưu trú (UC04)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Use Case UC04 chịu trách nhiệm điều phối toàn bộ quá trình xếp chỗ ở và biến động lưu trú của sinh viên tại KTX. Biểu đồ Use Case phân rã tại Hình 2.8 thể hiện 5 chức năng nghiệp vụ chính: xem/lọc hợp đồng, lập hợp đồng mới, chuyển phòng, thanh lý hợp đồng và quét cập nhật hợp đồng hết hạn."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/uc_04_hopdong.png",
+                  "caption": "Biểu đồ Use Case phân rã UC04: Quản lý hợp đồng lưu trú",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Các điều kiện tiên quyết, ràng buộc kiểm tra chéo giữa Sinh viên và Phòng cùng luồng giao dịch toàn vẹn của UC04 được đặc tả chi tiết trong Bảng 2.4."
+                },
+                {
+                  "type": "use_case_spec",
+                  "caption": "Đặc tả Use Case UC04: Quản lý hợp đồng lưu trú",
+                  "name": "Quản lý hợp đồng lưu trú (Lập, Chuyển phòng, Thanh lý)",
+                  "code": "UC04",
+                  "description": "Quản lý vòng đời hợp đồng nội trú của sinh viên, bảo đảm đồng bộ số giường trống của phòng trong một giao dịch SQL duy nhất (SqlTransaction).",
+                  "primary_actor": "Nhân viên quản lý KTX, Quản trị viên (Admin)",
+                  "secondary_actor": "Không có",
+                  "preconditions": "Người dùng đã đăng nhập với quyền tương ứng trên module HopDong; dữ liệu SinhVien và Phong đã tồn tại trong CSDL.",
+                  "postconditions": "Hợp đồng được tạo hoặc chuyển trạng thái (Đang hiệu lực / Đã chuyển phòng / Đã thanh lý / Hết hạn) và số giường trống (SoGiuongTrong) của các phòng liên quan được cập nhật nhất quán.",
+                  "main_flow": [
+                    "1. Người dùng mở UCHopDong; hệ thống tự động gọi CapNhatHopDongHetHan() để quét và hoàn trả giường cho các hợp đồng quá hạn.",
+                    "2. Người dùng nhấn 'Lập hợp đồng' để mở form frmLapHopDong.",
+                    "3. Người dùng chọn sinh viên, chọn phòng ở, ngày bắt đầu và ngày kết thúc hợp đồng rồi nhấn Lưu.",
+                    "4. HopDongBLL.LapHopDongMoi kiểm tra thời hạn tối thiểu >= 30 ngày và kiểm tra sinh viên chưa có hợp đồng 'Đang hiệu lực'.",
+                    "5. ValidatePhongVaGioiTinh đối chiếu phòng không bảo trì/sửa chữa, còn giường trống (> 0) và giới tính sinh viên khớp loại phòng Nam/Nữ.",
+                    "6. HopDongDAL.LapHopDongMoi mở SqlTransaction: chèn bản ghi HopDong ('Đang hiệu lực') và trừ 1 giường trống tại bảng Phong (cập nhật 'Đã đầy' nếu về 0).",
+                    "7. Hệ thống Commit giao dịch, thông báo thành công và làm mới lưới hợp đồng."
+                  ],
+                  "alt_flow": [
+                    "A1 (Chuyển phòng): Với hợp đồng 'Đang hiệu lực', người dùng chọn 'Chuyển phòng' qua frmChuyenPhong. HopDongBLL.ChuyenPhong kiểm tra phòng mới khác phòng cũ và đạt điều kiện ValidatePhongVaGioiTinh; HopDongDAL thực hiện 4 bước trong 1 SqlTransaction: cập nhật HĐ cũ thành 'Đã chuyển phòng', +1 giường phòng cũ, tạo HĐ mới ở phòng mới và -1 giường phòng mới.",
+                    "A2 (Thanh lý hợp đồng): Với hợp đồng 'Đang hiệu lực', người dùng xác nhận thanh lý; hệ thống cập nhật trạng thái thành 'Đã thanh lý', gán NgayKetThuc = GETDATE() và +1 giường trống cho phòng."
+                  ],
+                  "exception_flow": [
+                    "E1 (Thời hạn không hợp lệ): Khoảng thời gian hợp đồng mới nhỏ hơn 30 ngày → cảnh báo và từ chối lưu.",
+                    "E2 (Sinh viên đang có hợp đồng hiệu lực): KiemTraSinhVienCoHopDongHieuLuc trả về true → chặn lập thêm hợp đồng.",
+                    "E3 (Phòng không hợp lệ): Phòng đã đầy, đang bảo trì/sửa chữa hoặc không khớp giới tính → thông báo chi tiết và hoàn tác (Rollback) nếu có lỗi SQL."
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Biểu đồ hoạt động Hình 2.9 minh họa rõ cơ chế kiểm tra đa tầng của HopDongBLL trước khi mở SqlTransaction ghi dữ liệu."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/act_04_hopdong.png",
+                  "caption": "Biểu đồ hoạt động UC04: Lập hợp đồng lưu trú mới",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.8
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Trình tự truyền thông điệp giữa frmLapHopDong, HopDongBLL, HopDongDAL và CSDL được thể hiện ở Hình 2.10, đồng thời ánh xạ tương ứng 10 bước sang Biểu đồ cộng tác Hình 2.11."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/seq_04_hopdong.png",
+                  "caption": "Biểu đồ trình tự UC04: Lập hợp đồng lưu trú mới",
+                  "max_width_cm": 15.0,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/comm_04_hopdong.png",
+                  "caption": "Biểu đồ cộng tác UC04: Lập hợp đồng lưu trú mới",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Thực thể HopDong có vòng đời chuyển đổi trạng thái chặt chẽ từ khi khởi tạo ('Đang hiệu lực') đến các trạng thái kết thúc lưu trú ('Đã chuyển phòng', 'Đã thanh lý', 'Hết hạn') như mô tả tại Hình 2.12. Biểu đồ lớp mức Use Case của UC04 được trình bày tại Hình 2.13."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/state_04_hopdong.png",
+                  "caption": "Biểu đồ trạng thái đối tượng Hợp đồng (HopDong)",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/cls_04_hopdong.png",
+                  "caption": "Biểu đồ lớp UC04: Quản lý hợp đồng lưu trú",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.8
+                }
+              ]
+            },
+            {
+              "title": "2.2.3. Phân rã Use Case Quản lý dịch vụ điện nước, hóa đơn và thanh toán (UC05)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Use Case UC05 xử lý toàn bộ nghiệp vụ dịch vụ và tài chính hàng tháng theo đơn vị phòng ở, gồm cấu hình đơn giá dịch vụ, ghi chỉ số điện nước, lập hóa đơn và thanh toán hóa đơn kèm lịch sử phiếu thu. Biểu đồ Use Case phân rã của UC05 được trình bày tại Hình 2.14."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/uc_05_taichinh.png",
+                  "caption": "Biểu đồ Use Case phân rã UC05: Quản lý dịch vụ và tài chính",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 10.2
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bảng 2.5 đặc tả chi tiết luồng lập hóa đơn và thanh toán hóa đơn của UC05, nhấn mạnh cơ chế khóa dòng dữ liệu nhằm tránh xung đột công nợ khi thu tiền nhiều đợt."
+                },
+                {
+                  "type": "use_case_spec",
+                  "caption": "Đặc tả Use Case UC05: Quản lý dịch vụ điện nước, hóa đơn và thanh toán",
+                  "name": "Quản lý dịch vụ điện nước, hóa đơn và thanh toán",
+                  "code": "UC05",
+                  "description": "Ghi nhận chỉ số điện/nước hàng tháng, tự động tổng hợp tiền phòng và chi phí tiêu thụ để lập hóa đơn theo phòng/tháng, đồng thời hỗ trợ thu tiền toàn bộ hoặc từng phần trong giao dịch an toàn.",
+                  "primary_actor": "Nhân viên quản lý KTX, Quản trị viên (Admin)",
+                  "secondary_actor": "Không có",
+                  "preconditions": "Người dùng có quyền trên module DichVuTaiChinh; phòng cần lập hóa đơn đã tồn tại và đã được ghi chỉ số DienNuoc trong tháng/năm tương ứng.",
+                  "postconditions": "Hóa đơn được tạo hoặc cập nhật trạng thái (Chưa thanh toán / Thanh toán một phần / Đã thanh toán); phiếu thu được lưu vào LichSuThanhToan và 4 thẻ tổng hợp tài chính được cập nhật.",
+                  "main_flow": [
+                    "1. Người dùng mở tab Chỉ số Điện Nước trên UCDichVuTaiChinh, mở frmGhiDienNuoc để ghi chỉ số điện/nước mới (hệ thống tự gợi ý chỉ số cuối tháng trước làm chỉ số cũ).",
+                    "2. Người dùng chuyển sang lập hóa đơn qua frmLapHoaDon, chọn phòng, tháng, năm và tiền dịch vụ khác.",
+                    "3. HoaDonBLL.TinhToanHoaDonDuKien đọc đơn giá phòng, sản lượng tiêu thụ từ DienNuoc và đơn giá điện/nước từ CauHinhDichVu để hiển thị dự kiến, sau đó lưu vào HoaDon.",
+                    "4. Khi thu tiền, người dùng chọn hóa đơn còn nợ và nhấn 'Thanh toán' để mở frmThanhToanHoaDon.",
+                    "5. Người dùng nhập số tiền thanh toán (có nút gợi ý 'Trả hết'), chọn phương thức thanh toán, người nộp và nhấn xác nhận.",
+                    "6. ThanhToanBLL.ThanhToanHoaDon kiểm tra số tiền > 0 và <= ConNo; ThanhToanDAL mở SqlTransaction với khóa WITH (UPDLOCK, ROWLOCK) trên bảng HoaDon.",
+                    "7. Hệ thống cập nhật DaThanhToan, TrangThai mới ('Thanh toán một phần' hoặc 'Đã thanh toán') và chèn phiếu thu vào bảng LichSuThanhToan."
+                  ],
+                  "alt_flow": [
+                    "A1 (Cấu hình đơn giá): Người dùng mở frmCauHinhDonGia để cập nhật đơn giá điện (kWh), nước (m3) và phí rác/vệ sinh trong bảng CauHinhDichVu.",
+                    "A2 (Xóa hóa đơn hoặc chỉ số): Chỉ cho phép xóa hóa đơn khi DaThanhToan == 0 và chỉ cho xóa chỉ số điện nước khi phòng/tháng đó chưa lập hóa đơn."
+                  ],
+                  "exception_flow": [
+                    "E1 (Thiếu chỉ số hoặc trùng kỳ): Chưa ghi chỉ số DienNuoc hoặc phòng/tháng/năm đã có hóa đơn → chặn lập hóa đơn và hướng dẫn ghi chỉ số trước.",
+                    "E2 (Chỉ số âm hoặc nhỏ hơn chỉ số cũ): ChiSoDienMoi < ChiSoDienCu hoặc ChiSoNuocMoi < ChiSoNuocCu → cảnh báo lỗi nhập liệu.",
+                    "E3 (Số tiền thu không hợp lệ): Số tiền <= 0 hoặc vượt quá số tiền còn nợ → từ chối giao dịch thanh toán."
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Luồng hoạt động kết hợp từ khâu kiểm tra điều kiện lập hóa đơn đến bước khóa dòng thanh toán được minh họa trong Biểu đồ hoạt động Hình 2.15."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/act_05_taichinh.png",
+                  "caption": "Biểu đồ hoạt động UC05: Lập hóa đơn và Thanh toán hóa đơn",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 10.2
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Chi tiết trình tự gọi hàm giữa frmThanhToanHoaDon, ThanhToanBLL, HoaDonDAL, ThanhToanDAL và CSDL khi xử lý một giao dịch thu tiền được biểu diễn ở Biểu đồ trình tự Hình 2.16 và Biểu đồ cộng tác Hình 2.17."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/seq_05_taichinh.png",
+                  "caption": "Biểu đồ trình tự UC05: Thanh toán hóa đơn phòng",
+                  "max_width_cm": 15.2,
+                  "max_height_cm": 9.2
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/comm_05_taichinh.png",
+                  "caption": "Biểu đồ cộng tác UC05: Thanh toán hóa đơn phòng",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Biểu đồ trạng thái của đối tượng Hóa đơn (HoaDon) tại Hình 2.18 làm rõ điều kiện chuyển từ 'Chưa thanh toán' sang 'Thanh toán một phần', 'Đã thanh toán' hoặc 'Đã xóa'. Biểu đồ lớp phân rã cho UC05 được trình bày tại Hình 2.19."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/state_05_taichinh.png",
+                  "caption": "Biểu đồ trạng thái đối tượng Hóa đơn (HoaDon)",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 10.2
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/cls_05_taichinh.png",
+                  "caption": "Biểu đồ lớp UC05: Quản lý dịch vụ và tài chính",
+                  "max_width_cm": 15.0,
+                  "max_height_cm": 10.8
+                }
+              ]
+            },
+            {
+              "title": "2.2.4. Phân rã Use Case Quản trị tài khoản, vai trò và phân quyền (UC07)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Use Case UC07 đảm nhận chức năng bảo mật và kiểm soát truy cập theo vai trò động (RBAC) dành riêng cho Quản trị viên (hoặc tài khoản được cấp quyền trên module TaiKhoan). Biểu đồ Use Case phân rã của UC07 được trình bày tại Hình 2.20."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/uc_07_taikhoan.png",
+                  "caption": "Biểu đồ Use Case phân rã UC07: Quản trị tài khoản và phân quyền",
+                  "max_width_cm": 14.5,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bảng 2.6 đặc tả chi tiết nghiệp vụ quản lý tài khoản, vai trò và ma trận phân quyền của UC07 cùng các chốt chặn an toàn nhằm bảo vệ tài khoản Admin duy nhất."
+                },
+                {
+                  "type": "use_case_spec",
+                  "caption": "Đặc tả Use Case UC07: Quản trị tài khoản, vai trò và phân quyền",
+                  "name": "Quản trị tài khoản, vai trò và phân quyền RBAC",
+                  "code": "UC07",
+                  "description": "Cho phép Quản trị viên tạo mới, sửa, khóa/mở khóa, đặt lại mật khẩu, xóa tài khoản người dùng với mật khẩu băm BCrypt; đồng thời quản lý vai trò động và ma trận quyền Xem/Thêm/Sửa/Xóa cho từng module.",
+                  "primary_actor": "Quản trị viên (Admin)",
+                  "secondary_actor": "Không có",
+                  "preconditions": "Người dùng đã đăng nhập với vai trò Admin hoặc vai trò được cấp quyền tương ứng trên ModuleSystem.TaiKhoan.",
+                  "postconditions": "Thông tin tài khoản (lưu MatKhauHash) hoặc ma trận PhanQuyen được cập nhật trong CSDL; nếu sửa quyền của vai trò đang đăng nhập thì UserSession được đồng bộ ngay.",
+                  "main_flow": [
+                    "1. Quản trị viên mở màn hình UCTaiKhoan (gồm 2 tab: Tài khoản và Vai trò & Phân quyền).",
+                    "2. Tại tab Tài khoản, Admin nhấn 'Thêm mới' để mở frmChiTietTaiKhoan và nhập TenDangNhap, HoTen, VaiTro, TrangThai cùng mật khẩu khởi tạo.",
+                    "3. Giao diện cập nhật trực quan 6 tiêu chí độ mạnh mật khẩu qua UIHelper.UpdatePasswordStrengthLabel.",
+                    "4. Khi nhấn Lưu, TaiKhoanBLL.InsertTaiKhoan kiểm tra quyền UserSession.CanAdd(TaiKhoan), độ dài/ký tự TenDangNhap, trùng lặp tên đăng nhập và gọi PasswordCheck.ValidatePasswordStrength.",
+                    "5. PasswordCheck.HashPassword băm mật khẩu bằng BCrypt (workFactor = 11).",
+                    "6. TaiKhoanDAL.InsertTaiKhoan ghi bản ghi vào bảng TaiKhoan và làm mới lưới hiển thị (không trả về MatKhauHash lên DataGridView)."
+                  ],
+                  "alt_flow": [
+                    "A1 (Khóa / Mở khóa / Sửa / Đặt lại mật khẩu / Xóa tài khoản): Admin thao tác trên dòng chọn; BLL chặn tự khóa/tự hạ quyền/tự xóa chính mình và chặn thao tác làm mất Admin hoạt động cuối cùng (CountActiveAdmin <= 0).",
+                    "A2 (Quản lý vai trò & ma trận phân quyền): Tại tab Vai trò, Admin tạo vai trò qua frmChiTietVaiTro và cấu hình quyền Xem/Thêm/Sửa/Xóa cho 6 module; khi tick Thêm/Sửa/Xóa hệ thống tự bật Xem, khi lưu VaiTroBLL.NormalizePermissions chuẩn hóa đủ 6 module và đồng bộ UserSession nếu trùng vai trò hiện tại."
+                  ],
+                  "exception_flow": [
+                    "E1 (Từ chối truy cập): UserSession.CanView/Add/Edit/Delete(TaiKhoan) trả về false → ném UnauthorizedAccessException.",
+                    "E2 (Mật khẩu yếu hoặc trùng tên đăng nhập): Thiếu chữ hoa/thường/số/ký tự đặc biệt, chứa khoảng trắng hoặc dưới 6 ký tự → báo chi tiết tiêu chí còn thiếu.",
+                    "E3 (Vi phạm bảo vệ Admin/Vai trò): Cố xóa vai trò 'Admin', xóa vai trò đang có tài khoản sử dụng, hoặc khóa Admin cuối cùng → chặn thao tác."
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Quy trình kiểm tra quyền, đánh giá mật khẩu và băm BCrypt khi tạo tài khoản mới được mô tả trong Biểu đồ hoạt động Hình 2.21."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/act_07_taikhoan.png",
+                  "caption": "Biểu đồ hoạt động UC07: Tạo mới tài khoản người dùng",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.8
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Các thông điệp phối hợp giữa frmChiTietTaiKhoan, TaiKhoanBLL, lớp tiện ích PasswordCheck, TaiKhoanDAL và CSDL được trình bày tại Biểu đồ trình tự Hình 2.22 và Biểu đồ cộng tác Hình 2.23."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/seq_07_taikhoan.png",
+                  "caption": "Biểu đồ trình tự UC07: Tạo mới tài khoản và băm mật khẩu BCrypt",
+                  "max_width_cm": 15.2,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/comm_07_taikhoan.png",
+                  "caption": "Biểu đồ cộng tác UC07: Tạo mới tài khoản người dùng",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.5
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Trạng thái hoạt động của một tài khoản người dùng (Hoạt động, Bị khóa, Đã xóa) cùng các điều kiện bảo vệ được mô hình hóa ở Hình 2.24, và kiến trúc lớp phục vụ UC07 được tổng hợp tại Biểu đồ lớp Hình 2.25."
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/state_07_taikhoan.png",
+                  "caption": "Biểu đồ trạng thái đối tượng Tài khoản (TaiKhoan)",
+                  "max_width_cm": 14.8,
+                  "max_height_cm": 9.8
+                },
+                {
+                  "type": "figure",
+                  "path": "diagrams/cls_07_taikhoan.png",
+                  "caption": "Biểu đồ lớp UC07: Quản trị tài khoản và phân quyền RBAC",
+                  "max_width_cm": 15.0,
+                  "max_height_cm": 10.0
+                }
+              ]
+            },
+            {
+              "title": "2.2.5. Tổng hợp các Use Case bổ trợ (UC01, UC02, UC06)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Bên cạnh bốn Use Case trọng tâm đã phân rã đầy đủ 7 thành phần ở các tiểu mục 2.2.1 đến 2.2.4, ba Use Case còn lại gồm UC01 (Xác thực & quản lý phiên), UC02 (Quản lý hồ sơ sinh viên) và UC06 (Thống kê & xuất báo cáo) được tổng hợp các chức năng con, lớp xử lý và quy tắc nghiệp vụ cốt lõi trong Bảng 2.7 để bảo đảm bao phủ toàn bộ phạm vi hệ thống."
+                },
+                {
+                  "type": "table",
+                  "caption": "Tổng hợp thiết kế và quy tắc nghiệp vụ của UC01, UC02 và UC06",
+                  "col_widths_cm": [2.0, 4.0, 4.2, 5.8],
+                  "col_alignments": ["center", "left", "left", "left"],
+                  "font_size_pt": 12.0,
+                  "headers": ["Mã UC", "Chức năng con", "Lớp GUI / BLL / DAL", "Quy tắc nghiệp vụ chính"],
+                  "rows": [
+                    ["UC01", "Đăng nhập, nạp phân quyền RBAC, đổi mật khẩu cá nhân, đăng xuất", "frmDangNhap, frmDoiMatKhau, MainForm, TaiKhoanBLL, VaiTroBLL, UserSession", "Xác thực BCrypt; chặn tài khoản TrangThai = 0; xóa MatKhauHash trước khi lưu vào UserSession; vòng lặp Retry khi đăng xuất trong Program.cs."],
+                    ["UC02", "Xem danh sách, tìm kiếm/lọc giới tính, thêm, xem chi tiết, sửa, xóa sinh viên", "UCSinhVien, frmChiTietSinhVien, SinhVienBLL, SinhVienDAL", "Kiểm tra không rỗng MaSV/HoTen/CCCD/GioiTinh; kiểm tra duy nhất MaSV và CCCD (CheckCCCDExists); chặn xóa sinh viên đã có bản ghi HopDong."],
+                    ["UC06", "Dashboard tổng quan, thống kê phòng, báo cáo doanh thu tháng/quý, công nợ SV, xuất Excel .xlsx", "UCThongKe, ThongKeBLL, ThongKeDAL, XlsxWriter", "Đối soát số người ở theo HopDong với module Phòng; phân bổ doanh thu theo tỷ trọng (phần dư lớn nhất); chia đều nợ hóa đơn cho SV lưu trú trong kỳ (hạn = NgayLap + 15 ngày); xuất Excel 2 sheet bằng ZipArchive."]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2.3. Biểu đồ lớp tổng quát của hệ thống",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Tổng hợp từ các biểu đồ lớp phân rã ở mục 2.2 và thiết kế tầng DTO/CSDL của dự án, Biểu đồ lớp tổng quát toàn hệ thống được xây dựng tại Hình 2.26. Biểu đồ phản ánh đầy đủ 11 lớp thực thể cốt lõi, các thuộc tính dữ liệu, phương thức/thuộc tính tính toán cùng quan hệ kết hợp (Association), hợp thành (Composition) và phụ thuộc (Dependency) kèm bội số hai đầu chính xác theo nghiệp vụ."
+            },
+            {
+              "type": "figure",
+              "path": "diagrams/cls_tongquat.png",
+              "caption": "Biểu đồ lớp tổng quát các thực thể cốt lõi của hệ thống",
+              "max_width_cm": 15.2,
+              "max_height_cm": 14.5
+            },
+            {
+              "type": "paragraph",
+              "text": "Bảng 2.8 đối chiếu chi tiết từng lớp thực thể trong Biểu đồ lớp tổng quát với tên bảng, khóa chính (PK) và khóa ngoại (FK) tương ứng trong CSDL SQL Server QuanLyKyTucXa."
+            },
+            {
+              "type": "table",
+              "caption": "Đối chiếu 11 lớp thực thể với các bảng trong CSDL QuanLyKyTucXa",
+              "col_widths_cm": [3.8, 3.6, 2.8, 5.8],
+              "col_alignments": ["left", "left", "left", "left"],
+              "font_size_pt": 12.0,
+              "headers": ["Tên lớp (DTO)", "Bảng CSDL", "Khóa chính (PK)", "Khóa ngoại (FK) & Ghi chú thiết kế"],
+              "rows": [
+                ["SinhVien", "SinhVien", "MaSV", "Lưu thông tin định danh cá nhân (CCCD duy nhất)."],
+                ["DayNha", "DayNha", "MaKhu", "TenKhu có ràng buộc UNIQUE; lưu thông tin dãy nhà."],
+                ["Phong", "Phong", "MaPhong", "Liên kết dãy nhà qua TenKhu; SoNguoiHienTai tính từ SoGiuongToiDa - SoGiuongTrong."],
+                ["HopDongDTO", "HopDong", "MaHopDong", "FK: MaSV → SinhVien(MaSV), MaPhong → Phong(MaPhong)."],
+                ["DienNuocDTO", "DienNuoc", "MaDienNuoc", "FK: MaPhong → Phong(MaPhong); UNIQUE (MaPhong, Thang, Nam)."],
+                ["CauHinhDichVuDTO", "CauHinhDichVu", "MaDichVu", "Lưu đơn giá điện (DIEN), nước (NUOC), vệ sinh (RAC/RAC_VESINH)."],
+                ["HoaDonDTO", "HoaDon", "MaHoaDon", "FK: MaPhong → Phong(MaPhong); UNIQUE (MaPhong, Thang, Nam); tính ConNo = TongTien - DaThanhToan."],
+                ["ThanhToanDTO", "LichSuThanhToan", "MaThanhToan", "FK: MaHoaDon → HoaDon(MaHoaDon) ON DELETE CASCADE."],
+                ["VaiTroDTO", "VaiTro", "MaVaiTro", "Quản lý vai trò động (mặc định Admin, NhanVien)."],
+                ["TaiKhoanDTO", "TaiKhoan", "MaTaiKhoan", "FK: VaiTro → VaiTro(MaVaiTro); TenDangNhap UNIQUE; lưu mật khẩu băm BCrypt."],
+                ["PhanQuyenDTO", "PhanQuyen", "(MaVaiTro, MaModule)", "FK: MaVaiTro → VaiTro(MaVaiTro) ON DELETE CASCADE; lưu 4 cờ Xem/Thêm/Sửa/Xóa."]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2.4. Biểu đồ thành phần (Component Diagram)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Giải pháp phần mềm QuanLyKyTucXa được tổ chức theo kiến trúc phân tầng 3 lớp kết hợp thư viện đối tượng truyền tải dữ liệu (DTO), tách biệt rõ trách nhiệm giữa giao diện, xử lý nghiệp vụ và truy cập CSDL. Biểu đồ thành phần tại Hình 2.27 minh họa bốn thành phần chính tương ứng với 4 project trong tệp giải pháp QuanLyKyTucXa.sln và CSDL SQL Server."
+            },
+            {
+              "type": "figure",
+              "path": "diagrams/comp_system.png",
+              "caption": "Biểu đồ thành phần kiến trúc 3 tầng và DTO của Hệ thống QuanLyKyTucXa",
+              "max_width_cm": 15.4,
+              "max_height_cm": 11.5
+            },
+            {
+              "type": "paragraph",
+              "text": "Cơ chế phụ thuộc giữa các thành phần tuân thủ nguyên tắc một chiều từ trên xuống: tầng GUI (QuanLyKyTucXa.GUI) chỉ tham chiếu đến tầng BLL và DTO, tuyệt đối không gọi trực tiếp xuống DAL hoặc SQL Server; tầng BLL (QuanLyKyTucXa.BLL) tiếp nhận DTO, kiểm tra quy tắc nghiệp vụ, sử dụng các tiện ích nội bộ (PasswordCheck, XlsxWriter) và gọi tầng DAL; tầng DAL (QuanLyKyTucXa.DAL) thực thi truy vấn SQL Server thông qua lớp lõi DatabaseHelper và ánh xạ kết quả trả về cho BLL."
+            }
+          ]
+        },
+        {
+          "title": "2.5. Biểu đồ triển khai (Deployment Diagram)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Phản ánh đúng kiến trúc ứng dụng desktop hiện tại của dự án (không vẽ thêm hạ tầng máy chủ web hoặc cụm phân tán không tồn tại), mô hình triển khai vật lý gồm hai nút (Node) chính: máy trạm Windows chạy ứng dụng WinForms (.NET Framework 4.8) và máy chủ CSDL SQL Server LocalDB (theo chuỗi kết nối trong App.config) hoặc SQL Server trong mạng nội bộ. Giao tiếp giữa hai nút sử dụng trình điều khiển ADO.NET (System.Data.SqlClient) qua giao thức TDS trên Named Pipes hoặc TCP/IP, như thể hiện tại Hình 2.28."
+            },
+            {
+              "type": "figure",
+              "path": "diagrams/deploy_system.png",
+              "caption": "Biểu đồ triển khai vật lý Hệ thống QuanLyKyTucXa",
+              "max_width_cm": 15.2,
+              "max_height_cm": 10.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "CHƯƠNG 3: SINH MÃ TRÌNH VÀ THIẾT KẾ GIAO DIỆN",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "3.1. Mã trình",
+          "blocks": [],
+          "subsections": [
+            {
+              "title": "3.1.1. Ngôn ngữ, công nghệ và môi trường phát triển",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Hệ thống được lập trình bằng ngôn ngữ C# trên nền tảng Microsoft .NET Framework, sử dụng mô hình giao diện Windows Forms và kết nối trực tiếp hệ quản trị CSDL SQL Server thông qua ADO.NET. Toàn bộ thông số công nghệ thực tế được trích xuất từ các tệp cấu hình dự án (.csproj, packages.config, App.config) được tổng hợp trong Bảng 3.1."
+                },
+                {
+                  "type": "table",
+                  "caption": "Thông số công nghệ và thư viện sử dụng trong dự án QuanLyKyTucXa",
+                  "col_widths_cm": [4.2, 5.8, 6.0],
+                  "col_alignments": ["left", "left", "left"],
+                  "font_size_pt": 12.0,
+                  "headers": ["Thành phần / Lớp", "Công nghệ / Thư viện thực tế", "Vai trò trong hệ thống"],
+                  "rows": [
+                    ["Ngôn ngữ & Runtime", "C# / .NET Framework 4.8 (GUI) & 4.7.2 (DTO, DAL, BLL)", "Nền tảng phát triển ứng dụng WinForms và các thư viện lớp nghiệp vụ."],
+                    ["Giao diện người dùng", "Windows Forms + ReaLTaiizor v3.8.2.1 + GDI+ (UIHelper)", "Xây dựng giao diện hiện đại, vẽ biểu tượng vector và biểu đồ thống kê."],
+                    ["Truy cập dữ liệu", "ADO.NET (System.Data.SqlClient, System.Configuration)", "Quản lý kết nối SqlConnection, SqlCommand, SqlTransaction và tham số hóa SQL."],
+                    ["Bảo mật mật khẩu", "BCrypt.Net-Next v4.0.3 (work factor = 11)", "Băm và xác thực mật khẩu an toàn trong PasswordCheck.cs."],
+                    ["Xuất tệp Excel", "System.IO.Compression (ZipArchive) – XlsxWriter.cs", "Tự sinh tệp .xlsx chuẩn OOXML gồm 2 sheet công nợ không phụ thuộc thư viện ngoài."],
+                    ["Cơ sở dữ liệu", "Microsoft SQL Server / LocalDB ((localdb)\\MSSQLLocalDB)", "Lưu trữ CSDL QuanLyKyTucXa gồm 11 bảng quan hệ."]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "3.1.2. Cấu trúc giải pháp và tổ chức mã nguồn",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Giải pháp QuanLyKyTucXa.sln được chia thành 4 project độc lập cùng tệp kịch bản cập nhật CSDL Database_DichVuTaiChinh.sql. Cấu trúc thư mục thực tế của toàn bộ giải pháp được tổ chức như sau:"
+                },
+                {
+                  "type": "code_block",
+                  "label": "Cấu trúc thư mục mã nguồn giải pháp QuanLyKyTucXa",
+                  "code": "QuanLyKyTucXa/\n├── QuanLyKyTucXa.sln\n├── Database_DichVuTaiChinh.sql\n├── QuanLyKyTucXa.DTO/  (14 tệp: Thực thể DTO, ModuleSystem, UserSession)\n├── QuanLyKyTucXa.DAL/  (10 tệp: DatabaseHelper + 9 lớp *DAL.cs)\n├── QuanLyKyTucXa.BLL/  (9 lớp *BLL.cs + UTIL/PasswordCheck, XlsxWriter)\n└── QuanLyKyTucXa.GUI/  (Program, MainForm, frmDangNhap, UIHelper,\n                         6 UserControl UC*, 11 Form chi tiết)"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bảng 3.2 thống kê đầy đủ các module đã triển khai thực tế kèm các lớp tương ứng qua ba tầng của kiến trúc hệ thống."
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng ánh xạ các module chức năng thực tế trên 3 tầng mã nguồn",
+                  "col_widths_cm": [3.5, 4.2, 4.3, 4.0],
+                  "col_alignments": ["left", "left", "left", "left"],
+                  "font_size_pt": 11.5,
+                  "headers": ["Module chức năng", "Tầng GUI (UserControl / Form)", "Tầng BLL & Tiện ích", "Tầng DAL & DTO"],
+                  "rows": [
+                    ["Xác thực & Phiên", "Program.cs, frmDangNhap, frmDoiMatKhau, MainForm", "TaiKhoanBLL, VaiTroBLL, PasswordCheck", "TaiKhoanDAL, VaiTroDAL, UserSession, ModuleSystem"],
+                    ["Quản lý Sinh viên", "UCSinhVien, frmChiTietSinhVien", "SinhVienBLL", "SinhVienDAL, SinhVien"],
+                    ["Quản lý Phòng & Dãy nhà", "UCPhong, frmChiTietPhong, frmChiTietDayNha", "PhongBLL", "PhongDAL, Phong, DayNha"],
+                    ["Quản lý Hợp đồng", "UCHopDong, frmLapHopDong, frmChuyenPhong", "HopDongBLL", "HopDongDAL, HopDongDTO"],
+                    ["Dịch vụ & Tài chính", "UCDichVuTaiChinh, frmGhiDienNuoc, frmLapHoaDon, frmThanhToanHoaDon, frmCauHinhDonGia", "DienNuocBLL, HoaDonBLL, ThanhToanBLL", "DienNuocDAL, HoaDonDAL, ThanhToanDAL, DienNuocDTO, HoaDonDTO, ThanhToanDTO, CauHinhDichVuDTO"],
+                    ["Thống kê & Báo cáo", "UCThongKe", "ThongKeBLL, XlsxWriter", "ThongKeDAL, ThongKeDTO"],
+                    ["Tài khoản & Phân quyền", "UCTaiKhoan, frmChiTietTaiKhoan, frmChiTietVaiTro", "TaiKhoanBLL, VaiTroBLL, PasswordCheck", "TaiKhoanDAL, VaiTroDAL, TaiKhoanDTO, VaiTroDTO, PhanQuyenDTO"]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "3.1.3. Một số đoạn mã nguồn tiêu biểu",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Phần này trích dẫn nguyên bản một số đoạn mã nguồn trọng tâm từ các tầng DAL, BLL và DTO của dự án nhằm minh họa cách hiện thực hóa giao dịch toàn vẹn, bảo mật mật khẩu, phân quyền RBAC và thuật toán phân bổ công nợ."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Đoạn mã đầu tiên trích từ phương thức HopDongDAL.ChuyenPhong cho thấy toàn bộ 4 bước cập nhật hợp đồng cũ, trả giường phòng cũ, lập hợp đồng mới và trừ giường phòng mới được gói gọn trong một SqlTransaction nhằm ngăn chặn sai lệch sĩ số phòng khi phát sinh lỗi:"
+                },
+                {
+                  "type": "code_block",
+                  "label": "Trích đoạn HopDongDAL.cs – Giao dịch chuyển phòng toàn vẹn dữ liệu",
+                  "code": "public bool ChuyenPhong(string maHDCu, string maPhongCu, HopDongDTO hdMoi)\n{\n    if (!int.TryParse(maHDCu, out int maHopDongCuInt))\n        throw new ArgumentException(\"Mã hợp đồng cũ không hợp lệ.\");\n\n    using (SqlConnection conn = new SqlConnection(ConnectionString))\n    {\n        conn.Open();\n        using (SqlTransaction trans = conn.BeginTransaction())\n        {\n            try\n            {\n                const string sqlUpdateOldHD = @\"\n                    UPDATE HopDong\n                    SET TrangThai = N'Đã chuyển phòng',\n                        NgayKetThuc = GETDATE()\n                    WHERE MaHopDong = @MaHDCu AND TrangThai = N'Đang hiệu lực'\";\n                // Cập nhật HĐ cũ -> +1 giường phòng cũ -> tạo HĐ mới -> -1 giường phòng mới\n                TangGiuongTrongCore(conn, trans, maPhongCu, 1);\n                InsertHopDongCore(conn, trans, hdMoi);\n                GiamGiuongTrongCore(conn, trans, hdMoi.MaPhong);\n                trans.Commit();\n                return true;\n            }\n            catch { try { trans.Rollback(); } catch { } throw; }\n        }\n    }\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Đoạn mã thứ hai trích từ ThanhToanDAL.ThanhToanHoaDon minh họa kỹ thuật sử dụng gợi ý khóa WITH (UPDLOCK, ROWLOCK) khi truy vấn hóa đơn trong giao dịch thanh toán, giúp tránh xung đột ghi đồng thời khi thu tiền nhiều đợt:"
+                },
+                {
+                  "type": "code_block",
+                  "label": "Trích đoạn ThanhToanDAL.cs – Khóa dòng khi thanh toán hóa đơn",
+                  "code": "const string sqlSelect = @\"\nSELECT TongTien, ISNULL(DaThanhToan, 0) AS DaThanhToan, TrangThai \nFROM HoaDon WITH (UPDLOCK, ROWLOCK)\nWHERE MaHoaDon = @MaHoaDon\";\n// Kiểm tra số tiền thu không vượt quá ConNo = TongTien - DaThanhToan\ndecimal daThanhToanMoi = daThanhToanHienTai + soTienThanhToan;\nstring trangThaiMoi = (daThanhToanMoi >= tongTien) ? \"Đã thanh toán\" : \"Thanh toán một phần\";\n// Cập nhật DaThanhToan, TrangThai trong HoaDon và INSERT phiếu thu vào LichSuThanhToan"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Đoạn mã thứ ba trích từ TaiKhoanBLL.Authenticate và UserSession.cs cho thấy cơ chế xác thực mật khẩu bằng BCrypt, xóa bỏ chuỗi băm trước khi lưu phiên và kiểm tra quyền động trên từng module:"
+                },
+                {
+                  "type": "code_block",
+                  "label": "Trích đoạn TaiKhoanBLL.cs & UserSession.cs – Xác thực BCrypt và phân quyền RBAC",
+                  "code": "public TaiKhoanDTO Authenticate(string username, string password)\n{\n    TaiKhoanDTO user = taiKhoanDAL.GetTaiKhoanByUsername(username.Trim());\n    if (user == null || !PasswordCheck.VerifyPassword(password, user.MatKhauHash))\n        throw new Exception(\"Tên đăng nhập hoặc mật khẩu không chính xác!\");\n    if (!user.TrangThai)\n        throw new Exception(\"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Quản trị viên để được hỗ trợ!\");\n    user.MatKhauHash = null;\n    return user;\n}\n// Trong UserSession.cs:\npublic static bool CanView(string maModule)\n{\n    if (!IsLoggedIn) return false;\n    if (IsAdmin) return true;\n    PhanQuyenDTO p = GetPermission(maModule);\n    return p != null && p.CoQuyenXem;\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Đoạn mã thứ tư trích từ ThongKeBLL.PhanBoTheoTyTrong cài đặt phương pháp phần dư lớn nhất (Largest Remainder Method) để phân bổ doanh thu hoặc công nợ thành số nguyên VNĐ theo tỷ trọng các loại phí mà tổng các phần luôn bằng chính xác số tiền gốc:"
+                },
+                {
+                  "type": "code_block",
+                  "label": "Trích đoạn ThongKeBLL.cs – Phân bổ tiền theo tỷ trọng không lệch 1 đồng",
+                  "code": "public static decimal[] PhanBoTheoTyTrong(decimal soTien, decimal[] trongSo)\n{\n    int n = trongSo.Length;\n    decimal[] kq = new decimal[n];\n    decimal tong = Math.Round(Math.Abs(soTien), 0, MidpointRounding.AwayFromZero);\n    decimal W = trongSo.Sum(w => Math.Max(0, w));\n    decimal[] du = new decimal[n];\n    decimal daChia = 0;\n    for (int i = 0; i < n; i++)\n    {\n        decimal raw = tong * Math.Max(0, trongSo[i]) / W;\n        kq[i] = Math.Floor(raw); du[i] = raw - kq[i]; daChia += kq[i];\n    }\n    int conLai = (int)(tong - daChia);\n    foreach (int i in Enumerable.Range(0, n).OrderByDescending(i => du[i]).ThenBy(i => i).Take(conLai))\n        kq[i] += 1;\n    return kq;\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3.2. Thiết kế giao diện",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Hệ thống giao diện người dùng (GUI) của QuanLyKyTucXa được thiết kế nhất quán theo phong cách hiện đại với bảng màu dịu mắt, nút menu bo góc (ModernMenuButton), biểu tượng vector vẽ bằng GDI+ (IconHelper) và lưới dữ liệu chuẩn hóa qua UIHelper.FormatModernDataGridView. Do chưa thu thập ảnh chụp màn hình chạy thực tế trên SQL Server, các vị trí hình ảnh dưới đây sử dụng khung đánh dấu trung thực để sinh viên bổ sung ảnh chụp ứng dụng thật trước khi nộp."
+            }
+          ],
+          "subsections": [
+            {
+              "title": "3.2.1. Màn hình đăng nhập và giao diện chính (frmDangNhap & MainForm)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Màn hình frmDangNhap cung cấp giao diện xác thực không viền có thể kéo rê, nút bật/tắt ẩn hiện mật khẩu (btnTogglePass) và nhãn thông báo lỗi trực quan. Sau khi đăng nhập thành công, MainForm hiển thị thanh điều hướng bên trái chứa 6 nút module nghiệp vụ (tự động ẩn/hiện theo quyền UserSession.CanView), khu vực hồ sơ người dùng (nhấp vào để mở frmDoiMatKhau), nút Đăng xuất và vùng chứa pnlContainer nạp các UserControl tương ứng."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Màn hình Đăng nhập (frmDangNhap)]",
+                  "description": "Sinh viên chạy ứng dụng QuanLyKyTucXa.GUI, chụp màn hình frmDangNhap và thay vào khung này.",
+                  "caption": "Giao diện màn hình Đăng nhập hệ thống (frmDangNhap)"
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Giao diện chính (MainForm)]",
+                  "description": "Chụp màn hình MainForm sau khi đăng nhập thành công (hiển thị menu bên trái và thông tin người dùng).",
+                  "caption": "Giao diện chính của Hệ thống Quản lý Ký túc xá (MainForm)"
+                }
+              ]
+            },
+            {
+              "title": "3.2.2. Giao diện Quản lý Sinh viên và Quản lý Phòng – Dãy nhà",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCSinhVien gồm 4 thẻ thống kê tóm tắt (tổng sinh viên, tỷ lệ Nam, tỷ lệ Nữ, số sinh viên đã có hợp đồng/chưa xếp phòng), thanh tìm kiếm theo từ khóa/lọc giới tính và bảng DataGridView tự động tô màu trạng thái ('Đang lưu trú' / 'Chưa xếp phòng'). Nhấn Thêm mới, Sửa hoặc nhấp đúp dòng sẽ mở hộp thoại frmChiTietSinhVien để nhập hoặc xem chi tiết hồ sơ."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Sinh viên (UCSinhVien)]",
+                  "description": "Chụp màn hình UCSinhVien hiển thị 4 thẻ tổng quan, bộ lọc và bảng danh sách sinh viên.",
+                  "caption": "Giao diện module Quản lý Sinh viên (UCSinhVien)"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCPhong tổ chức hai tab tách biệt: tab Phòng (kèm bộ lọc dãy nhà, trạng thái và form frmChiTietPhong tự động đồng bộ số giường trống theo sức chứa và số người đang ở) và tab Dãy nhà (kèm form frmChiTietDayNha)."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Phòng và Dãy nhà (UCPhong)]",
+                  "description": "Chụp màn hình UCPhong hiển thị danh sách phòng và dãy nhà.",
+                  "caption": "Giao diện module Quản lý Phòng và Dãy nhà (UCPhong)"
+                }
+              ]
+            },
+            {
+              "title": "3.2.3. Giao diện Quản lý Hợp đồng lưu trú (UCHopDong)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCHopDong hiển thị 4 thẻ thống kê (tổng hợp đồng, đang hiệu lực, sắp hết hạn trong 30 ngày, đã kết thúc), thanh lọc trạng thái và lưới danh sách hợp đồng. Các nút Chuyển phòng (frmChuyenPhong) và Thanh lý chỉ được kích hoạt khi dòng được chọn đang ở trạng thái 'Đang hiệu lực' và tài khoản có quyền tương ứng. Nút Lập hợp đồng mở form frmLapHopDong ưu tiên đưa sinh viên chưa xếp phòng lên đầu danh sách."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Hợp đồng (UCHopDong)]",
+                  "description": "Chụp màn hình UCHopDong hoặc form lập hợp đồng/chuyển phòng.",
+                  "caption": "Giao diện module Quản lý Hợp đồng lưu trú (UCHopDong)"
+                }
+              ]
+            },
+            {
+              "title": "3.2.4. Giao diện Dịch vụ & Tài chính (UCDichVuTaiChinh)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCDichVuTaiChinh tích hợp 3 tab nghiệp vụ trên cùng một màn hình: Tab Hóa đơn & Công nợ, Tab Chỉ số Điện Nước và Tab Lịch sử thu tiền, kèm 4 thẻ thống kê tài chính (tổng hóa đơn, tổng phải thu, tổng đã thu, tổng còn nợ). Từ đây người dùng thao tác nhanh các form con frmCauHinhDonGia, frmGhiDienNuoc (tự gợi ý chỉ số tháng trước), frmLapHoaDon (tự đồng bộ tiền phòng và điện nước) và frmThanhToanHoaDon (hỗ trợ trả hết hoặc trả một phần)."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Dịch vụ & Tài chính (UCDichVuTaiChinh)]",
+                  "description": "Chụp màn hình UCDichVuTaiChinh hiển thị các thẻ tài chính và bảng hóa đơn.",
+                  "caption": "Giao diện module Quản lý Dịch vụ & Tài chính (UCDichVuTaiChinh)"
+                }
+              ]
+            },
+            {
+              "title": "3.2.5. Giao diện Thống kê & Báo cáo và Quản trị Tài khoản",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCThongKe gồm 4 tab chuyên sâu: Tổng quan Dashboard (7 thẻ chỉ số + 3 biểu đồ GDI+ hình tròn donut và biểu đồ cột theo tháng/quý + bảng công nợ tóm tắt), Thống kê Phòng (kèm dải cảnh báo bất thường/lệch bộ đếm), Báo cáo Doanh thu (biểu đồ phân loại nguồn thu, tăng trưởng kỳ) và Công nợ Sinh viên (phân trang 20 dòng/trang, xem chi tiết từng hóa đơn nợ và nút xuất tệp Excel .xlsx)."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Thống kê & Báo cáo (UCThongKe)]",
+                  "description": "Chụp màn hình UCThongKe (tab Tổng quan Dashboard hoặc tab Công nợ).",
+                  "caption": "Giao diện module Thống kê & Báo cáo (UCThongKe)"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Giao diện UCTaiKhoan dành cho Quản trị viên gồm 2 tab: Tab Tài khoản (tìm kiếm/lọc, Thêm/Sửa qua frmChiTietTaiKhoan, Khóa/Mở khóa, Đặt lại mật khẩu mặc định Ktx@123, Xóa) và Tab Vai trò & Phân quyền (danh sách vai trò bên trái kết hợp bảng ma trận checkbox 6 module × 4 quyền Xem/Thêm/Sửa/Xóa bên phải)."
+                },
+                {
+                  "type": "placeholder_figure",
+                  "title": "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Tài khoản & Phân quyền (UCTaiKhoan)]",
+                  "description": "Chụp màn hình UCTaiKhoan hiển thị danh sách tài khoản hoặc ma trận phân quyền RBAC.",
+                  "caption": "Giao diện Quản lý Tài khoản & Phân quyền (UCTaiKhoan)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conclusion": {
+    "title": "KẾT LUẬN",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Sau quá trình phân tích thiết kế hướng đối tượng theo chuẩn PTTKHĐT và khảo sát đối chiếu mã nguồn thực tế, đề tài \"Xây dựng Hệ thống Quản lý Ký túc xá Sinh viên (WinForms C#)\" đã hoàn thành mục tiêu đề ra là mô hình hóa đầy đủ kiến trúc hệ thống bằng UML và xây dựng ứng dụng desktop quản lý KTX hoạt động trên nền tảng .NET Framework và SQL Server."
+      },
+      {
+        "type": "paragraph",
+        "text": "Về kết quả chức năng đã triển khai trong mã nguồn thực tế, hệ thống đáp ứng trọn vẹn 7 nhóm chức năng cốt lõi gồm: xác thực tài khoản và phiên người dùng (frmDangNhap, frmDoiMatKhau, UserSession); quản lý hồ sơ sinh viên kiểm soát trùng CCCD và ràng buộc hợp đồng (UCSinhVien); quản lý phòng và dãy nhà tự đồng bộ tên khu và số giường trống (UCPhong); quản lý vòng đời hợp đồng lưu trú gồm lập mới, chuyển phòng, thanh lý và tự động quét hợp đồng hết hạn trong SqlTransaction (UCHopDong); quản lý cấu hình đơn giá dịch vụ, ghi chỉ số điện nước, lập hóa đơn và thanh toán nhiều đợt có khóa dòng UPDLOCK (UCDichVuTaiChinh); thống kê tình trạng phòng, báo cáo doanh thu, công nợ chia đều theo sinh viên và xuất Excel .xlsx 2 sheet (UCThongKe); cùng quản trị tài khoản, vai trò động và ma trận phân quyền RBAC 6 module (UCTaiKhoan)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Về mặt kỹ thuật và phương pháp luận, báo cáo đã vận dụng thống nhất quy trình phân tích thiết kế hướng đối tượng với ma trận ánh xạ đồng bộ từ yêu cầu chức năng (Chương 1) sang hệ thống các biểu đồ UML ở Chương 2 (Use Case, Activity, Sequence, Communication, State, Class, Component, Deployment), kết hợp kiến trúc 3 tầng + DTO, thuật toán băm mật khẩu BCrypt (work factor 11), kỹ thuật lập trình giao dịch ADO.NET và tự sinh tệp OOXML bằng ZipArchive."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bên cạnh các kết quả đạt được, việc đối chiếu trung thực với mã nguồn hiện tại cho thấy hệ thống vẫn còn một số hạn chế cần khắc phục: (1) Thư mục dự án mới lưu trữ script bổ sung Database_DichVuTaiChinh.sql, chưa có script SQL khởi tạo trọn bộ 11 bảng gốc từ đầu; (2) Liên kết giữa bảng Phong và DayNha hiện đang dựa trên TenKhu thay vì khóa ngoại chuẩn MaKhu; (3) Các phương thức BackupDatabase, RestoreDatabase và Register đã được cài đặt ở tầng DAL/BLL nhưng chưa gắn giao diện kích hoạt trên UCTaiKhoan và frmDangNhap; (4) Bảng HoaDon chưa có cột HanThanhToan lưu trực tiếp trong CSDL (module thống kê đang quy ước hạn thanh toán bằng NgayLap + 15 ngày) và chưa tích hợp chức năng xuất/in hóa đơn, phiếu thu ra giấy hoặc PDF."
+      },
+      {
+        "type": "paragraph",
+        "text": "Trong hướng phát triển tiếp theo, hệ thống có khả năng mở rộng thực tế theo các hướng: hoàn thiện bộ script khởi tạo CSDL chuẩn hóa khóa ngoại MaKhu và bổ sung cột HanThanhToan; tích hợp giao diện sao lưu/phục hồi CSDL và in ấn phiếu thu/hóa đơn trực tiếp; đồng thời xây dựng thêm phân hệ Web hoặc ứng dụng di động kết nối chung CSDL để sinh viên có thể tự tra cứu phòng ở, hóa đơn điện nước và thực hiện thanh toán trực tuyến."
+      }
+    ]
+  },
+  "references": [
+    {
+      "index": 1,
+      "author": "Khoa Công nghệ thông tin – Trường Đại học Điện lực",
+      "title": "Hướng dẫn trình bày các giấy tờ và cuốn báo cáo",
+      "publisher": "Trường Đại học Điện lực",
+      "place_year": "Hà Nội – 2019",
+      "italic_title": true
+    },
+    {
+      "index": 2,
+      "author": "Object Management Group (OMG)",
+      "title": "OMG Unified Modeling Language (OMG UML), Version 2.5.1",
+      "publisher": "Object Management Group",
+      "place_year": "Needham, MA – 2017",
+      "italic_title": true
+    },
+    {
+      "index": 3,
+      "author": "Microsoft Corporation",
+      "title": ".NET Framework Guide & C# Documentation",
+      "publisher": "Microsoft Learn",
+      "place_year": "Redmond – 2024",
+      "italic_title": true
+    },
+    {
+      "index": 4,
+      "author": "Microsoft Corporation",
+      "title": "Windows Forms Desktop Guide & ADO.NET Overview",
+      "publisher": "Microsoft Learn",
+      "place_year": "Redmond – 2024",
+      "italic_title": true
+    },
+    {
+      "index": 5,
+      "author": "Microsoft Corporation",
+      "title": "SQL Server Technical Documentation (T-SQL & Transactions)",
+      "publisher": "Microsoft Learn",
+      "place_year": "Redmond – 2024",
+      "italic_title": true
+    }
+  ],
+  "appendices": [
+    {
+      "title": "Phụ lục A. Kịch bản cập nhật CSDL Module Dịch vụ & Tài chính (Database_DichVuTaiChinh.sql)",
+      "new_page": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Phụ lục này trích nguyên văn kịch bản SQL bổ sung thực tế hiện có trong thư mục gốc của dự án (Database_DichVuTaiChinh.sql) dùng để khởi tạo bảng CauHinhDichVu, bổ sung các cột chi tiết trên bảng HoaDon và tạo bảng LichSuThanhToan."
+        },
+        {
+          "type": "code_block",
+          "label": "Nội dung tệp Database_DichVuTaiChinh.sql",
+          "code": "USE QuanLyKyTucXa;\nGO\n\nIF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'CauHinhDichVu')\nBEGIN\n    CREATE TABLE CauHinhDichVu (\n        Id INT IDENTITY(1,1) PRIMARY KEY,\n        MaDichVu NVARCHAR(50) NOT NULL UNIQUE,\n        TenDichVu NVARCHAR(100) NOT NULL,\n        DonGia DECIMAL(18,2) NOT NULL DEFAULT 0,\n        DonViTinh NVARCHAR(20) NOT NULL,\n        NgayCapNhat DATETIME DEFAULT GETDATE(),\n        GhiChu NVARCHAR(255) NULL\n    );\nEND\nGO\n\n-- Bổ sung cột chi tiết trên bảng HoaDon (TienPhong, SoDienTieuThu,\n-- DonGiaDien, TienDien, SoNuocTieuThu, DonGiaNuoc, TienNuoc,\n-- TienDichVuKhac, DaThanhToan, ConLai, GhiChu) nếu chưa tồn tại\nIF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('HoaDon') AND name = 'DaThanhToan')\n    ALTER TABLE HoaDon ADD DaThanhToan DECIMAL(18,2) DEFAULT 0;\nGO\n\nIF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'LichSuThanhToan')\nBEGIN\n    CREATE TABLE LichSuThanhToan (\n        MaThanhToan INT IDENTITY(1,1) PRIMARY KEY,\n        MaHoaDon INT NOT NULL,\n        NgayThanhToan DATETIME NOT NULL DEFAULT GETDATE(),\n        SoTienThanhToan DECIMAL(18,2) NOT NULL,\n        HinhThucThanhToan NVARCHAR(50) NOT NULL,\n        NguoiThu NVARCHAR(100) NULL,\n        GhiChu NVARCHAR(255) NULL,\n        CONSTRAINT FK_LichSuThanhToan_HoaDon FOREIGN KEY (MaHoaDon)\n            REFERENCES HoaDon(MaHoaDon) ON DELETE CASCADE\n    );\nEND\nGO"
+        }
+      ]
+    },
+    {
+      "title": "Phụ lục B. Danh mục các nội dung sinh viên cần bổ sung trước khi nộp",
+      "new_page": true,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tuân thủ nguyên tắc trung thực học thuật, các thông tin cá nhân chưa được cung cấp và ảnh chụp màn hình ứng dụng chạy thực tế được tổng hợp tại Bảng bên dưới để sinh viên hoàn thiện trước khi in nộp bản chính thức."
+        },
+        {
+          "type": "table",
+          "col_widths_cm": [1.5, 4.5, 10.0],
+          "col_alignments": ["center", "left", "left"],
+          "font_size_pt": 12.0,
+          "headers": ["STT", "Vị trí trong báo cáo", "Nội dung cần sinh viên bổ sung"],
+          "rows": [
+            ["1", "Trang bìa & Phiếu chấm", "Họ và tên sinh viên, Mã sinh viên, Họ và tên giảng viên hướng dẫn, Chuyên ngành, Lớp, Khóa, Tháng/Năm nộp."],
+            ["2", "Mục 3.2.1 – Hình 3.1, 3.2", "Ảnh chụp màn hình thực tế của frmDangNhap và MainForm khi chạy ứng dụng trên máy kết nối SQL Server."],
+            ["3", "Mục 3.2.2 – Hình 3.3, 3.4", "Ảnh chụp màn hình thực tế của UCSinhVien và UCPhong (kèm form chi tiết nếu cần)."],
+            ["4", "Mục 3.2.3 – Hình 3.5", "Ảnh chụp màn hình thực tế của UCHopDong (danh sách hợp đồng, lập mới hoặc chuyển phòng)."],
+            ["5", "Mục 3.2.4 – Hình 3.6", "Ảnh chụp màn hình thực tế của UCDichVuTaiChinh (tab hóa đơn, điện nước hoặc thanh toán)."],
+            ["6", "Mục 3.2.5 – Hình 3.7, 3.8", "Ảnh chụp màn hình thực tế của UCThongKe (Dashboard/Công nợ) và UCTaiKhoan (Tài khoản/Ma trận phân quyền)."],
+            ["7", "Tài liệu tham khảo", "Bổ sung giáo trình/tài liệu riêng theo danh mục giảng viên hướng dẫn yêu cầu (nếu có)."]
+          ]
+        }
+      ]
+    }
+  ]
+}

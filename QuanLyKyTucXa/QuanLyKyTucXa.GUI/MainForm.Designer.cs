@@ -31,9 +31,9 @@ namespace QuanLyKyTucXa.GUI
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.pnlNavList = new System.Windows.Forms.Panel();
             this.btnTaiKhoan = new QuanLyKyTucXa.GUI.ModernMenuButton();
-            this.pnlSpacer6 = new System.Windows.Forms.Panel();
-            this.btnThongKe = new QuanLyKyTucXa.GUI.ModernMenuButton();
             this.pnlSpacer5 = new System.Windows.Forms.Panel();
+            this.btnThongKe = new QuanLyKyTucXa.GUI.ModernMenuButton();
+            this.pnlSpacer6 = new System.Windows.Forms.Panel();
             this.btnDichVuTaiChinh = new QuanLyKyTucXa.GUI.ModernMenuButton();
             this.pnlSpacer4 = new System.Windows.Forms.Panel();
             this.btnHopDong = new QuanLyKyTucXa.GUI.ModernMenuButton();
@@ -43,6 +43,10 @@ namespace QuanLyKyTucXa.GUI
             this.btnSinhVien = new QuanLyKyTucXa.GUI.ModernMenuButton();
             this.pnlSpacer1 = new System.Windows.Forms.Panel();
             this.lblMenuCategory = new System.Windows.Forms.Label();
+            this.pnlLogo = new System.Windows.Forms.Panel();
+            this.lblLogoSub = new System.Windows.Forms.Label();
+            this.lblLogo = new System.Windows.Forms.Label();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.pnlUserSection = new System.Windows.Forms.Panel();
             this.btnDangXuat = new QuanLyKyTucXa.GUI.ModernMenuButton();
             this.btnDoiMatKhau = new QuanLyKyTucXa.GUI.ModernMenuButton();
@@ -51,10 +55,6 @@ namespace QuanLyKyTucXa.GUI
             this.lblUserName = new System.Windows.Forms.Label();
             this.picAvatar = new System.Windows.Forms.PictureBox();
             this.pnlUserDivider = new System.Windows.Forms.Panel();
-            this.pnlLogo = new System.Windows.Forms.Panel();
-            this.lblLogoSub = new System.Windows.Forms.Label();
-            this.lblLogo = new System.Windows.Forms.Label();
-            this.picLogo = new System.Windows.Forms.PictureBox();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.btnMinApp = new System.Windows.Forms.Button();
@@ -63,11 +63,11 @@ namespace QuanLyKyTucXa.GUI
             this.pnlContainer = new System.Windows.Forms.Panel();
             this.pnlMenu.SuspendLayout();
             this.pnlNavList.SuspendLayout();
+            this.pnlLogo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlUserSection.SuspendLayout();
             this.pnlUserInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).BeginInit();
-            this.pnlLogo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlHeader.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -103,8 +103,72 @@ namespace QuanLyKyTucXa.GUI
             this.pnlNavList.Location = new System.Drawing.Point(0, 80);
             this.pnlNavList.Name = "pnlNavList";
             this.pnlNavList.Padding = new System.Windows.Forms.Padding(14, 12, 14, 10);
-            this.pnlNavList.Size = new System.Drawing.Size(260, 580);
+            this.pnlNavList.Size = new System.Drawing.Size(260, 550);
             this.pnlNavList.TabIndex = 1;
+            // 
+            // btnTaiKhoan
+            // 
+            this.btnTaiKhoan.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnTaiKhoan.ActiveForeColor = System.Drawing.Color.White;
+            this.btnTaiKhoan.BorderRadius = 10;
+            this.btnTaiKhoan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTaiKhoan.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnTaiKhoan.FlatAppearance.BorderSize = 0;
+            this.btnTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTaiKhoan.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTaiKhoan.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
+            this.btnTaiKhoan.HoverForeColor = System.Drawing.Color.White;
+            this.btnTaiKhoan.IsActive = false;
+            this.btnTaiKhoan.Location = new System.Drawing.Point(14, 308);
+            this.btnTaiKhoan.Name = "btnTaiKhoan";
+            this.btnTaiKhoan.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
+            this.btnTaiKhoan.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnTaiKhoan.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btnTaiKhoan.Size = new System.Drawing.Size(232, 44);
+            this.btnTaiKhoan.TabIndex = 9;
+            this.btnTaiKhoan.Text = "Quản lý Tài khoản";
+            this.btnTaiKhoan.UseVisualStyleBackColor = true;
+            this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
+            // 
+            // pnlSpacer5
+            // 
+            this.pnlSpacer5.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlSpacer5.Location = new System.Drawing.Point(14, 300);
+            this.pnlSpacer5.Name = "pnlSpacer5";
+            this.pnlSpacer5.Size = new System.Drawing.Size(232, 8);
+            this.pnlSpacer5.TabIndex = 8;
+            // 
+            // btnThongKe
+            // 
+            this.btnThongKe.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnThongKe.ActiveForeColor = System.Drawing.Color.White;
+            this.btnThongKe.BorderRadius = 10;
+            this.btnThongKe.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnThongKe.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnThongKe.FlatAppearance.BorderSize = 0;
+            this.btnThongKe.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThongKe.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThongKe.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
+            this.btnThongKe.HoverForeColor = System.Drawing.Color.White;
+            this.btnThongKe.IsActive = false;
+            this.btnThongKe.Location = new System.Drawing.Point(14, 256);
+            this.btnThongKe.Name = "btnThongKe";
+            this.btnThongKe.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
+            this.btnThongKe.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnThongKe.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btnThongKe.Size = new System.Drawing.Size(232, 44);
+            this.btnThongKe.TabIndex = 8;
+            this.btnThongKe.Text = "Quản lý Thống kê";
+            this.btnThongKe.UseVisualStyleBackColor = true;
+            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
+            // 
+            // pnlSpacer6
+            // 
+            this.pnlSpacer6.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlSpacer6.Location = new System.Drawing.Point(14, 248);
+            this.pnlSpacer6.Name = "pnlSpacer6";
+            this.pnlSpacer6.Size = new System.Drawing.Size(232, 8);
+            this.pnlSpacer6.TabIndex = 8;
             // 
             // btnDichVuTaiChinh
             // 
@@ -119,7 +183,7 @@ namespace QuanLyKyTucXa.GUI
             this.btnDichVuTaiChinh.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
             this.btnDichVuTaiChinh.HoverForeColor = System.Drawing.Color.White;
             this.btnDichVuTaiChinh.IsActive = false;
-            this.btnDichVuTaiChinh.Location = new System.Drawing.Point(14, 224);
+            this.btnDichVuTaiChinh.Location = new System.Drawing.Point(14, 204);
             this.btnDichVuTaiChinh.Name = "btnDichVuTaiChinh";
             this.btnDichVuTaiChinh.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
             this.btnDichVuTaiChinh.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
@@ -133,7 +197,7 @@ namespace QuanLyKyTucXa.GUI
             // pnlSpacer4
             // 
             this.pnlSpacer4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer4.Location = new System.Drawing.Point(14, 216);
+            this.pnlSpacer4.Location = new System.Drawing.Point(14, 196);
             this.pnlSpacer4.Name = "pnlSpacer4";
             this.pnlSpacer4.Size = new System.Drawing.Size(232, 8);
             this.pnlSpacer4.TabIndex = 6;
@@ -151,7 +215,7 @@ namespace QuanLyKyTucXa.GUI
             this.btnHopDong.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
             this.btnHopDong.HoverForeColor = System.Drawing.Color.White;
             this.btnHopDong.IsActive = false;
-            this.btnHopDong.Location = new System.Drawing.Point(14, 172);
+            this.btnHopDong.Location = new System.Drawing.Point(14, 152);
             this.btnHopDong.Name = "btnHopDong";
             this.btnHopDong.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
             this.btnHopDong.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
@@ -162,75 +226,10 @@ namespace QuanLyKyTucXa.GUI
             this.btnHopDong.UseVisualStyleBackColor = true;
             this.btnHopDong.Click += new System.EventHandler(this.btnHopDong_Click);
             // 
-            // btnThongKe
-            // 
-            this.btnThongKe.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnThongKe.ActiveForeColor = System.Drawing.Color.White;
-            this.btnThongKe.BorderRadius = 10;
-            this.btnThongKe.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnThongKe.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnThongKe.FlatAppearance.BorderSize = 0;
-            this.btnThongKe.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThongKe.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThongKe.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
-            this.btnThongKe.HoverForeColor = System.Drawing.Color.White;
-            this.btnThongKe.IsActive = false;
-            this.btnThongKe.Location = new System.Drawing.Point(14, 276);
-            this.btnThongKe.Name = "btnThongKe";
-            this.btnThongKe.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
-            this.btnThongKe.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnThongKe.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
-            this.btnThongKe.Size = new System.Drawing.Size(232, 44);
-            this.btnThongKe.TabIndex = 8;
-            this.btnThongKe.Text = "Quản lý Thống kê";
-            this.btnThongKe.UseVisualStyleBackColor = true;
-            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
-            // 
-            // pnlSpacer6
-            // 
-            this.pnlSpacer6.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer6.Location = new System.Drawing.Point(14, 268);
-            this.pnlSpacer6.Name = "pnlSpacer6";
-            this.pnlSpacer6.Size = new System.Drawing.Size(232, 8);
-            this.pnlSpacer6.TabIndex = 8;
-            // 
-            // btnTaiKhoan
-            // 
-            this.btnTaiKhoan.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnTaiKhoan.ActiveForeColor = System.Drawing.Color.White;
-            this.btnTaiKhoan.BorderRadius = 10;
-            this.btnTaiKhoan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTaiKhoan.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnTaiKhoan.FlatAppearance.BorderSize = 0;
-            this.btnTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTaiKhoan.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTaiKhoan.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
-            this.btnTaiKhoan.HoverForeColor = System.Drawing.Color.White;
-            this.btnTaiKhoan.IsActive = false;
-            this.btnTaiKhoan.Location = new System.Drawing.Point(14, 276);
-            this.btnTaiKhoan.Name = "btnTaiKhoan";
-            this.btnTaiKhoan.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
-            this.btnTaiKhoan.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnTaiKhoan.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
-            this.btnTaiKhoan.Size = new System.Drawing.Size(232, 44);
-            this.btnTaiKhoan.TabIndex = 9;
-            this.btnTaiKhoan.Text = "Quản lý Tài khoản";
-            this.btnTaiKhoan.UseVisualStyleBackColor = true;
-            this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
-            // 
-            // pnlSpacer5
-            // 
-            this.pnlSpacer5.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer5.Location = new System.Drawing.Point(14, 268);
-            this.pnlSpacer5.Name = "pnlSpacer5";
-            this.pnlSpacer5.Size = new System.Drawing.Size(232, 8);
-            this.pnlSpacer5.TabIndex = 8;
-
-            // 
             // pnlSpacer3
             // 
             this.pnlSpacer3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer3.Location = new System.Drawing.Point(14, 164);
+            this.pnlSpacer3.Location = new System.Drawing.Point(14, 144);
             this.pnlSpacer3.Name = "pnlSpacer3";
             this.pnlSpacer3.Size = new System.Drawing.Size(232, 8);
             this.pnlSpacer3.TabIndex = 4;
@@ -248,7 +247,7 @@ namespace QuanLyKyTucXa.GUI
             this.btnPhong.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
             this.btnPhong.HoverForeColor = System.Drawing.Color.White;
             this.btnPhong.IsActive = false;
-            this.btnPhong.Location = new System.Drawing.Point(14, 120);
+            this.btnPhong.Location = new System.Drawing.Point(14, 100);
             this.btnPhong.Name = "btnPhong";
             this.btnPhong.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
             this.btnPhong.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
@@ -262,7 +261,7 @@ namespace QuanLyKyTucXa.GUI
             // pnlSpacer2
             // 
             this.pnlSpacer2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer2.Location = new System.Drawing.Point(14, 112);
+            this.pnlSpacer2.Location = new System.Drawing.Point(14, 92);
             this.pnlSpacer2.Name = "pnlSpacer2";
             this.pnlSpacer2.Size = new System.Drawing.Size(232, 8);
             this.pnlSpacer2.TabIndex = 2;
@@ -280,7 +279,7 @@ namespace QuanLyKyTucXa.GUI
             this.btnSinhVien.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
             this.btnSinhVien.HoverForeColor = System.Drawing.Color.White;
             this.btnSinhVien.IsActive = true;
-            this.btnSinhVien.Location = new System.Drawing.Point(14, 68);
+            this.btnSinhVien.Location = new System.Drawing.Point(14, 48);
             this.btnSinhVien.Name = "btnSinhVien";
             this.btnSinhVien.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
             this.btnSinhVien.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
@@ -294,7 +293,7 @@ namespace QuanLyKyTucXa.GUI
             // pnlSpacer1
             // 
             this.pnlSpacer1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSpacer1.Location = new System.Drawing.Point(14, 60);
+            this.pnlSpacer1.Location = new System.Drawing.Point(14, 40);
             this.pnlSpacer1.Name = "pnlSpacer1";
             this.pnlSpacer1.Size = new System.Drawing.Size(232, 8);
             this.pnlSpacer1.TabIndex = 0;
@@ -312,6 +311,49 @@ namespace QuanLyKyTucXa.GUI
             this.lblMenuCategory.Text = "DANH MỤC HỆ THỐNG";
             this.lblMenuCategory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // pnlLogo
+            // 
+            this.pnlLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
+            this.pnlLogo.Controls.Add(this.lblLogoSub);
+            this.pnlLogo.Controls.Add(this.lblLogo);
+            this.pnlLogo.Controls.Add(this.picLogo);
+            this.pnlLogo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlLogo.Location = new System.Drawing.Point(0, 0);
+            this.pnlLogo.Name = "pnlLogo";
+            this.pnlLogo.Size = new System.Drawing.Size(260, 80);
+            this.pnlLogo.TabIndex = 0;
+            // 
+            // lblLogoSub
+            // 
+            this.lblLogoSub.AutoSize = true;
+            this.lblLogoSub.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogoSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
+            this.lblLogoSub.Location = new System.Drawing.Point(62, 44);
+            this.lblLogoSub.Name = "lblLogoSub";
+            this.lblLogoSub.Size = new System.Drawing.Size(105, 12);
+            this.lblLogoSub.TabIndex = 2;
+            this.lblLogoSub.Text = "HỆ THỐNG QUẢN LÝ";
+            // 
+            // lblLogo
+            // 
+            this.lblLogo.AutoSize = true;
+            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogo.ForeColor = System.Drawing.Color.White;
+            this.lblLogo.Location = new System.Drawing.Point(60, 20);
+            this.lblLogo.Name = "lblLogo";
+            this.lblLogo.Size = new System.Drawing.Size(97, 23);
+            this.lblLogo.TabIndex = 1;
+            this.lblLogo.Text = "KÝ TÚC XÁ";
+            // 
+            // picLogo
+            // 
+            this.picLogo.Location = new System.Drawing.Point(16, 20);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(38, 38);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            this.picLogo.TabIndex = 0;
+            this.picLogo.TabStop = false;
+            // 
             // pnlUserSection
             // 
             this.pnlUserSection.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
@@ -325,29 +367,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlUserSection.Padding = new System.Windows.Forms.Padding(14, 8, 14, 12);
             this.pnlUserSection.Size = new System.Drawing.Size(260, 170);
             this.pnlUserSection.TabIndex = 2;
-            // 
-            // btnDoiMatKhau
-            // 
-            this.btnDoiMatKhau.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnDoiMatKhau.ActiveForeColor = System.Drawing.Color.White;
-            this.btnDoiMatKhau.BorderRadius = 10;
-            this.btnDoiMatKhau.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDoiMatKhau.FlatAppearance.BorderSize = 0;
-            this.btnDoiMatKhau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDoiMatKhau.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDoiMatKhau.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
-            this.btnDoiMatKhau.HoverForeColor = System.Drawing.Color.White;
-            this.btnDoiMatKhau.IsActive = false;
-            this.btnDoiMatKhau.Location = new System.Drawing.Point(14, 76);
-            this.btnDoiMatKhau.Name = "btnDoiMatKhau";
-            this.btnDoiMatKhau.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
-            this.btnDoiMatKhau.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnDoiMatKhau.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
-            this.btnDoiMatKhau.Size = new System.Drawing.Size(232, 38);
-            this.btnDoiMatKhau.TabIndex = 2;
-            this.btnDoiMatKhau.Text = "Đổi mật khẩu";
-            this.btnDoiMatKhau.UseVisualStyleBackColor = true;
-            this.btnDoiMatKhau.Click += new System.EventHandler(this.btnDoiMatKhau_Click);
             // 
             // btnDangXuat
             // 
@@ -372,6 +391,29 @@ namespace QuanLyKyTucXa.GUI
             this.btnDangXuat.UseVisualStyleBackColor = true;
             this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
             // 
+            // btnDoiMatKhau
+            // 
+            this.btnDoiMatKhau.ActiveBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnDoiMatKhau.ActiveForeColor = System.Drawing.Color.White;
+            this.btnDoiMatKhau.BorderRadius = 10;
+            this.btnDoiMatKhau.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDoiMatKhau.FlatAppearance.BorderSize = 0;
+            this.btnDoiMatKhau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDoiMatKhau.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDoiMatKhau.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(45)))), ((int)(((byte)(75)))));
+            this.btnDoiMatKhau.HoverForeColor = System.Drawing.Color.White;
+            this.btnDoiMatKhau.IsActive = false;
+            this.btnDoiMatKhau.Location = new System.Drawing.Point(14, 76);
+            this.btnDoiMatKhau.Name = "btnDoiMatKhau";
+            this.btnDoiMatKhau.NormalBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(38)))), ((int)(((byte)(66)))));
+            this.btnDoiMatKhau.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnDoiMatKhau.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btnDoiMatKhau.Size = new System.Drawing.Size(232, 38);
+            this.btnDoiMatKhau.TabIndex = 2;
+            this.btnDoiMatKhau.Text = "Đổi mật khẩu";
+            this.btnDoiMatKhau.UseVisualStyleBackColor = true;
+            this.btnDoiMatKhau.Click += new System.EventHandler(this.btnDoiMatKhau_Click);
+            // 
             // pnlUserInfo
             // 
             this.pnlUserInfo.BackColor = System.Drawing.Color.Transparent;
@@ -391,7 +433,7 @@ namespace QuanLyKyTucXa.GUI
             this.lblUserRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(211)))), ((int)(((byte)(153)))));
             this.lblUserRole.Location = new System.Drawing.Point(46, 34);
             this.lblUserRole.Name = "lblUserRole";
-            this.lblUserRole.Size = new System.Drawing.Size(125, 13);
+            this.lblUserRole.Size = new System.Drawing.Size(122, 13);
             this.lblUserRole.TabIndex = 2;
             this.lblUserRole.Text = "● Vai trò: Quản trị viên";
             // 
@@ -402,7 +444,7 @@ namespace QuanLyKyTucXa.GUI
             this.lblUserName.ForeColor = System.Drawing.Color.White;
             this.lblUserName.Location = new System.Drawing.Point(46, 12);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(89, 17);
+            this.lblUserName.Size = new System.Drawing.Size(85, 17);
             this.lblUserName.TabIndex = 1;
             this.lblUserName.Text = "Ban Quản Lý";
             // 
@@ -424,49 +466,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlUserDivider.Size = new System.Drawing.Size(232, 1);
             this.pnlUserDivider.TabIndex = 0;
             // 
-            // pnlLogo
-            // 
-            this.pnlLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.pnlLogo.Controls.Add(this.lblLogoSub);
-            this.pnlLogo.Controls.Add(this.lblLogo);
-            this.pnlLogo.Controls.Add(this.picLogo);
-            this.pnlLogo.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlLogo.Location = new System.Drawing.Point(0, 0);
-            this.pnlLogo.Name = "pnlLogo";
-            this.pnlLogo.Size = new System.Drawing.Size(260, 80);
-            this.pnlLogo.TabIndex = 0;
-            // 
-            // lblLogoSub
-            // 
-            this.lblLogoSub.AutoSize = true;
-            this.lblLogoSub.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLogoSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblLogoSub.Location = new System.Drawing.Point(62, 44);
-            this.lblLogoSub.Name = "lblLogoSub";
-            this.lblLogoSub.Size = new System.Drawing.Size(109, 12);
-            this.lblLogoSub.TabIndex = 2;
-            this.lblLogoSub.Text = "HỆ THỐNG QUẢN LÝ";
-            // 
-            // lblLogo
-            // 
-            this.lblLogo.AutoSize = true;
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLogo.ForeColor = System.Drawing.Color.White;
-            this.lblLogo.Location = new System.Drawing.Point(60, 20);
-            this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(107, 23);
-            this.lblLogo.TabIndex = 1;
-            this.lblLogo.Text = "KÝ TÚC XÁ";
-            // 
-            // picLogo
-            // 
-            this.picLogo.Location = new System.Drawing.Point(16, 20);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(38, 38);
-            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.picLogo.TabIndex = 0;
-            this.picLogo.TabStop = false;
-            // 
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.White;
@@ -480,37 +479,18 @@ namespace QuanLyKyTucXa.GUI
             this.pnlHeader.Size = new System.Drawing.Size(940, 60);
             this.pnlHeader.TabIndex = 1;
             // 
-            // btnCloseApp
+            // lblHeaderTitle
             // 
-            this.btnCloseApp.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnCloseApp.FlatAppearance.BorderSize = 0;
-            this.btnCloseApp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
-            this.btnCloseApp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCloseApp.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCloseApp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.btnCloseApp.Location = new System.Drawing.Point(892, 0);
-            this.btnCloseApp.Name = "btnCloseApp";
-            this.btnCloseApp.Size = new System.Drawing.Size(48, 60);
-            this.btnCloseApp.TabIndex = 3;
-            this.btnCloseApp.Text = "✕";
-            this.btnCloseApp.UseVisualStyleBackColor = true;
-            this.btnCloseApp.Click += new System.EventHandler(this.btnCloseApp_Click);
-            // 
-            // btnMaxApp
-            // 
-            this.btnMaxApp.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnMaxApp.FlatAppearance.BorderSize = 0;
-            this.btnMaxApp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.btnMaxApp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMaxApp.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMaxApp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.btnMaxApp.Location = new System.Drawing.Point(844, 0);
-            this.btnMaxApp.Name = "btnMaxApp";
-            this.btnMaxApp.Size = new System.Drawing.Size(48, 60);
-            this.btnMaxApp.TabIndex = 2;
-            this.btnMaxApp.Text = "🗖";
-            this.btnMaxApp.UseVisualStyleBackColor = true;
-            this.btnMaxApp.Click += new System.EventHandler(this.btnMaxApp_Click);
+            this.lblHeaderTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeaderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblHeaderTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblHeaderTitle.Name = "lblHeaderTitle";
+            this.lblHeaderTitle.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(796, 60);
+            this.lblHeaderTitle.TabIndex = 0;
+            this.lblHeaderTitle.Text = "BẢNG ĐIỀU KHIỂN";
+            this.lblHeaderTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnMinApp
             // 
@@ -528,18 +508,37 @@ namespace QuanLyKyTucXa.GUI
             this.btnMinApp.UseVisualStyleBackColor = true;
             this.btnMinApp.Click += new System.EventHandler(this.btnMinApp_Click);
             // 
-            // lblHeaderTitle
+            // btnMaxApp
             // 
-            this.lblHeaderTitle.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeaderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.lblHeaderTitle.Location = new System.Drawing.Point(0, 0);
-            this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.lblHeaderTitle.Size = new System.Drawing.Size(796, 60);
-            this.lblHeaderTitle.TabIndex = 0;
-            this.lblHeaderTitle.Text = "BẢNG ĐIỀU KHIỂN";
-            this.lblHeaderTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMaxApp.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnMaxApp.FlatAppearance.BorderSize = 0;
+            this.btnMaxApp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.btnMaxApp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMaxApp.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMaxApp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnMaxApp.Location = new System.Drawing.Point(844, 0);
+            this.btnMaxApp.Name = "btnMaxApp";
+            this.btnMaxApp.Size = new System.Drawing.Size(48, 60);
+            this.btnMaxApp.TabIndex = 2;
+            this.btnMaxApp.Text = "🗖";
+            this.btnMaxApp.UseVisualStyleBackColor = true;
+            this.btnMaxApp.Click += new System.EventHandler(this.btnMaxApp_Click);
+            // 
+            // btnCloseApp
+            // 
+            this.btnCloseApp.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnCloseApp.FlatAppearance.BorderSize = 0;
+            this.btnCloseApp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            this.btnCloseApp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCloseApp.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCloseApp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnCloseApp.Location = new System.Drawing.Point(892, 0);
+            this.btnCloseApp.Name = "btnCloseApp";
+            this.btnCloseApp.Size = new System.Drawing.Size(48, 60);
+            this.btnCloseApp.TabIndex = 3;
+            this.btnCloseApp.Text = "✕";
+            this.btnCloseApp.UseVisualStyleBackColor = true;
+            this.btnCloseApp.Click += new System.EventHandler(this.btnCloseApp_Click);
             // 
             // pnlContainer
             // 
@@ -549,6 +548,7 @@ namespace QuanLyKyTucXa.GUI
             this.pnlContainer.Name = "pnlContainer";
             this.pnlContainer.Size = new System.Drawing.Size(940, 740);
             this.pnlContainer.TabIndex = 2;
+            this.pnlContainer.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContainer_Paint_1);
             // 
             // MainForm
             // 
@@ -566,13 +566,13 @@ namespace QuanLyKyTucXa.GUI
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.pnlMenu.ResumeLayout(false);
             this.pnlNavList.ResumeLayout(false);
+            this.pnlLogo.ResumeLayout(false);
+            this.pnlLogo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlUserSection.ResumeLayout(false);
             this.pnlUserInfo.ResumeLayout(false);
             this.pnlUserInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).EndInit();
-            this.pnlLogo.ResumeLayout(false);
-            this.pnlLogo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlHeader.ResumeLayout(false);
             this.ResumeLayout(false);
 

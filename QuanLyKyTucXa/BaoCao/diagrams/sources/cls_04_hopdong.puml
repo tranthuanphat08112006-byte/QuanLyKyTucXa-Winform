@@ -1,0 +1,73 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ lớp UC04: Quản lý hợp đồng lưu trú
+class "SinhVien" as SinhVien {
+  + MaSV : string
+  + HoTen : string
+  + CCCD : string
+  + GioiTinh : string
+  + TrangThai : string
+  --
+  + SinhVien(...)
+}
+class "HopDongDTO" as HopDongDTO {
+  + MaHopDong : string
+  + MaSV : string
+  + MaPhong : string
+  + NgayBatDau : DateTime
+  + NgayKetThuc : DateTime
+  + TrangThai : string
+  --
+  + HopDongDTO(...)
+}
+class "Phong" as Phong {
+  + MaPhong : string
+  + LoaiPhong : string
+  + SoGiuongToiDa : int
+  + SoGiuongTrong : int
+  + TrangThai : string
+  --
+  + SoNguoiHienTai : int
+}
+class "HopDongBLL" as HopDongBLL {
+  - hopDongDAL : HopDongDAL
+  --
+  + LapHopDongMoi(hd) : bool
+  + ThanhLyHopDong(maHD, maP) : bool
+  + ChuyenPhong(maHDCu, maPCu, hdMoi) : bool
+  + CapNhatHopDongHetHan() : int
+  - ValidatePhongVaGioiTinh(maSV, maP) : void
+}
+class "HopDongDAL" as HopDongDAL {
+  - dbHelper : DatabaseHelper
+  --
+  + KiemTraSinhVienCoHopDongHieuLuc(maSV) : bool
+  + LapHopDongMoi(hd) : bool
+  + ThanhLyHopDong(maHD, maP) : bool
+  + ChuyenPhong(maHDCu, maPCu, hdMoi) : bool
+  + CapNhatHopDongHetHan() : int
+}
+SinhVien "1" -- "0..*" HopDongDTO : ký
+Phong "1" -- "0..*" HopDongDTO : tiếp nhận
+HopDongBLL "1" -- "1" HopDongDAL : gọi
+HopDongBLL ..> HopDongDTO : xử lý
+@enduml

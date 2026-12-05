@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trạng thái đối tượng Phòng (Phong)
+state "Còn trống" as st1
+st1 : SoGiuongTrong > 0
+state "Đã đầy" as st2
+st2 : SoGiuongTrong = 0
+state "Bảo trì" as st3
+st3 : Ngừng tiếp nhận SV
+[*] --> st1 : Tạo phòng mới [SoGiuongTrong > 0]
+st1 --> st2 : Lập HĐ [SoGiuongTrong - 1 = 0]
+st2 --> st1 : Thanh lý / Chuyển / Hết hạn HĐ
+st1 --> st3 : Cập nhật trạng thái Bảo trì
+st3 --> st1 : Hoàn tất bảo trì
+st1 --> [*] : Xóa phòng [Không còn SV/HĐ]
+@enduml

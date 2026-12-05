@@ -1,0 +1,38 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trình tự UC04: Lập hợp đồng lưu trú mới
+actor "Nhân viên / Admin" as Actor
+boundary "frmLapHopDong" as UI
+control "HopDongBLL" as BLL
+entity "HopDongDAL" as DAL
+entity "CSDL QuanLyKyTucXa" as DB
+Actor -> UI : 1: Chọn SV, phòng, ngày hạn và nhấn Lưu
+UI -> BLL : 2: LapHopDongMoi(HopDongDTO hd)
+BLL -> DAL : 3: KiemTraSinhVienCoHopDongHieuLuc(MaSV)
+BLL -> DAL : 4: GetGioiTinhSinhVien & GetThongTinPhong
+DAL -> DB : 5: Truy vấn thông tin SV và Phòng
+DB --> DAL : 6: Trả về dữ liệu hợp lệ
+BLL -> DAL : 7: LapHopDongMoi(hd)
+DAL -> DB : 8: SqlTransaction: INSERT HopDong + UPDATE Phong (-1 giường)
+DB --> DAL : 9: Commit giao dịch thành công (true)
+UI --> Actor : 10: Thông báo lập hợp đồng thành công
+@enduml

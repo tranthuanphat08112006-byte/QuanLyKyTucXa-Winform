@@ -1,0 +1,85 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ lớp UC07: Quản trị tài khoản và phân quyền RBAC
+class "TaiKhoanDTO" as TaiKhoanDTO {
+  + MaTaiKhoan : int
+  + TenDangNhap : string
+  + MatKhauHash : string
+  + HoTen : string
+  + VaiTro : string
+  + TrangThai : bool
+  --
+  + TrangThaiHienThi : string
+  + VaiTroHienThi : string
+}
+class "VaiTroDTO" as VaiTroDTO {
+  + MaVaiTro : string
+  + TenVaiTro : string
+  + MoTa : string
+  + SoTaiKhoan : int
+  --
+  + ToString() : string
+}
+class "PhanQuyenDTO" as PhanQuyenDTO {
+  + MaVaiTro : string
+  + MaModule : string
+  + CoQuyenXem : bool
+  + CoQuyenThem : bool
+  + CoQuyenSua : bool
+  + CoQuyenXoa : bool
+  --
+  + PhanQuyenDTO(...)
+}
+class "TaiKhoanBLL" as TaiKhoanBLL {
+  - taiKhoanDAL : TaiKhoanDAL
+  - vaiTroDAL : VaiTroDAL
+  --
+  + Authenticate(u, p) : TaiKhoanDTO
+  + InsertTaiKhoan(tk, pass) : bool
+  + UpdateTaiKhoan(tk) : bool
+  + ToggleTrangThai(id) : bool
+  + DeleteTaiKhoan(id) : bool
+}
+class "PasswordCheck" as PasswordCheck {
+  - DefaultWorkFactor : int = 11
+  --
+  + HashPassword(plain) : string
+  + VerifyPassword(plain, hash) : bool
+  + ValidatePasswordStrength(pass) : void
+}
+class "UserSession" as UserSession {
+  - _permissions : Dictionary
+  + CurrentUser : TaiKhoanDTO
+  --
+  + Login(user, perms) : void
+  + CanView(mod) : bool
+  + CanAdd(mod) : bool
+  + CanEdit(mod) : bool
+  + CanDelete(mod) : bool
+  + Logout() : void
+}
+VaiTroDTO "1" -- "0..*" TaiKhoanDTO : gán cho
+VaiTroDTO "1" *-- "0..*" PhanQuyenDTO : sở hữu
+TaiKhoanBLL ..> PasswordCheck : băm/xác thực
+UserSession "1" -- "0..1" TaiKhoanDTO : giữ phiên
+UserSession "1" o-- "0..*" PhanQuyenDTO : cache quyền
+@enduml

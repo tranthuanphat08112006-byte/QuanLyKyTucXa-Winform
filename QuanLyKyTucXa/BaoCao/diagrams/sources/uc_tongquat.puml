@@ -1,0 +1,54 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+left to right direction
+title Biểu đồ Use Case tổng quát Hệ thống Quản lý Ký túc xá
+actor "Nhân viên quản lý KTX" as NV
+actor "Quản trị viên (Admin)" as Admin
+rectangle "Hệ thống Quản lý Ký túc xá (QuanLyKyTucXa)" {
+  usecase "UC01: Xác thực & quản lý phiên" as UC01
+  usecase "UC02: Quản lý hồ sơ sinh viên" as UC02
+  usecase "UC03: Quản lý phòng và dãy nhà" as UC03
+  usecase "UC04: Quản lý hợp đồng lưu trú" as UC04
+  usecase "UC05: Quản lý dịch vụ & tài chính" as UC05
+  usecase "UC06: Thống kê & xuất báo cáo" as UC06
+  usecase "UC07: Quản trị tài khoản & phân quyền" as UC07
+}
+NV --> UC01
+NV --> UC02
+NV --> UC03
+NV --> UC04
+NV --> UC05
+NV --> UC06
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC05
+Admin --> UC06
+Admin --> UC07
+UC02 ..> UC01 : <<include>>
+UC03 ..> UC01 : <<include>>
+UC04 ..> UC01 : <<include>>
+UC05 ..> UC01 : <<include>>
+UC06 ..> UC01 : <<include>>
+UC07 ..> UC01 : <<include>>
+@enduml
