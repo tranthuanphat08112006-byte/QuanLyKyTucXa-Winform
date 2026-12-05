@@ -81,16 +81,6 @@ namespace QuanLyKyTucXa.GUI
             this.lblDashRevVal = new System.Windows.Forms.Label();
             this.lblDashRevTitle = new System.Windows.Forms.Label();
             this.pnlCardRevAccent = new System.Windows.Forms.Panel();
-            this.pnlCardDebtSV = new System.Windows.Forms.Panel();
-            this.lblDashDebtSVSub = new System.Windows.Forms.Label();
-            this.lblDashDebtSVVal = new System.Windows.Forms.Label();
-            this.lblDashDebtSVTitle = new System.Windows.Forms.Label();
-            this.pnlCardDebtSVAccent = new System.Windows.Forms.Panel();
-            this.pnlCardDebtMoney = new System.Windows.Forms.Panel();
-            this.lblDashDebtMoneySub = new System.Windows.Forms.Label();
-            this.lblDashDebtMoneyVal = new System.Windows.Forms.Label();
-            this.lblDashDebtMoneyTitle = new System.Windows.Forms.Label();
-            this.pnlCardDebtMoneyAccent = new System.Windows.Forms.Panel();
             this.lblDashWarning = new System.Windows.Forms.Label();
             this.pnlTopNav.SuspendLayout();
             this.pnlPageDashboard.SuspendLayout();
@@ -117,8 +107,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardEmptyBed.SuspendLayout();
             this.pnlCardFullRoom.SuspendLayout();
             this.pnlCardRev.SuspendLayout();
-            this.pnlCardDebtSV.SuspendLayout();
-            this.pnlCardDebtMoney.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlTopNav
@@ -575,21 +563,17 @@ namespace QuanLyKyTucXa.GUI
             // 
             // tlpCards
             // 
-            this.tlpCards.ColumnCount = 7;
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
+            this.tlpCards.ColumnCount = 5;
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
             this.tlpCards.Controls.Add(this.pnlCardSV, 0, 0);
             this.tlpCards.Controls.Add(this.pnlCardRoom, 1, 0);
             this.tlpCards.Controls.Add(this.pnlCardEmptyBed, 2, 0);
             this.tlpCards.Controls.Add(this.pnlCardFullRoom, 3, 0);
             this.tlpCards.Controls.Add(this.pnlCardRev, 4, 0);
-            this.tlpCards.Controls.Add(this.pnlCardDebtSV, 5, 0);
-            this.tlpCards.Controls.Add(this.pnlCardDebtMoney, 6, 0);
             this.tlpCards.Dock = System.Windows.Forms.DockStyle.Top;
             this.tlpCards.Location = new System.Drawing.Point(0, 28);
             this.tlpCards.Name = "tlpCards";
@@ -610,7 +594,7 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardSV.Location = new System.Drawing.Point(3, 2);
             this.pnlCardSV.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.pnlCardSV.Name = "pnlCardSV";
-            this.pnlCardSV.Size = new System.Drawing.Size(141, 74);
+            this.pnlCardSV.Size = new System.Drawing.Size(200, 74);
             this.pnlCardSV.TabIndex = 0;
             // 
             // lblDashSVSub
@@ -662,10 +646,10 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardRoom.Controls.Add(this.lblDashRoomCardTitle);
             this.pnlCardRoom.Controls.Add(this.pnlCardRoomAccent);
             this.pnlCardRoom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardRoom.Location = new System.Drawing.Point(150, 2);
+            this.pnlCardRoom.Location = new System.Drawing.Point(209, 2);
             this.pnlCardRoom.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.pnlCardRoom.Name = "pnlCardRoom";
-            this.pnlCardRoom.Size = new System.Drawing.Size(141, 74);
+            this.pnlCardRoom.Size = new System.Drawing.Size(200, 74);
             this.pnlCardRoom.TabIndex = 1;
             // 
             // lblDashRoomSub
@@ -717,10 +701,10 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardEmptyBed.Controls.Add(this.lblDashEmptyBedTitle);
             this.pnlCardEmptyBed.Controls.Add(this.pnlCardEmptyBedAccent);
             this.pnlCardEmptyBed.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardEmptyBed.Location = new System.Drawing.Point(297, 2);
+            this.pnlCardEmptyBed.Location = new System.Drawing.Point(415, 2);
             this.pnlCardEmptyBed.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.pnlCardEmptyBed.Name = "pnlCardEmptyBed";
-            this.pnlCardEmptyBed.Size = new System.Drawing.Size(141, 74);
+            this.pnlCardEmptyBed.Size = new System.Drawing.Size(200, 74);
             this.pnlCardEmptyBed.TabIndex = 2;
             // 
             // lblDashEmptyBedSub
@@ -772,10 +756,10 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardFullRoom.Controls.Add(this.lblDashFullRoomTitle);
             this.pnlCardFullRoom.Controls.Add(this.pnlCardFullRoomAccent);
             this.pnlCardFullRoom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardFullRoom.Location = new System.Drawing.Point(444, 2);
+            this.pnlCardFullRoom.Location = new System.Drawing.Point(621, 2);
             this.pnlCardFullRoom.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.pnlCardFullRoom.Name = "pnlCardFullRoom";
-            this.pnlCardFullRoom.Size = new System.Drawing.Size(141, 74);
+            this.pnlCardFullRoom.Size = new System.Drawing.Size(200, 74);
             this.pnlCardFullRoom.TabIndex = 3;
             // 
             // lblDashFullRoomSub
@@ -827,10 +811,10 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardRev.Controls.Add(this.lblDashRevTitle);
             this.pnlCardRev.Controls.Add(this.pnlCardRevAccent);
             this.pnlCardRev.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardRev.Location = new System.Drawing.Point(591, 2);
+            this.pnlCardRev.Location = new System.Drawing.Point(827, 2);
             this.pnlCardRev.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.pnlCardRev.Name = "pnlCardRev";
-            this.pnlCardRev.Size = new System.Drawing.Size(141, 74);
+            this.pnlCardRev.Size = new System.Drawing.Size(202, 74);
             this.pnlCardRev.TabIndex = 4;
             // 
             // lblDashRevSub
@@ -873,116 +857,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardRevAccent.Name = "pnlCardRevAccent";
             this.pnlCardRevAccent.Size = new System.Drawing.Size(4, 74);
             this.pnlCardRevAccent.TabIndex = 3;
-            // 
-            // pnlCardDebtSV
-            // 
-            this.pnlCardDebtSV.BackColor = System.Drawing.Color.White;
-            this.pnlCardDebtSV.Controls.Add(this.lblDashDebtSVSub);
-            this.pnlCardDebtSV.Controls.Add(this.lblDashDebtSVVal);
-            this.pnlCardDebtSV.Controls.Add(this.lblDashDebtSVTitle);
-            this.pnlCardDebtSV.Controls.Add(this.pnlCardDebtSVAccent);
-            this.pnlCardDebtSV.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardDebtSV.Location = new System.Drawing.Point(738, 2);
-            this.pnlCardDebtSV.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.pnlCardDebtSV.Name = "pnlCardDebtSV";
-            this.pnlCardDebtSV.Size = new System.Drawing.Size(141, 74);
-            this.pnlCardDebtSV.TabIndex = 5;
-            // 
-            // lblDashDebtSVSub
-            // 
-            this.lblDashDebtSVSub.AutoSize = true;
-            this.lblDashDebtSVSub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblDashDebtSVSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblDashDebtSVSub.Location = new System.Drawing.Point(10, 52);
-            this.lblDashDebtSVSub.Name = "lblDashDebtSVSub";
-            this.lblDashDebtSVSub.Size = new System.Drawing.Size(0, 12);
-            this.lblDashDebtSVSub.TabIndex = 0;
-            // 
-            // lblDashDebtSVVal
-            // 
-            this.lblDashDebtSVVal.AutoSize = true;
-            this.lblDashDebtSVVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
-            this.lblDashDebtSVVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.lblDashDebtSVVal.Location = new System.Drawing.Point(10, 23);
-            this.lblDashDebtSVVal.Name = "lblDashDebtSVVal";
-            this.lblDashDebtSVVal.Size = new System.Drawing.Size(22, 25);
-            this.lblDashDebtSVVal.TabIndex = 1;
-            this.lblDashDebtSVVal.Text = "0";
-            // 
-            // lblDashDebtSVTitle
-            // 
-            this.lblDashDebtSVTitle.AutoSize = true;
-            this.lblDashDebtSVTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
-            this.lblDashDebtSVTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblDashDebtSVTitle.Location = new System.Drawing.Point(10, 6);
-            this.lblDashDebtSVTitle.Name = "lblDashDebtSVTitle";
-            this.lblDashDebtSVTitle.Size = new System.Drawing.Size(93, 13);
-            this.lblDashDebtSVTitle.TabIndex = 2;
-            this.lblDashDebtSVTitle.Text = "SV ĐANG NỢ PHÍ";
-            // 
-            // pnlCardDebtSVAccent
-            // 
-            this.pnlCardDebtSVAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
-            this.pnlCardDebtSVAccent.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlCardDebtSVAccent.Location = new System.Drawing.Point(0, 0);
-            this.pnlCardDebtSVAccent.Name = "pnlCardDebtSVAccent";
-            this.pnlCardDebtSVAccent.Size = new System.Drawing.Size(4, 74);
-            this.pnlCardDebtSVAccent.TabIndex = 3;
-            // 
-            // pnlCardDebtMoney
-            // 
-            this.pnlCardDebtMoney.BackColor = System.Drawing.Color.White;
-            this.pnlCardDebtMoney.Controls.Add(this.lblDashDebtMoneySub);
-            this.pnlCardDebtMoney.Controls.Add(this.lblDashDebtMoneyVal);
-            this.pnlCardDebtMoney.Controls.Add(this.lblDashDebtMoneyTitle);
-            this.pnlCardDebtMoney.Controls.Add(this.pnlCardDebtMoneyAccent);
-            this.pnlCardDebtMoney.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardDebtMoney.Location = new System.Drawing.Point(885, 2);
-            this.pnlCardDebtMoney.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.pnlCardDebtMoney.Name = "pnlCardDebtMoney";
-            this.pnlCardDebtMoney.Size = new System.Drawing.Size(144, 74);
-            this.pnlCardDebtMoney.TabIndex = 6;
-            // 
-            // lblDashDebtMoneySub
-            // 
-            this.lblDashDebtMoneySub.AutoSize = true;
-            this.lblDashDebtMoneySub.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblDashDebtMoneySub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblDashDebtMoneySub.Location = new System.Drawing.Point(10, 52);
-            this.lblDashDebtMoneySub.Name = "lblDashDebtMoneySub";
-            this.lblDashDebtMoneySub.Size = new System.Drawing.Size(0, 12);
-            this.lblDashDebtMoneySub.TabIndex = 0;
-            // 
-            // lblDashDebtMoneyVal
-            // 
-            this.lblDashDebtMoneyVal.AutoSize = true;
-            this.lblDashDebtMoneyVal.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
-            this.lblDashDebtMoneyVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.lblDashDebtMoneyVal.Location = new System.Drawing.Point(10, 23);
-            this.lblDashDebtMoneyVal.Name = "lblDashDebtMoneyVal";
-            this.lblDashDebtMoneyVal.Size = new System.Drawing.Size(22, 25);
-            this.lblDashDebtMoneyVal.TabIndex = 1;
-            this.lblDashDebtMoneyVal.Text = "0";
-            // 
-            // lblDashDebtMoneyTitle
-            // 
-            this.lblDashDebtMoneyTitle.AutoSize = true;
-            this.lblDashDebtMoneyTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 7.75F, System.Drawing.FontStyle.Bold);
-            this.lblDashDebtMoneyTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblDashDebtMoneyTitle.Location = new System.Drawing.Point(10, 6);
-            this.lblDashDebtMoneyTitle.Name = "lblDashDebtMoneyTitle";
-            this.lblDashDebtMoneyTitle.Size = new System.Drawing.Size(116, 13);
-            this.lblDashDebtMoneyTitle.TabIndex = 2;
-            this.lblDashDebtMoneyTitle.Text = "TỔNG TIỀN CÔNG NỢ";
-            // 
-            // pnlCardDebtMoneyAccent
-            // 
-            this.pnlCardDebtMoneyAccent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.pnlCardDebtMoneyAccent.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlCardDebtMoneyAccent.Location = new System.Drawing.Point(0, 0);
-            this.pnlCardDebtMoneyAccent.Name = "pnlCardDebtMoneyAccent";
-            this.pnlCardDebtMoneyAccent.Size = new System.Drawing.Size(4, 74);
-            this.pnlCardDebtMoneyAccent.TabIndex = 3;
             // 
             // lblDashWarning
             // 
@@ -1045,10 +919,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlCardFullRoom.PerformLayout();
             this.pnlCardRev.ResumeLayout(false);
             this.pnlCardRev.PerformLayout();
-            this.pnlCardDebtSV.ResumeLayout(false);
-            this.pnlCardDebtSV.PerformLayout();
-            this.pnlCardDebtMoney.ResumeLayout(false);
-            this.pnlCardDebtMoney.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -1086,16 +956,6 @@ namespace QuanLyKyTucXa.GUI
         private System.Windows.Forms.Label lblDashRevTitle;
         private System.Windows.Forms.Label lblDashRevVal;
         private System.Windows.Forms.Label lblDashRevSub;
-        private System.Windows.Forms.Panel pnlCardDebtSV;
-        private System.Windows.Forms.Panel pnlCardDebtSVAccent;
-        private System.Windows.Forms.Label lblDashDebtSVTitle;
-        private System.Windows.Forms.Label lblDashDebtSVVal;
-        private System.Windows.Forms.Label lblDashDebtSVSub;
-        private System.Windows.Forms.Panel pnlCardDebtMoney;
-        private System.Windows.Forms.Panel pnlCardDebtMoneyAccent;
-        private System.Windows.Forms.Label lblDashDebtMoneyTitle;
-        private System.Windows.Forms.Label lblDashDebtMoneyVal;
-        private System.Windows.Forms.Label lblDashDebtMoneySub;
         private System.Windows.Forms.TableLayoutPanel tlpCharts;
         private System.Windows.Forms.Panel pnlDashRoomBox;
         private System.Windows.Forms.Label lblDashRoomTitle;

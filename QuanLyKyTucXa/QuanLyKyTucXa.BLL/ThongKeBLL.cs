@@ -13,21 +13,10 @@ namespace QuanLyKyTucXa.BLL
     /// </summary>
     public class ThongKeBLL
     {
-        /// <summary>
-        /// Hạn thanh toán của hóa đơn = Ngày lập + SO_NGAY_HAN_THANH_TOAN.
-        /// Bảng HoaDon hiện chưa có cột hạn thanh toán, đây là quy ước nghiệp vụ của module thống kê.
-        /// </summary>
-        public const int SO_NGAY_HAN_THANH_TOAN = 15;
-
         public const string TT_TRONG = "Trống";
         public const string TT_CON_CHO = "Còn chỗ";
         public const string TT_DA_DAY = "Đã đầy";
         public const string TT_BAT_THUONG = "Bất thường";
-
-        public const string TTTT_CHUA = "Chưa thanh toán";
-        public const string TTTT_MOT_PHAN = "Thanh toán một phần";
-        public const string HAN_QUA_HAN = "Quá hạn";
-        public const string HAN_CHUA_DEN = "Chưa đến hạn";
 
         private readonly ThongKeDAL thongKeDAL = new ThongKeDAL();
 
@@ -293,177 +282,7 @@ namespace QuanLyKyTucXa.BLL
         }
 
         // =====================================================================
-        // 3. CÔNG NỢ SINH VIÊN
-        // =====================================================================
-
-        /// <summary>
-        /// Tổng hợp công nợ theo sinh viên.
-        /// Hóa đơn trong hệ thống được lập theo PHÒNG/THÁNG, vì vậy nghĩa vụ của từng sinh viên
-        /// = phần chia đều hóa đơn cho các sinh viên có hợp đồng lưu trú tại phòng trong tháng đó.
-        /// Số đã thanh toán của hóa đơn cũng được chia đều tương ứng.
-        /// </summary>
-        public KetQuaCongNoDTO GetCongNo(CongNoFilterDTO filter)
-        {
-            return GetCongNo(filter, DateTime.Today);
-        }
-
-        public KetQuaCongNoDTO GetCongNo(CongNoFilterDTO filter, DateTime ngayThongKe)
-        {
-            KiemTraQuyen();
-            if (filter == null) filter = new CongNoFilterDTO();
-
-            int? tuKy = filter.TuKy.HasValue ? filter.TuKy.Value.Year * 100 + filter.TuKy.Value.Month : (int?)null;
-            int? denKy = filter.DenKy.HasValue ? filter.DenKy.Value.Year * 100 + filter.DenKy.Value.Month : (int?)null;
-            if (tuKy.HasValue && denKy.HasValue && tuKy.Value > denKy.Value)
-                throw new ArgumentException("Kỳ bắt đầu không được lớn hơn kỳ kết thúc!");
-            if (filter.LoaiPhi < -1 || filter.LoaiPhi > 3)
-                throw new ArgumentException("Loại phí không hợp lệ!");
-
-            DataTable dt = thongKeDAL.GetHoaDonConNoVaSinhVien(tuKy, denKy, filter.MaPhong);
-            KetQuaCongNoDTO kq = new KetQuaCongNoDTO();
-            List<CongNoChiTietDTO> tatCaChiTiet = new List<CongNoChiTietDTO>();
-            Dictionary<string, DataRow> thongTinSV = new Dictionary<string, DataRow>();
-
-            foreach (var nhomHD in dt.AsEnumerable().GroupBy(r => ToInt(r["MaHoaDon"])))
-            {
-                DataRow first = nhomHD.First();
-                decimal tongTien = Math.Max(0, ToDecimal(first["TongTien"]));
-                decimal daTT = Math.Min(Math.Max(0, ToDecimal(first["DaThanhToan"])), tongTien);
-
-                decimal[] phaiDong = PhanBoTheoTyTrong(tongTien, CoCauHoaDon(first));
-                decimal[] daDong = PhanBoTheoTyTrong(daTT, phaiDong);
-
-                DateTime ngayLap = first["NgayLap"] == DBNull.Value ? new DateTime(ToInt(first["Nam"]), ToInt(first["Thang"]), 1) : Convert.ToDateTime(first["NgayLap"]);
-                DateTime han = ngayLap.Date.AddDays(SO_NGAY_HAN_THANH_TOAN);
-                bool quaHan = ngayThongKe.Date > han;
-
-                List<DataRow> dsSV = nhomHD.Where(r => r["MaSV"] != DBNull.Value).ToList();
-                if (dsSV.Count == 0)
-                {
-                    kq.SoHoaDonKhongXacDinhSV++;
-                    kq.TienNoKhongXacDinhSV += tongTien - daTT;
-                    continue;
-                }
-
-                int n = dsSV.Count;
-                decimal[][] phaiDongSV = new decimal[4][];
-                decimal[][] daDongSV = new decimal[4][];
-                for (int k = 0; k < 4; k++)
-                {
-                    phaiDongSV[k] = ChiaDeu(phaiDong[k], n);
-                    daDongSV[k] = ChiaDeu(daDong[k], n);
-                }
-
-                for (int i = 0; i < n; i++)
-                {
-                    DataRow svRow = dsSV[i];
-                    string maSV = Convert.ToString(svRow["MaSV"]);
-                    if (!thongTinSV.ContainsKey(maSV)) thongTinSV[maSV] = svRow;
-
-                    CongNoChiTietDTO ct = new CongNoChiTietDTO
-                    {
-                        MaHoaDon = nhomHD.Key,
-                        MaSV = maSV,
-                        MaPhong = Convert.ToString(first["MaPhong"]),
-                        TenPhong = Convert.ToString(first["TenPhong"]),
-                        Thang = ToInt(first["Thang"]),
-                        Nam = ToInt(first["Nam"]),
-                        SoSinhVienChiaSe = n,
-                        NgayLap = ngayLap,
-                        HanThanhToan = han,
-                        QuaHan = quaHan
-                    };
-                    for (int k = 0; k < 4; k++)
-                    {
-                        ct.PhaiDongTheoLoai[k] = phaiDongSV[k][i];
-                        ct.DaDongTheoLoai[k] = daDongSV[k][i];
-                    }
-
-                    if (filter.LoaiPhi >= 0)
-                    {
-                        ct.TongPhaiDong = ct.PhaiDongTheoLoai[filter.LoaiPhi];
-                        ct.DaThanhToan = ct.DaDongTheoLoai[filter.LoaiPhi];
-                    }
-                    else
-                    {
-                        ct.TongPhaiDong = ct.PhaiDongTheoLoai.Sum();
-                        ct.DaThanhToan = ct.DaDongTheoLoai.Sum();
-                    }
-
-                    if (ct.ConNo <= 0) continue; // phần này đã trả đủ (hoặc loại phí này không phát sinh)
-
-                    ct.LoaiPhiConNo = string.Join(", ", Enumerable.Range(0, 4)
-                        .Where(k => (filter.LoaiPhi < 0 || filter.LoaiPhi == k) && ct.PhaiDongTheoLoai[k] - ct.DaDongTheoLoai[k] > 0)
-                        .Select(k => LoaiPhi.Ten[k]));
-                    ct.TrangThai = ct.DaThanhToan > 0 ? TTTT_MOT_PHAN : TTTT_CHUA;
-                    tatCaChiTiet.Add(ct);
-                }
-            }
-
-            // ---- Lọc ở cấp từng khoản nợ ----
-            IEnumerable<CongNoChiTietDTO> q = tatCaChiTiet;
-            if (!string.IsNullOrWhiteSpace(filter.TrangThaiThanhToan) && filter.TrangThaiThanhToan != "Tất cả")
-                q = q.Where(c => c.TrangThai == filter.TrangThaiThanhToan);
-            if (filter.TinhTrangHan == HAN_QUA_HAN) q = q.Where(c => c.QuaHan);
-            else if (filter.TinhTrangHan == HAN_CHUA_DEN) q = q.Where(c => !c.QuaHan);
-
-            // ---- Tổng hợp theo sinh viên ----
-            List<CongNoSinhVienDTO> ds = new List<CongNoSinhVienDTO>();
-            foreach (var nhomSV in q.GroupBy(c => c.MaSV))
-            {
-                DataRow sv = thongTinSV[nhomSV.Key];
-                List<CongNoChiTietDTO> items = nhomSV.OrderBy(c => c.Nam).ThenBy(c => c.Thang).ToList();
-                decimal daTra = items.Sum(c => c.DaThanhToan);
-
-                CongNoSinhVienDTO item = new CongNoSinhVienDTO
-                {
-                    MaSV = nhomSV.Key,
-                    HoTen = sv["HoTen"] == DBNull.Value ? "(Không rõ)" : Convert.ToString(sv["HoTen"]),
-                    SDT = Convert.ToString(sv["SDT"]),
-                    PhongDangO = string.IsNullOrWhiteSpace(Convert.ToString(sv["PhongDangO"])) ? "Đã kết thúc lưu trú" : Convert.ToString(sv["PhongDangO"]),
-                    SoKhoanNo = items.Count,
-                    TongPhaiDong = items.Sum(c => c.TongPhaiDong),
-                    DaThanhToan = daTra,
-                    ConNo = items.Sum(c => c.ConNo),
-                    HanThanhToan = items.Min(c => c.HanThanhToan),
-                    CoKhoanQuaHan = items.Any(c => c.QuaHan),
-                    SoTienQuaHan = items.Where(c => c.QuaHan).Sum(c => c.ConNo),
-                    ChiTiet = items,
-                    LoaiPhiConNo = string.Join(", ", LoaiPhi.Ten.Where(t => items.Any(c => (c.LoaiPhiConNo ?? "").Contains(t))))
-                };
-                item.TrangThai = (daTra > 0 ? TTTT_MOT_PHAN : TTTT_CHUA) + (item.CoKhoanQuaHan ? " - " + HAN_QUA_HAN : "");
-                ds.Add(item);
-            }
-
-            // ---- Tìm kiếm theo mã SV / họ tên ----
-            if (!string.IsNullOrWhiteSpace(filter.TuKhoa))
-            {
-                string k = filter.TuKhoa.Trim();
-                ds = ds.Where(s => Contains(s.MaSV, k) || Contains(s.HoTen, k)).ToList();
-            }
-
-            ds = ds.OrderByDescending(s => s.CoKhoanQuaHan).ThenByDescending(s => s.ConNo).ThenBy(s => s.MaSV).ToList();
-            for (int i = 0; i < ds.Count; i++) ds[i].STT = i + 1;
-
-            kq.DanhSach = ds;
-            kq.TongSoSinhVienNo = ds.Count;
-            kq.SoSinhVienQuaHan = ds.Count(s => s.CoKhoanQuaHan);
-            kq.TongPhaiDong = ds.Sum(s => s.TongPhaiDong);
-            kq.TongDaThanhToan = ds.Sum(s => s.DaThanhToan);
-            kq.TongConNo = ds.Sum(s => s.ConNo);
-            kq.TongNoQuaHan = ds.Sum(s => s.SoTienQuaHan);
-
-            if (kq.SoHoaDonKhongXacDinhSV > 0)
-            {
-                kq.CanhBao.Add($"Có {kq.SoHoaDonKhongXacDinhSV} hóa đơn còn nợ {kq.TienNoKhongXacDinhSV:N0} đ nhưng phòng không có sinh viên lưu trú trong kỳ, " +
-                               "không thể quy nợ cho sinh viên (xem chi tiết ở module Dịch vụ & Tài chính).");
-            }
-
-            return kq;
-        }
-
-        // =====================================================================
-        // 4. DASHBOARD
+        // 3. DASHBOARD
         // =====================================================================
 
         public DashboardThongKeDTO GetDashboard(int nam)
@@ -472,8 +291,7 @@ namespace QuanLyKyTucXa.BLL
             return new DashboardThongKeDTO
             {
                 Phong = GetThongKePhong(),
-                DoanhThu = GetBaoCaoDoanhThu(nam, 1, 12),
-                CongNo = GetCongNo(new CongNoFilterDTO())
+                DoanhThu = GetBaoCaoDoanhThu(nam, 1, 12)
             };
         }
 
@@ -540,13 +358,6 @@ namespace QuanLyKyTucXa.BLL
             return kq;
         }
 
-        /// <summary>Chia đều số tiền cho n sinh viên (tổng các phần = số tiền gốc).</summary>
-        public static decimal[] ChiaDeu(decimal soTien, int n)
-        {
-            if (n <= 0) return new decimal[0];
-            return PhanBoTheoTyTrong(soTien, Enumerable.Repeat(1m, n).ToArray());
-        }
-
         private static void TinhTangTruong(List<DoanhThuKyDTO> ds)
         {
             for (int i = 0; i < ds.Count; i++)
@@ -565,12 +376,6 @@ namespace QuanLyKyTucXa.BLL
                 case 3: return "III";
                 default: return "IV";
             }
-        }
-
-        private static bool Contains(string source, string keyword)
-        {
-            return !string.IsNullOrEmpty(source) &&
-                   source.IndexOf(keyword, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
         private static int ToInt(object v)

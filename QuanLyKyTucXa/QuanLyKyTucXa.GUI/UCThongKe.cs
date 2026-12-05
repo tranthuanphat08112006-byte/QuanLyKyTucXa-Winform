@@ -94,9 +94,8 @@ namespace QuanLyKyTucXa.GUI
                 DashboardThongKeDTO dash = thongKeBLL.GetDashboard(nam);
                 ThongKePhongTongQuanDTO phong = dash?.Phong ?? new ThongKePhongTongQuanDTO();
                 BaoCaoDoanhThuDTO doanhThu = dash?.DoanhThu ?? new BaoCaoDoanhThuDTO();
-                KetQuaCongNoDTO congNo = dash?.CongNo ?? new KetQuaCongNoDTO();
 
-                // 7 thẻ chỉ số tổng quan
+                // 5 thẻ chỉ số tổng quan
                 lblDashSVVal.Text = phong.SoSinhVienDangLuuTru.ToString("N0");
                 lblDashSVSub.Text = $"Giường đang dùng: {phong.SoGiuongDangSuDung:N0}/{phong.TongSoGiuong:N0}";
 
@@ -114,12 +113,6 @@ namespace QuanLyKyTucXa.GUI
                 lblDashRevVal.Text = DinhDangTienRutGon(doanhThu.TongDoanhThu);
                 lblDashRevSub.Text = $"Năm {nam} ({doanhThu.SoGiaoDichThanhCong} giao dịch)";
 
-                lblDashDebtSVVal.Text = congNo.TongSoSinhVienNo.ToString("N0");
-                lblDashDebtSVSub.Text = $"Quá hạn: {congNo.SoSinhVienQuaHan} sinh viên";
-
-                lblDashDebtMoneyVal.Text = DinhDangTienRutGon(congNo.TongConNo);
-                lblDashDebtMoneySub.Text = $"Quá hạn: {congNo.TongNoQuaHan:N0} đ";
-
                 // Khu vực 2: ProgressBar tình trạng phòng & tỷ lệ lấp đầy
                 CapNhatProgressBarPhong(phong);
 
@@ -127,7 +120,6 @@ namespace QuanLyKyTucXa.GUI
                 List<string> cb = new List<string>();
                 if (phong.CanhBao != null) cb.AddRange(phong.CanhBao);
                 if (doanhThu.CanhBao != null) cb.AddRange(doanhThu.CanhBao);
-                if (congNo.CanhBao != null) cb.AddRange(congNo.CanhBao);
                 HienThiCanhBao(lblDashWarning, cb);
 
                 // Khu vực 3: Bảng thống kê doanh thu theo tháng & quý
