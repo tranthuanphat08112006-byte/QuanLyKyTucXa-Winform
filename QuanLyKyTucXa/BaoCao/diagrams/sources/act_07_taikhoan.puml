@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ hoạt động UC07: Tạo mới tài khoản người dùng
+|Quản trị viên (Admin)|
+start
+repeat
+|Quản trị viên (Admin)|
+:Nhập TenDangNhap, HoTen, VaiTro, TrangThai và mật khẩu khởi tạo;
+|Hệ thống (TaiKhoanBLL & PasswordCheck)|
+:Kiểm tra UserSession.CanAdd(TaiKhoan), định dạng tên đăng nhập, trùng lặp và độ mạnh mật khẩu;
+|Hệ thống (TaiKhoanBLL & PasswordCheck)|
+repeat while (Quyền hợp lệ, không trùng và mật khẩu đạt 6 tiêu chí?) is ([Không đạt]) not ([Hợp lệ])
+|Hệ thống (TaiKhoanBLL & PasswordCheck)|
+:Băm mật khẩu bằng BCrypt (workFactor=11) qua PasswordCheck.HashPassword;
+|Hệ thống (TaiKhoanBLL & PasswordCheck)|
+:Gọi TaiKhoanDAL.InsertTaiKhoan lưu vào bảng TaiKhoan;
+stop
+@enduml

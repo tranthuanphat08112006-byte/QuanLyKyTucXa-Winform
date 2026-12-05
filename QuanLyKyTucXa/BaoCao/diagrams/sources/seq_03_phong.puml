@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trình tự UC03: Thêm mới phòng ký túc xá
+actor "Nhân viên / Admin" as Actor
+boundary "frmChiTietPhong" as UI
+control "PhongBLL" as BLL
+entity "PhongDAL" as DAL
+entity "CSDL QuanLyKyTucXa" as DB
+Actor -> UI : 1: Nhập thông tin phòng và nhấn Lưu
+UI -> BLL : 2: InsertPhong(Phong p)
+BLL -> DAL : 3: CheckMaPhongExists(p.MaPhong)
+DAL -> DB : 4: SELECT COUNT(*) FROM Phong
+DB --> DAL : 5: Trả về kết quả kiểm tra (0)
+BLL -> DAL : 6: InsertPhong(p)
+DAL -> DB : 7: INSERT INTO Phong VALUES (...)
+DB --> DAL : 8: Xác nhận thêm thành công (true)
+UI --> Actor : 9: Hiển thị thông báo lưu phòng thành công
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+left to right direction
+title Biểu đồ Use Case phân rã UC03: Quản lý phòng và dãy nhà
+actor "Nhân viên quản lý KTX" as NV
+actor "Quản trị viên (Admin)" as Admin
+rectangle "Module Quản lý Phòng và Dãy nhà" {
+  usecase "Xem, tìm kiếm & lọc phòng" as UC03_1
+  usecase "Thêm phòng ký túc xá" as UC03_2
+  usecase "Cập nhật thông tin & trạng thái phòng" as UC03_3
+  usecase "Xóa phòng (không có SV/HĐ)" as UC03_4
+  usecase "Quản lý dãy nhà (Thêm/Sửa/Xóa)" as UC03_5
+}
+NV --> UC03_1
+NV --> UC03_2
+NV --> UC03_3
+NV --> UC03_4
+NV --> UC03_5
+Admin --> UC03_1
+Admin --> UC03_2
+Admin --> UC03_3
+Admin --> UC03_4
+Admin --> UC03_5
+UC03_2 ..> UC03_1 : <<include>>
+UC03_3 ..> UC03_1 : <<include>>
+@enduml

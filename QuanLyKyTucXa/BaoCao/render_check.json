@@ -1,0 +1,81 @@
+{
+  "backend": "microsoft_word_com",
+  "word_version": "16.0",
+  "input_docx": "D:\\Project\\Season5\\C#\\DoAn\\QuanLyKyTucXa-Winform\\QuanLyKyTucXa\\BaoCao\\BaoCao_QuanLyKyTucXa.docx",
+  "output_pdf": "D:\\Project\\Season5\\C#\\DoAn\\QuanLyKyTucXa-Winform\\QuanLyKyTucXa\\BaoCao\\BaoCao_QuanLyKyTucXa.pdf",
+  "pdf_exported": true,
+  "fields_updated": true,
+  "total_pages": 59,
+  "sections": [
+    {
+      "section": 1,
+      "physical_start_page": 1,
+      "physical_end_page": 10,
+      "page_count": 10,
+      "displayed_start_num": 1,
+      "displayed_end_num": 10
+    },
+    {
+      "section": 2,
+      "physical_start_page": 11,
+      "physical_end_page": 56,
+      "page_count": 46,
+      "displayed_start_num": 1,
+      "displayed_end_num": 46
+    },
+    {
+      "section": 3,
+      "physical_start_page": 57,
+      "physical_end_page": 59,
+      "page_count": 3,
+      "displayed_start_num": 1,
+      "displayed_end_num": 3
+    }
+  ],
+  "tables_of_contents": [
+    {
+      "kind": "TOC",
+      "line_count": 37,
+      "sample": [
+        "MỞ ĐẦU\t9",
+        "CHƯƠNG 1: KHẢO SÁT HIỆN TRẠNG VÀ XÁC LẬP DỰ ÁN\t1",
+        "1.1. Khảo sát hiện trạng\t1",
+        "1.1.1. Tổng quan\t1",
+        "1.1.2. Hoạt động nghiệp vụ\t1",
+        "1.2. Xác lập dự án\t3",
+        "1.2.1. Yêu cầu\t3",
+        "1.2.2. Phạm vi thực hiện\t5"
+      ]
+    },
+    {
+      "kind": "TOF",
+      "line_count": 37,
+      "sample": [
+        "Hình 1.1. Quy trình nghiệp vụ tổng thể quản lý ký túc xá sinh viên\t2",
+        "Hình 2.1. Biểu đồ Use Case tổng quát của Hệ thống Quản lý Ký túc xá\t9",
+        "Hình 2.2. Biểu đồ Use Case phân rã UC03: Quản lý phòng và dãy nhà\t10",
+        "Hình 2.3. Biểu đồ hoạt động UC03: Thêm / Cập nhật thông tin phòng\t12",
+        "Hình 2.4. Biểu đồ trình tự UC03: Thêm mới phòng ký túc xá\t12",
+        "Hình 2.5. Biểu đồ cộng tác UC03: Thêm mới phòng ký túc xá\t13",
+        "Hình 2.6. Biểu đồ trạng thái đối tượng Phòng (Phong)\t13",
+        "Hình 2.7. Biểu đồ lớp UC03: Quản lý phòng và dãy nhà\t14"
+      ]
+    },
+    {
+      "kind": "TOF",
+      "line_count": 12,
+      "sample": [
+        "Bảng 1.1. Tổng hợp các hoạt động nghiệp vụ và bất cập hiện trạng\t2",
+        "Bảng 1.2. Bảng ánh xạ yêu cầu chức năng hệ thống sang Use Case\t3",
+        "Bảng 2.1. Bảng mô tả các Actor của hệ thống Quản lý Ký túc xá\t7",
+        "Bảng 2.2. Danh sách Use Case tổng quát của hệ thống\t8",
+        "Bảng 2.3. Đặc tả Use Case UC03: Quản lý phòng và dãy nhà\t10",
+        "Bảng 2.4. Đặc tả Use Case UC04: Quản lý hợp đồng lưu trú\t15",
+        "Bảng 2.5. Đặc tả Use Case UC05: Quản lý dịch vụ điện nước, hóa đơn và thanh toán\t20",
+        "Bảng 2.6. Đặc tả Use Case UC07: Quản trị tài khoản, vai trò và phân quyền\t25"
+      ]
+    }
+  ],
+  "blank_pages": [],
+  "orphaned_headings": []
+}

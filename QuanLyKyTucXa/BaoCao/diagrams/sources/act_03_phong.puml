@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ hoạt động UC03: Thêm / Cập nhật thông tin phòng
+|Nhân viên / Quản trị viên|
+start
+repeat
+|Nhân viên / Quản trị viên|
+:Mở form frmChiTietPhong và nhập mã, tên, dãy nhà, loại phòng, sức chứa, đơn giá;
+|Hệ thống (PhongBLL & PhongDAL)|
+:Tự động tính SoGiuongTrong và kiểm tra quy tắc nghiệp vụ trong PhongBLL;
+|Hệ thống (PhongBLL & PhongDAL)|
+repeat while (Dữ liệu hợp lệ và không trùng MaPhong?) is ([Không hợp lệ]) not ([Hợp lệ])
+|Hệ thống (PhongBLL & PhongDAL)|
+:Gọi PhongDAL.InsertPhong / UpdatePhong ghi xuống bảng Phong;
+|Nhân viên / Quản trị viên|
+:Thông báo lưu thành công và làm mới lưới danh sách phòng;
+stop
+@enduml

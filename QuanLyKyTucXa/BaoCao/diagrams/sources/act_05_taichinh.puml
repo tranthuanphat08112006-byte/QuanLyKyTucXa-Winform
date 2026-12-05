@@ -1,0 +1,39 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ hoạt động UC05: Lập hóa đơn và Thanh toán hóa đơn
+|Nhân viên / Quản trị viên|
+start
+repeat
+|Nhân viên / Quản trị viên|
+:Chọn phòng, tháng, năm trên frmLapHoaDon;
+|Hệ thống (HoaDonBLL & ThanhToanBLL)|
+:Kiểm tra bản ghi DienNuoc và đơn giá từ CauHinhDichVu;
+|Hệ thống (HoaDonBLL & ThanhToanBLL)|
+repeat while (Đã có chỉ số điện nước và chưa trùng hóa đơn?) is ([Thiếu/Trùng]) not ([Đủ điều kiện])
+|Hệ thống (HoaDonBLL & ThanhToanBLL)|
+:Tính TongTien = TienPhong + TienDien + TienNuoc + TienDichVuKhac và lưu HoaDon;
+|Nhân viên / Quản trị viên|
+:Mở frmThanhToanHoaDon, nhập số tiền thu và phương thức thanh toán;
+|Hệ thống (HoaDonBLL & ThanhToanBLL)|
+:Khóa dòng UPDLOCK, cập nhật DaThanhToan/TrangThai và ghi LichSuThanhToan;
+stop
+@enduml

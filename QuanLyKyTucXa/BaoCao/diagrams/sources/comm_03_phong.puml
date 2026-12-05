@@ -1,0 +1,12 @@
+@startuml
+title Biểu đồ cộng tác UC03: Thêm mới phòng ký túc xá
+object ":Nhân viên / Admin" as Actor
+object ":frmChiTietPhong" as UI
+object ":PhongBLL" as BLL
+object ":PhongDAL" as DAL
+object ":CSDL QuanLyKyTucXa" as DB
+Actor -- UI : 1: Nhập thông tin và Lưu / 9: Thông báo thành công
+UI -- BLL : 2: InsertPhong(p)
+BLL -- DAL : 3: CheckMaPhongExists(maPhong) / 6: InsertPhong(p)
+DAL -- DB : 4: SELECT COUNT(*) FROM Phong / 5: Trả về 0 (hợp lệ) / 7: INSERT INTO Phong / 8: Trả về true
+@enduml

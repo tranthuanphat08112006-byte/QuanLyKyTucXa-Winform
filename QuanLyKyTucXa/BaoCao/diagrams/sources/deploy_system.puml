@@ -1,0 +1,34 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+left to right direction
+title Biểu đồ triển khai vật lý Hệ thống QuanLyKyTucXa
+node "Windows Desktop (.NET Framework 4.8)" <<device - Máy trạm Windows>> as ClientPC {
+  artifact "QuanLyKyTucXa.GUI.exe & App.config" as ClientPC_a1
+  artifact "QuanLyKyTucXa.BLL.dll / .DAL.dll / .DTO.dll" as ClientPC_a2
+  artifact "ReaLTaiizor.dll & BCrypt.Net-Next.dll" as ClientPC_a3
+}
+node "SQL Server LocalDB / SQL Server" <<executionEnvironment - SQL Server>> as DBServer {
+  artifact "CSDL QuanLyKyTucXa (11 bảng)" as DBServer_a1
+  artifact "Database_DichVuTaiChinh.sql" as DBServer_a2
+}
+ClientPC -- DBServer : <<ADO.NET / TDS (LocalDB Named Pipes / TCP-IP)>>
+@enduml

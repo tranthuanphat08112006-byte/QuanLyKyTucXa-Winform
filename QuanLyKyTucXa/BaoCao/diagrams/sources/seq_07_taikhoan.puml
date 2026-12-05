@@ -1,0 +1,39 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trình tự UC07: Tạo mới tài khoản và băm mật khẩu BCrypt
+actor "Quản trị viên (Admin)" as Actor
+boundary "frmChiTietTaiKhoan" as UI
+control "TaiKhoanBLL" as BLL
+control "PasswordCheck" as UTIL
+entity "TaiKhoanDAL" as DAL
+entity "CSDL QuanLyKyTucXa" as DB
+Actor -> UI : 1: Nhập thông tin tài khoản, mật khẩu và nhấn Lưu
+UI -> BLL : 2: InsertTaiKhoan(TaiKhoanDTO tk, string plainPassword)
+BLL -> DAL : 3: CheckUsernameExists(username)
+DAL -> DB : 4: SELECT COUNT(*) FROM TaiKhoan
+DB --> BLL : 5: Trả về 0 (chưa tồn tại)
+BLL -> UTIL : 6: ValidatePasswordStrength & HashPassword(plainPassword)
+UTIL --> BLL : 7: Trả về chuỗi băm BCrypt MatKhauHash
+BLL -> DAL : 8: InsertTaiKhoan(tk)
+DAL -> DB : 9: INSERT INTO TaiKhoan VALUES (...)
+UI --> Actor : 10: Thông báo thêm mới tài khoản thành công
+@enduml

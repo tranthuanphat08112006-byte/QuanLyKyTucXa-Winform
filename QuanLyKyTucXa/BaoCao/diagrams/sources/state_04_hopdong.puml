@@ -1,0 +1,38 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trạng thái đối tượng Hợp đồng (HopDong)
+state "Đang hiệu lực" as hd1
+hd1 : SV đang lưu trú
+state "Đã chuyển phòng" as hd2
+hd2 : Tạo HĐ mới ở phòng mới
+state "Đã thanh lý" as hd3
+hd3 : Hoàn trả 1 giường trống
+state "Hết hạn" as hd4
+hd4 : NgayKetThuc < Today
+[*] --> hd1 : LapHopDongMoi()
+hd1 --> hd2 : ChuyenPhong()
+hd1 --> hd3 : ThanhLyHopDong()
+hd1 --> hd4 : CapNhatHopDongHetHan()
+hd2 --> [*] : Lưu lịch sử
+hd3 --> [*] : Kết thúc
+hd4 --> [*] : Kết thúc
+@enduml

@@ -1,0 +1,146 @@
+{
+  "file": "D:\\Project\\Season5\\C#\\DoAn\\QuanLyKyTucXa-Winform\\QuanLyKyTucXa\\BaoCao\\BaoCao_QuanLyKyTucXa.docx",
+  "mode": "pttkhdt",
+  "summary": {
+    "status": "PASS",
+    "pass": 17,
+    "warn": 0,
+    "fail": 0,
+    "sections": 3,
+    "headings": 37,
+    "figures": 37,
+    "tables": 12,
+    "images": 30,
+    "references": 5,
+    "placeholders": 15
+  },
+  "checks": [
+    {
+      "id": "page_size_a4",
+      "status": "PASS",
+      "message": "A4 page size verified across 3 section(s)"
+    },
+    {
+      "id": "margins_epu",
+      "status": "PASS",
+      "message": "EPU margins (T=2.5, B=2.5, L=3.0, R=2.0 cm) verified"
+    },
+    {
+      "id": "normal_style_epu",
+      "status": "PASS",
+      "message": "Normal style matches EPU standard (Times New Roman 14pt, 1.5 lines, 6pt after, 1cm indent)"
+    },
+    {
+      "id": "settings_update_fields",
+      "status": "PASS",
+      "message": "word/settings.xml enables updateFields=true"
+    },
+    {
+      "id": "word_field_toc",
+      "status": "PASS",
+      "message": "Genuine Word TOC field found"
+    },
+    {
+      "id": "word_field_lof",
+      "status": "PASS",
+      "message": "Genuine List of Figures field found (SEQ Hình captions: 37)"
+    },
+    {
+      "id": "word_field_lot",
+      "status": "PASS",
+      "message": "Genuine List of Tables field found (SEQ Bảng captions: 12)"
+    },
+    {
+      "id": "section_page_numbering",
+      "status": "PASS",
+      "message": "Page numbering starts at Chapter 1 (Section 2, Top-Center, start=1) and excludes front matter & appendices",
+      "details": [
+        {
+          "section": 1,
+          "header_has_PAGE": false,
+          "header_centered": false,
+          "pgNumType_start": null
+        },
+        {
+          "section": 2,
+          "header_has_PAGE": true,
+          "header_centered": true,
+          "pgNumType_start": "1"
+        },
+        {
+          "section": 3,
+          "header_has_PAGE": false,
+          "header_centered": false,
+          "pgNumType_start": "1"
+        }
+      ]
+    },
+    {
+      "id": "arabic_numbering_only",
+      "status": "PASS",
+      "message": "All 37 headings use Arabic numbering (no Roman numerals)"
+    },
+    {
+      "id": "figure_captions",
+      "status": "PASS",
+      "message": "Verified 37 figure caption(s) placed below figures with continuous chapter numbering"
+    },
+    {
+      "id": "table_captions",
+      "status": "PASS",
+      "message": "Verified 12 table caption(s) placed above tables with continuous chapter numbering"
+    },
+    {
+      "id": "image_bounds",
+      "status": "PASS",
+      "message": "All 30 embedded image(s) fit within A4 printable width (<= 16.0 cm)"
+    },
+    {
+      "id": "table_bounds",
+      "status": "PASS",
+      "message": "All 31 table(s) fit within A4 printable width (<= 16.0 cm)"
+    },
+    {
+      "id": "abbreviations_list",
+      "status": "PASS",
+      "message": "Verified 18 abbreviation(s): alphabetically sorted and used in body"
+    },
+    {
+      "id": "references_format",
+      "status": "PASS",
+      "message": "Verified 5 reference(s) following EPU citation format"
+    },
+    {
+      "id": "pttkhdt_outline_structure",
+      "status": "PASS",
+      "message": "All required PTTKHĐT outline sections are present"
+    },
+    {
+      "id": "pttkhdt_7_uml_artifacts",
+      "status": "PASS",
+      "message": "All 7 PTTKHĐT Use Case decomposition artifacts present"
+    },
+    {
+      "id": "placeholders_inventory",
+      "status": "INFO",
+      "message": "Detected 15 explicit placeholder marker(s) for student completion",
+      "details": [
+        "[CẦN BỔ SUNG: CHUYÊN NGÀNH]",
+        "[CẦN BỔ SUNG: Hà Nội, tháng ... năm ...]",
+        "[CẦN BỔ SUNG: HỌ VÀ TÊN GIẢNG VIÊN HƯỚNG DẪN]",
+        "[CẦN BỔ SUNG: HỌ VÀ TÊN SINH VIÊN]",
+        "[CẦN BỔ SUNG: KHÓA]",
+        "[CẦN BỔ SUNG: LỚP]",
+        "[CẦN BỔ SUNG: MÃ SINH VIÊN]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Dịch vụ & Tài chính (UCDichVuTaiChinh)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Giao diện chính (MainForm)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Màn hình Đăng nhập (frmDangNhap)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Hợp đồng (UCHopDong)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Phòng và Dãy nhà (UCPhong)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Sinh viên (UCSinhVien)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Quản lý Tài khoản & Phân quyền (UCTaiKhoan)]",
+        "[CẦN CHÈN ẢNH GIAO DIỆN THỰC TẾ: Thống kê & Báo cáo (UCThongKe)]"
+      ]
+    }
+  ]
+}

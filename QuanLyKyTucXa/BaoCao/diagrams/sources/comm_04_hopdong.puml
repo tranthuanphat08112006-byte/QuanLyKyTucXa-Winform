@@ -1,0 +1,12 @@
+@startuml
+title Biểu đồ cộng tác UC04: Lập hợp đồng lưu trú mới
+object ":Nhân viên / Admin" as Actor
+object ":frmLapHopDong" as UI
+object ":HopDongBLL" as BLL
+object ":HopDongDAL" as DAL
+object ":CSDL QuanLyKyTucXa" as DB
+Actor -- UI : 1: Chọn SV, Phòng và Lưu / 10: Thông báo thành công
+UI -- BLL : 2: LapHopDongMoi(hd)
+BLL -- DAL : 3: KiemTraHĐHieuLuc / 4: GetGioiTinh & GetPhong / 7: LapHopDongMoi(hd)
+DAL -- DB : 5: SELECT SV & Phong / 6: Trả về kết quả / 8: Tx INSERT HopDong & UPDATE Phong / 9: Commit true
+@enduml

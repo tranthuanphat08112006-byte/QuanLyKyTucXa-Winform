@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using QuanLyKyTucXa.BLL.UTIL;
 using QuanLyKyTucXa.DAL;
 using QuanLyKyTucXa.DTO;
 
@@ -147,30 +146,6 @@ namespace QuanLyKyTucXa.BLL
                 kq.CanhBao.Add($"Có {hdQuaHan} hợp đồng đã quá ngày kết thúc nhưng vẫn ở trạng thái 'Đang hiệu lực' (không được tính là đang lưu trú). Hãy chạy cập nhật hợp đồng hết hạn trong module Hợp đồng.");
 
             return kq;
-        }
-
-        /// <summary>
-        /// Lọc danh sách chi tiết phòng theo từ khóa (mã/tên phòng), dãy nhà, loại phòng và trạng thái.
-        /// </summary>
-        public List<ThongKePhongChiTietDTO> LocChiTietPhong(IEnumerable<ThongKePhongChiTietDTO> nguon,
-            string tuKhoa, string tenKhu, string loaiPhong, string trangThai)
-        {
-            if (nguon == null) return new List<ThongKePhongChiTietDTO>();
-            IEnumerable<ThongKePhongChiTietDTO> q = nguon;
-
-            if (!string.IsNullOrWhiteSpace(tuKhoa))
-            {
-                string k = tuKhoa.Trim();
-                q = q.Where(p => Contains(p.MaPhong, k) || Contains(p.TenPhong, k));
-            }
-            if (!string.IsNullOrWhiteSpace(tenKhu))
-                q = q.Where(p => string.Equals(p.TenKhu, tenKhu, StringComparison.OrdinalIgnoreCase));
-            if (!string.IsNullOrWhiteSpace(loaiPhong))
-                q = q.Where(p => string.Equals(p.LoaiPhong, loaiPhong, StringComparison.OrdinalIgnoreCase));
-            if (!string.IsNullOrWhiteSpace(trangThai))
-                q = q.Where(p => string.Equals(p.TrangThai, trangThai, StringComparison.OrdinalIgnoreCase));
-
-            return q.ToList();
         }
 
         // =====================================================================
@@ -485,134 +460,6 @@ namespace QuanLyKyTucXa.BLL
             }
 
             return kq;
-        }
-
-        /// <summary>
-        /// Xuất danh sách sinh viên nợ phí (theo đúng kết quả đã lọc) ra file .xlsx.
-        /// </summary>
-        public void XuatExcelCongNo(KetQuaCongNoDTO kq, string filePath, string moTaBoLoc)
-        {
-            KiemTraQuyen();
-            if (kq == null) throw new ArgumentNullException(nameof(kq));
-            if (string.IsNullOrWhiteSpace(filePath)) throw new ArgumentException("Vui lòng chọn nơi lưu file!");
-            if (!filePath.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase)) filePath += ".xlsx";
-
-            DateTime now = DateTime.Now;
-            XlsxWriter wb = new XlsxWriter();
-
-            // ---------------- Sheet 1: Tổng hợp theo sinh viên ----------------
-            string[] headers = { "STT", "Mã sinh viên", "Họ và tên", "Số điện thoại", "Phòng đang lưu trú", "Loại khoản phí còn nợ",
-                                 "Tổng phải thanh toán", "Đã thanh toán", "Số tiền còn nợ", "Hạn thanh toán", "Trạng thái thanh toán" };
-            double[] widths = { 6, 14, 26, 14, 20, 30, 20, 18, 18, 15, 30 };
-            int soCot = headers.Length;
-
-            XlsxSheet s1 = wb.AddSheet("Cong no sinh vien");
-            for (int c = 0; c < soCot; c++) s1.SetColumnWidth(c + 1, widths[c]);
-
-            s1.SetCell(1, 1, "DANH SÁCH SINH VIÊN NỢ ĐỌNG PHÍ", XlsxStyle.Title);
-            s1.Merge(1, 1, 1, soCot);
-            s1.SetCell(2, 1, "Ngày xuất báo cáo: " + now.ToString("dd/MM/yyyy HH:mm") +
-                             (UserSession.IsLoggedIn ? "   -   Người xuất: " + UserSession.CurrentUser.HoTen : ""), XlsxStyle.Subtitle);
-            s1.Merge(2, 1, 2, soCot);
-            s1.SetCell(3, 1, "Bộ lọc: " + (string.IsNullOrWhiteSpace(moTaBoLoc) ? "Không áp dụng" : moTaBoLoc), XlsxStyle.Subtitle);
-            s1.Merge(3, 1, 3, soCot);
-
-            int row = 5;
-            for (int c = 0; c < soCot; c++) s1.SetCell(row, c + 1, headers[c], XlsxStyle.Header);
-            s1.FreezeRowsAbove(row + 1);
-
-            foreach (CongNoSinhVienDTO sv in kq.DanhSach)
-            {
-                row++;
-                s1.SetCell(row, 1, sv.STT, XlsxStyle.Integer);
-                s1.SetCell(row, 2, sv.MaSV, XlsxStyle.TextCenter);
-                s1.SetCell(row, 3, sv.HoTen, XlsxStyle.Text);
-                s1.SetCell(row, 4, sv.SDT, XlsxStyle.TextCenter);
-                s1.SetCell(row, 5, sv.PhongDangO, XlsxStyle.Text);
-                s1.SetCell(row, 6, sv.LoaiPhiConNo, XlsxStyle.Text);
-                s1.SetCell(row, 7, sv.TongPhaiDong, XlsxStyle.Money);
-                s1.SetCell(row, 8, sv.DaThanhToan, XlsxStyle.Money);
-                s1.SetCell(row, 9, sv.ConNo, XlsxStyle.Money);
-                s1.SetCell(row, 10, sv.HanThanhToan, XlsxStyle.Date);
-                s1.SetCell(row, 11, sv.TrangThai, XlsxStyle.Text);
-            }
-
-            row += 2;
-            s1.SetCell(row, 1, "Tổng số sinh viên còn nợ", XlsxStyle.TotalLabel);
-            for (int c = 2; c <= 8; c++) s1.SetCell(row, c, null, XlsxStyle.TotalLabel);
-            s1.Merge(row, 1, row, 8);
-            s1.SetCell(row, 9, kq.TongSoSinhVienNo, XlsxStyle.TotalInteger);
-            row++;
-            s1.SetCell(row, 1, "Số sinh viên có khoản quá hạn", XlsxStyle.TotalLabel);
-            for (int c = 2; c <= 8; c++) s1.SetCell(row, c, null, XlsxStyle.TotalLabel);
-            s1.Merge(row, 1, row, 8);
-            s1.SetCell(row, 9, kq.SoSinhVienQuaHan, XlsxStyle.TotalInteger);
-            row++;
-            s1.SetCell(row, 1, "Tổng số tiền còn nợ", XlsxStyle.TotalLabel);
-            for (int c = 2; c <= 8; c++) s1.SetCell(row, c, null, XlsxStyle.TotalLabel);
-            s1.Merge(row, 1, row, 8);
-            s1.SetCell(row, 9, kq.TongConNo, XlsxStyle.TotalMoney);
-            row++;
-            s1.SetCell(row, 1, "Trong đó nợ quá hạn", XlsxStyle.TotalLabel);
-            for (int c = 2; c <= 8; c++) s1.SetCell(row, c, null, XlsxStyle.TotalLabel);
-            s1.Merge(row, 1, row, 8);
-            s1.SetCell(row, 9, kq.TongNoQuaHan, XlsxStyle.TotalMoney);
-
-            row += 2;
-            s1.SetCell(row, 1, $"Ghi chú: Hóa đơn được lập theo phòng/tháng; nghĩa vụ của mỗi sinh viên = phần chia đều hóa đơn cho số sinh viên lưu trú tại phòng trong tháng. " +
-                               $"Hạn thanh toán = ngày lập hóa đơn + {SO_NGAY_HAN_THANH_TOAN} ngày.", XlsxStyle.Subtitle);
-            s1.Merge(row, 1, row, soCot);
-            foreach (string cb in kq.CanhBao)
-            {
-                row++;
-                s1.SetCell(row, 1, "Lưu ý: " + cb, XlsxStyle.Subtitle);
-                s1.Merge(row, 1, row, soCot);
-            }
-
-            // ---------------- Sheet 2: Chi tiết từng khoản nợ ----------------
-            string[] h2 = { "STT", "Mã sinh viên", "Họ và tên", "Mã hóa đơn", "Phòng", "Kỳ hóa đơn", "Số SV chia sẻ",
-                            "Loại phí còn nợ", "Phải thanh toán", "Đã thanh toán", "Còn nợ", "Hạn thanh toán", "Tình trạng" };
-            double[] w2 = { 6, 14, 26, 12, 16, 12, 12, 30, 18, 18, 18, 15, 28 };
-            XlsxSheet s2 = wb.AddSheet("Chi tiet khoan no");
-            for (int c = 0; c < h2.Length; c++) s2.SetColumnWidth(c + 1, w2[c]);
-            s2.SetCell(1, 1, "CHI TIẾT CÁC KHOẢN NỢ ĐỌNG PHÍ", XlsxStyle.Title);
-            s2.Merge(1, 1, 1, h2.Length);
-            s2.SetCell(2, 1, "Ngày xuất báo cáo: " + now.ToString("dd/MM/yyyy HH:mm"), XlsxStyle.Subtitle);
-            s2.Merge(2, 1, 2, h2.Length);
-
-            int r2 = 4;
-            for (int c = 0; c < h2.Length; c++) s2.SetCell(r2, c + 1, h2[c], XlsxStyle.Header);
-            s2.FreezeRowsAbove(r2 + 1);
-            int stt = 0;
-            foreach (CongNoSinhVienDTO sv in kq.DanhSach)
-            {
-                foreach (CongNoChiTietDTO ct in sv.ChiTiet)
-                {
-                    r2++; stt++;
-                    s2.SetCell(r2, 1, stt, XlsxStyle.Integer);
-                    s2.SetCell(r2, 2, sv.MaSV, XlsxStyle.TextCenter);
-                    s2.SetCell(r2, 3, sv.HoTen, XlsxStyle.Text);
-                    s2.SetCell(r2, 4, "#" + ct.MaHoaDon, XlsxStyle.TextCenter);
-                    s2.SetCell(r2, 5, ct.TenPhong, XlsxStyle.Text);
-                    s2.SetCell(r2, 6, ct.KyHoaDon, XlsxStyle.TextCenter);
-                    s2.SetCell(r2, 7, ct.SoSinhVienChiaSe, XlsxStyle.Integer);
-                    s2.SetCell(r2, 8, ct.LoaiPhiConNo, XlsxStyle.Text);
-                    s2.SetCell(r2, 9, ct.TongPhaiDong, XlsxStyle.Money);
-                    s2.SetCell(r2, 10, ct.DaThanhToan, XlsxStyle.Money);
-                    s2.SetCell(r2, 11, ct.ConNo, XlsxStyle.Money);
-                    s2.SetCell(r2, 12, ct.HanThanhToan, XlsxStyle.Date);
-                    s2.SetCell(r2, 13, ct.TrangThai + (ct.QuaHan ? " - " + HAN_QUA_HAN : " - " + HAN_CHUA_DEN), XlsxStyle.Text);
-                }
-            }
-            r2 += 2;
-            s2.SetCell(r2, 1, "Tổng cộng", XlsxStyle.TotalLabel);
-            for (int c = 2; c <= 8; c++) s2.SetCell(r2, c, null, XlsxStyle.TotalLabel);
-            s2.Merge(r2, 1, r2, 8);
-            s2.SetCell(r2, 9, kq.TongPhaiDong, XlsxStyle.TotalMoney);
-            s2.SetCell(r2, 10, kq.TongDaThanhToan, XlsxStyle.TotalMoney);
-            s2.SetCell(r2, 11, kq.TongConNo, XlsxStyle.TotalMoney);
-
-            wb.Save(filePath);
         }
 
         // =====================================================================

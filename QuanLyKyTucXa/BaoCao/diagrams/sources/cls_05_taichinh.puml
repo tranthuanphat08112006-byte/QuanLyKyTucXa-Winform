@@ -1,0 +1,86 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ lớp UC05: Quản lý dịch vụ và tài chính
+class "CauHinhDichVuDTO" as CauHinhDichVuDTO {
+  + MaDichVu : string
+  + TenDichVu : string
+  + DonGia : decimal
+  + DonViTinh : string
+  --
+  + CauHinhDichVuDTO(...)
+}
+class "DienNuocDTO" as DienNuocDTO {
+  + MaDienNuoc : int
+  + MaPhong : string
+  + Thang : int
+  + Nam : int
+  + ChiSoDienCu : int
+  + ChiSoDienMoi : int
+  + ChiSoNuocCu : int
+  + ChiSoNuocMoi : int
+  --
+  + DienTieuThu : int
+  + NuocTieuThu : int
+}
+class "HoaDonDTO" as HoaDonDTO {
+  + MaHoaDon : int
+  + MaPhong : string
+  + Thang : int
+  + Nam : int
+  + TongTien : decimal
+  + DaThanhToan : decimal
+  + TrangThai : string
+  --
+  + ConNo : decimal
+}
+class "ThanhToanDTO" as ThanhToanDTO {
+  + MaThanhToan : int
+  + MaHoaDon : int
+  + NgayThanhToan : DateTime
+  + SoTienThanhToan : decimal
+  + PhuongThuc : string
+  --
+  + ThanhToanDTO(...)
+}
+class "HoaDonBLL" as HoaDonBLL {
+  - hoaDonDAL : HoaDonDAL
+  - dienNuocDAL : DienNuocDAL
+  --
+  + TinhToanHoaDonDuKien(...) : HoaDonDTO
+  + LapHoaDonMoi(hd) : bool
+  + DeleteHoaDon(maHD) : bool
+  + UpdateCauHinhDichVu(...) : bool
+}
+class "ThanhToanBLL" as ThanhToanBLL {
+  - thanhToanDAL : ThanhToanDAL
+  - hoaDonDAL : HoaDonDAL
+  --
+  + ThanhToanHoaDon(maHD, soTien, pt, nguoiNop, gc) : bool
+  + GetLichSuThanhToanByHoaDon(maHD) : DataTable
+}
+HoaDonDTO "1" *-- "0..*" ThanhToanDTO : lịch sử thu
+HoaDonBLL ..> DienNuocDTO : đọc chỉ số
+HoaDonBLL ..> CauHinhDichVuDTO : lấy đơn giá
+HoaDonBLL ..> HoaDonDTO : tính & lưu
+ThanhToanBLL ..> HoaDonDTO : kiểm tra nợ
+ThanhToanBLL ..> ThanhToanDTO : ghi phiếu thu
+@enduml

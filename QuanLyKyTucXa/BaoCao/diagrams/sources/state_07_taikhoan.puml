@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ trạng thái đối tượng Tài khoản (TaiKhoan)
+state "Hoạt động" as tks1
+tks1 : TrangThai = true (1)
+state "Bị khóa" as tks2
+tks2 : TrangThai = false (0)
+state "Đã xóa" as tks3
+tks3 : Xóa khỏi bảng TaiKhoan
+[*] --> tks1 : InsertTaiKhoan()
+tks1 --> tks2 : ToggleTrangThai [Không phải self & còn Admin]
+tks2 --> tks1 : ToggleTrangThai() [Mở khóa]
+tks1 --> tks3 : DeleteTaiKhoan [Không phải self & còn Admin]
+tks2 --> tks3 : DeleteTaiKhoan()
+tks3 --> [*] : Kết thúc
+@enduml

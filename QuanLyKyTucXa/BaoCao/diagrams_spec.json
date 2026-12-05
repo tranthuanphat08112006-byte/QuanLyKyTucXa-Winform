@@ -1,0 +1,777 @@
+{
+  "diagrams": [
+    {
+      "id": "act_01_nghiepvu",
+      "type": "activity",
+      "title": "Quy trình nghiệp vụ tổng thể Quản lý Ký túc xá",
+      "lanes": ["Nhân viên / Quản trị viên", "Hệ thống QuanLyKyTucXa"],
+      "steps": [
+        {"id": "s1", "lane": 0, "kind": "start", "label": "Bắt đầu"},
+        {"id": "s2", "lane": 0, "kind": "action", "label": "Tiếp nhận và nhập hồ sơ sinh viên (MaSV, CCCD, Giới tính)"},
+        {"id": "s3", "lane": 1, "kind": "action", "label": "Kiểm tra điều kiện phòng trống, loại phòng và lập hợp đồng lưu trú"},
+        {"id": "s4", "lane": 0, "kind": "action", "label": "Ghi nhận chỉ số điện, nước định kỳ theo phòng và tháng"},
+        {"id": "s5", "lane": 1, "kind": "action", "label": "Tổng hợp tiền phòng, điện, nước, dịch vụ khác và lập hóa đơn"},
+        {"id": "s6", "lane": 0, "kind": "action", "label": "Thu tiền thanh toán (một phần hoặc toàn bộ) và ghi phiếu thu"},
+        {"id": "s7", "lane": 1, "kind": "decision", "label": "Hóa đơn đã thanh toán đủ?", "yes_to": "s8", "yes_label": "[Đã đủ]", "no_to": "s6", "no_label": "[Còn nợ]"},
+        {"id": "s8", "lane": 1, "kind": "action", "label": "Cập nhật thống kê phòng, doanh thu và xuất Excel công nợ"},
+        {"id": "s9", "lane": 0, "kind": "end", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "uc_tongquat",
+      "type": "usecase",
+      "title": "Biểu đồ Use Case tổng quát Hệ thống Quản lý Ký túc xá",
+      "system": "Hệ thống Quản lý Ký túc xá (QuanLyKyTucXa)",
+      "actors": [
+        {"id": "NV", "label": "Nhân viên quản lý KTX", "side": "left"},
+        {"id": "Admin", "label": "Quản trị viên (Admin)", "side": "right"}
+      ],
+      "usecases": [
+        {"id": "UC01", "label": "UC01: Xác thực & quản lý phiên"},
+        {"id": "UC02", "label": "UC02: Quản lý hồ sơ sinh viên"},
+        {"id": "UC03", "label": "UC03: Quản lý phòng và dãy nhà"},
+        {"id": "UC04", "label": "UC04: Quản lý hợp đồng lưu trú"},
+        {"id": "UC05", "label": "UC05: Quản lý dịch vụ & tài chính"},
+        {"id": "UC06", "label": "UC06: Thống kê & xuất báo cáo"},
+        {"id": "UC07", "label": "UC07: Quản trị tài khoản & phân quyền"}
+      ],
+      "links": [
+        ["NV", "UC01"], ["NV", "UC02"], ["NV", "UC03"], ["NV", "UC04"], ["NV", "UC05"], ["NV", "UC06"],
+        ["Admin", "UC01"], ["Admin", "UC02"], ["Admin", "UC03"], ["Admin", "UC04"], ["Admin", "UC05"], ["Admin", "UC06"], ["Admin", "UC07"]
+      ],
+      "relations": [
+        ["UC02", "UC01", "<<include>>"],
+        ["UC03", "UC01", "<<include>>"],
+        ["UC04", "UC01", "<<include>>"],
+        ["UC05", "UC01", "<<include>>"],
+        ["UC06", "UC01", "<<include>>"],
+        ["UC07", "UC01", "<<include>>"]
+      ]
+    },
+    {
+      "id": "uc_03_phong",
+      "type": "usecase",
+      "title": "Biểu đồ Use Case phân rã UC03: Quản lý phòng và dãy nhà",
+      "system": "Module Quản lý Phòng và Dãy nhà",
+      "actors": [
+        {"id": "NV", "label": "Nhân viên quản lý KTX", "side": "left"},
+        {"id": "Admin", "label": "Quản trị viên (Admin)", "side": "right"}
+      ],
+      "usecases": [
+        {"id": "UC03_1", "label": "Xem, tìm kiếm & lọc phòng"},
+        {"id": "UC03_2", "label": "Thêm phòng ký túc xá"},
+        {"id": "UC03_3", "label": "Cập nhật thông tin & trạng thái phòng"},
+        {"id": "UC03_4", "label": "Xóa phòng (không có SV/HĐ)"},
+        {"id": "UC03_5", "label": "Quản lý dãy nhà (Thêm/Sửa/Xóa)"}
+      ],
+      "links": [
+        ["NV", "UC03_1"], ["NV", "UC03_2"], ["NV", "UC03_3"], ["NV", "UC03_4"], ["NV", "UC03_5"],
+        ["Admin", "UC03_1"], ["Admin", "UC03_2"], ["Admin", "UC03_3"], ["Admin", "UC03_4"], ["Admin", "UC03_5"]
+      ],
+      "relations": [
+        ["UC03_2", "UC03_1", "<<include>>"],
+        ["UC03_3", "UC03_1", "<<include>>"]
+      ]
+    },
+    {
+      "id": "act_03_phong",
+      "type": "activity",
+      "title": "Biểu đồ hoạt động UC03: Thêm / Cập nhật thông tin phòng",
+      "lanes": ["Nhân viên / Quản trị viên", "Hệ thống (PhongBLL & PhongDAL)"],
+      "steps": [
+        {"id": "a1", "lane": 0, "kind": "start", "label": "Bắt đầu"},
+        {"id": "a2", "lane": 0, "kind": "action", "label": "Mở form frmChiTietPhong và nhập mã, tên, dãy nhà, loại phòng, sức chứa, đơn giá"},
+        {"id": "a3", "lane": 1, "kind": "action", "label": "Tự động tính SoGiuongTrong và kiểm tra quy tắc nghiệp vụ trong PhongBLL"},
+        {"id": "a4", "lane": 1, "kind": "decision", "label": "Dữ liệu hợp lệ và không trùng MaPhong?", "yes_to": "a5", "yes_label": "[Hợp lệ]", "no_to": "a2", "no_label": "[Không hợp lệ]"},
+        {"id": "a5", "lane": 1, "kind": "action", "label": "Gọi PhongDAL.InsertPhong / UpdatePhong ghi xuống bảng Phong"},
+        {"id": "a6", "lane": 0, "kind": "action", "label": "Thông báo lưu thành công và làm mới lưới danh sách phòng"},
+        {"id": "a7", "lane": 0, "kind": "end", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "seq_03_phong",
+      "type": "sequence",
+      "title": "Biểu đồ trình tự UC03: Thêm mới phòng ký túc xá",
+      "participants": [
+        {"id": "Actor", "label": "Nhân viên / Admin", "kind": "actor"},
+        {"id": "UI", "label": "frmChiTietPhong", "kind": "boundary"},
+        {"id": "BLL", "label": "PhongBLL", "kind": "control"},
+        {"id": "DAL", "label": "PhongDAL", "kind": "entity"},
+        {"id": "DB", "label": "CSDL QuanLyKyTucXa", "kind": "entity"}
+      ],
+      "messages": [
+        {"from": "Actor", "to": "UI", "label": "1: Nhập thông tin phòng và nhấn Lưu"},
+        {"from": "UI", "to": "BLL", "label": "2: InsertPhong(Phong p)"},
+        {"from": "BLL", "to": "DAL", "label": "3: CheckMaPhongExists(p.MaPhong)"},
+        {"from": "DAL", "to": "DB", "label": "4: SELECT COUNT(*) FROM Phong"},
+        {"from": "DB", "to": "DAL", "label": "5: Trả về kết quả kiểm tra (0)", "dashed": true},
+        {"from": "BLL", "to": "DAL", "label": "6: InsertPhong(p)"},
+        {"from": "DAL", "to": "DB", "label": "7: INSERT INTO Phong VALUES (...)"},
+        {"from": "DB", "to": "DAL", "label": "8: Xác nhận thêm thành công (true)", "dashed": true},
+        {"from": "UI", "to": "Actor", "label": "9: Hiển thị thông báo lưu phòng thành công", "dashed": true}
+      ]
+    },
+    {
+      "id": "comm_03_phong",
+      "type": "communication",
+      "title": "Biểu đồ cộng tác UC03: Thêm mới phòng ký túc xá",
+      "objects": [
+        {"id": "Actor", "label": ":Nhân viên / Admin", "x": 0.08, "y": 0.25, "kind": "actor"},
+        {"id": "UI", "label": ":frmChiTietPhong", "x": 0.36, "y": 0.25, "kind": "object"},
+        {"id": "BLL", "label": ":PhongBLL", "x": 0.72, "y": 0.25, "kind": "object"},
+        {"id": "DAL", "label": ":PhongDAL", "x": 0.72, "y": 0.78, "kind": "object"},
+        {"id": "DB", "label": ":CSDL QuanLyKyTucXa", "x": 0.25, "y": 0.78, "kind": "object"}
+      ],
+      "links": [
+        {"from": "Actor", "to": "UI", "messages": ["1: Nhập thông tin và Lưu", "9: Thông báo thành công"], "label_side": -1},
+        {"from": "UI", "to": "BLL", "messages": ["2: InsertPhong(p)"], "label_side": -1},
+        {"from": "BLL", "to": "DAL", "messages": ["3: CheckMaPhongExists(maPhong)", "6: InsertPhong(p)"], "label_side": 1},
+        {"from": "DAL", "to": "DB", "messages": ["4: SELECT COUNT(*) FROM Phong", "5: Trả về 0 (hợp lệ)", "7: INSERT INTO Phong", "8: Trả về true"], "label_side": 1}
+      ]
+    },
+    {
+      "id": "state_03_phong",
+      "type": "state",
+      "title": "Biểu đồ trạng thái đối tượng Phòng (Phong)",
+      "states": [
+        {"id": "st0", "label": "", "x": 0.06, "y": 0.50, "kind": "start"},
+        {"id": "st1", "label": "Còn trống", "x": 0.32, "y": 0.50, "kind": "state", "desc": "SoGiuongTrong > 0"},
+        {"id": "st2", "label": "Đã đầy", "x": 0.72, "y": 0.25, "kind": "state", "desc": "SoGiuongTrong = 0"},
+        {"id": "st3", "label": "Bảo trì", "x": 0.72, "y": 0.78, "kind": "state", "desc": "Ngừng tiếp nhận SV"},
+        {"id": "st4", "label": "", "x": 0.94, "y": 0.50, "kind": "end"}
+      ],
+      "transitions": [
+        {"from": "st0", "to": "st1", "label": "Tạo phòng mới [SoGiuongTrong > 0]"},
+        {"from": "st1", "to": "st2", "label": "Lập HĐ [SoGiuongTrong - 1 = 0]", "curve": -30},
+        {"from": "st2", "to": "st1", "label": "Thanh lý / Chuyển / Hết hạn HĐ", "curve": 35},
+        {"from": "st1", "to": "st3", "label": "Cập nhật trạng thái Bảo trì", "curve": 30},
+        {"from": "st3", "to": "st1", "label": "Hoàn tất bảo trì", "curve": -35},
+        {"from": "st1", "to": "st4", "label": "Xóa phòng [Không còn SV/HĐ]"}
+      ]
+    },
+    {
+      "id": "cls_03_phong",
+      "type": "class",
+      "title": "Biểu đồ lớp UC03: Quản lý phòng và dãy nhà",
+      "classes": [
+        {
+          "id": "DayNha", "name": "DayNha", "row": 0, "col": 0,
+          "attributes": ["+ MaKhu : string", "+ TenKhu : string", "+ LoaiKhu : string", "+ MoTa : string", "+ TrangThai : string"],
+          "methods": ["+ DayNha()", "+ DayNha(maKhu, tenKhu, loaiKhu, moTa, trangThai)"]
+        },
+        {
+          "id": "Phong", "name": "Phong", "row": 0, "col": 1,
+          "attributes": ["+ MaPhong : string", "+ TenPhong : string", "+ TenKhu : string", "+ LoaiPhong : string", "+ SoGiuongToiDa : int", "+ SoGiuongTrong : int", "+ DonGia : decimal", "+ TrangThai : string"],
+          "methods": ["+ SoNguoiHienTai : int", "+ Phong(...)"]
+        },
+        {
+          "id": "PhongBLL", "name": "PhongBLL", "row": 1, "col": 0,
+          "attributes": ["- phongDAL : PhongDAL"],
+          "methods": ["+ GetAllPhong() : DataTable", "+ FilterPhong(...) : DataTable", "+ InsertPhong(p) : bool", "+ UpdatePhong(p) : bool", "+ DeletePhong(maPhong) : bool", "+ InsertDayNha(d) : bool", "+ UpdateDayNha(d, old) : bool", "+ DeleteDayNha(ma, ten) : bool"]
+        },
+        {
+          "id": "PhongDAL", "name": "PhongDAL", "row": 1, "col": 1,
+          "attributes": ["- dbHelper : DatabaseHelper"],
+          "methods": ["+ EnsureSchema() : void", "+ CheckMaPhongExists(ma) : bool", "+ CheckPhongHasActiveStudentsOrContracts(ma) : bool", "+ InsertPhong(p) : bool", "+ UpdatePhong(p) : bool", "+ DeletePhong(ma) : bool", "+ GetAllDayNha(kw) : DataTable"]
+        }
+      ],
+      "relations": [
+        {"from": "DayNha", "to": "Phong", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "chứa (TenKhu)"},
+        {"from": "PhongBLL", "to": "PhongDAL", "kind": "assoc", "m1": "1", "m2": "1", "label": "sử dụng"},
+        {"from": "PhongBLL", "to": "Phong", "kind": "dep", "label": "kiểm tra"},
+        {"from": "PhongBLL", "to": "DayNha", "kind": "dep", "label": "kiểm tra"}
+      ]
+    },
+    {
+      "id": "uc_04_hopdong",
+      "type": "usecase",
+      "title": "Biểu đồ Use Case phân rã UC04: Quản lý hợp đồng lưu trú",
+      "system": "Module Quản lý Hợp đồng lưu trú",
+      "actors": [
+        {"id": "NV", "label": "Nhân viên quản lý KTX", "side": "left"},
+        {"id": "Admin", "label": "Quản trị viên (Admin)", "side": "right"}
+      ],
+      "usecases": [
+        {"id": "UC04_1", "label": "Xem, tìm kiếm & lọc hợp đồng"},
+        {"id": "UC04_2", "label": "Lập hợp đồng lưu trú mới"},
+        {"id": "UC04_3", "label": "Chuyển phòng lưu trú"},
+        {"id": "UC04_4", "label": "Thanh lý hợp đồng"},
+        {"id": "UC04_5", "label": "Quét cập nhật hợp đồng hết hạn"}
+      ],
+      "links": [
+        ["NV", "UC04_1"], ["NV", "UC04_2"], ["NV", "UC04_3"], ["NV", "UC04_4"], ["NV", "UC04_5"],
+        ["Admin", "UC04_1"], ["Admin", "UC04_2"], ["Admin", "UC04_3"], ["Admin", "UC04_4"], ["Admin", "UC04_5"]
+      ],
+      "relations": [
+        ["UC04_3", "UC04_1", "<<include>>"],
+        ["UC04_4", "UC04_1", "<<include>>"]
+      ]
+    },
+    {
+      "id": "act_04_hopdong",
+      "type": "activity",
+      "title": "Biểu đồ hoạt động UC04: Lập hợp đồng lưu trú mới",
+      "lanes": ["Nhân viên / Quản trị viên", "Hệ thống (HopDongBLL & HopDongDAL)"],
+      "steps": [
+        {"id": "h1", "lane": 0, "kind": "start", "label": "Bắt đầu"},
+        {"id": "h2", "lane": 0, "kind": "action", "label": "Mở frmLapHopDong, chọn sinh viên, phòng và thời hạn hợp đồng"},
+        {"id": "h3", "lane": 1, "kind": "action", "label": "Kiểm tra thời hạn >= 30 ngày, chưa có HĐ hiệu lực, phòng trống và đúng giới tính"},
+        {"id": "h4", "lane": 1, "kind": "decision", "label": "Đáp ứng đủ các điều kiện nghiệp vụ?", "yes_to": "h5", "yes_label": "[Đáp ứng]", "no_to": "h2", "no_label": "[Vi phạm]"},
+        {"id": "h5", "lane": 1, "kind": "action", "label": "Mở SqlTransaction: INSERT HopDong (Đang hiệu lực) và giảm 1 giường trống"},
+        {"id": "h6", "lane": 0, "kind": "action", "label": "Hiển thị thông báo lập hợp đồng thành công và cập nhật danh sách"},
+        {"id": "h7", "lane": 0, "kind": "end", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "seq_04_hopdong",
+      "type": "sequence",
+      "title": "Biểu đồ trình tự UC04: Lập hợp đồng lưu trú mới",
+      "participants": [
+        {"id": "Actor", "label": "Nhân viên / Admin", "kind": "actor"},
+        {"id": "UI", "label": "frmLapHopDong", "kind": "boundary"},
+        {"id": "BLL", "label": "HopDongBLL", "kind": "control"},
+        {"id": "DAL", "label": "HopDongDAL", "kind": "entity"},
+        {"id": "DB", "label": "CSDL QuanLyKyTucXa", "kind": "entity"}
+      ],
+      "messages": [
+        {"from": "Actor", "to": "UI", "label": "1: Chọn SV, phòng, ngày hạn và nhấn Lưu"},
+        {"from": "UI", "to": "BLL", "label": "2: LapHopDongMoi(HopDongDTO hd)"},
+        {"from": "BLL", "to": "DAL", "label": "3: KiemTraSinhVienCoHopDongHieuLuc(MaSV)"},
+        {"from": "BLL", "to": "DAL", "label": "4: GetGioiTinhSinhVien & GetThongTinPhong"},
+        {"from": "DAL", "to": "DB", "label": "5: Truy vấn thông tin SV và Phòng"},
+        {"from": "DB", "to": "DAL", "label": "6: Trả về dữ liệu hợp lệ", "dashed": true},
+        {"from": "BLL", "to": "DAL", "label": "7: LapHopDongMoi(hd)"},
+        {"from": "DAL", "to": "DB", "label": "8: SqlTransaction: INSERT HopDong + UPDATE Phong (-1 giường)"},
+        {"from": "DB", "to": "DAL", "label": "9: Commit giao dịch thành công (true)", "dashed": true},
+        {"from": "UI", "to": "Actor", "label": "10: Thông báo lập hợp đồng thành công", "dashed": true}
+      ]
+    },
+    {
+      "id": "comm_04_hopdong",
+      "type": "communication",
+      "title": "Biểu đồ cộng tác UC04: Lập hợp đồng lưu trú mới",
+      "objects": [
+        {"id": "Actor", "label": ":Nhân viên / Admin", "x": 0.08, "y": 0.25, "kind": "actor"},
+        {"id": "UI", "label": ":frmLapHopDong", "x": 0.36, "y": 0.25, "kind": "object"},
+        {"id": "BLL", "label": ":HopDongBLL", "x": 0.72, "y": 0.25, "kind": "object"},
+        {"id": "DAL", "label": ":HopDongDAL", "x": 0.72, "y": 0.78, "kind": "object"},
+        {"id": "DB", "label": ":CSDL QuanLyKyTucXa", "x": 0.25, "y": 0.78, "kind": "object"}
+      ],
+      "links": [
+        {"from": "Actor", "to": "UI", "messages": ["1: Chọn SV, Phòng và Lưu", "10: Thông báo thành công"], "label_side": -1},
+        {"from": "UI", "to": "BLL", "messages": ["2: LapHopDongMoi(hd)"], "label_side": -1},
+        {"from": "BLL", "to": "DAL", "messages": ["3: KiemTraHĐHieuLuc", "4: GetGioiTinh & GetPhong", "7: LapHopDongMoi(hd)"], "label_side": 1},
+        {"from": "DAL", "to": "DB", "messages": ["5: SELECT SV & Phong", "6: Trả về kết quả", "8: Tx INSERT HopDong & UPDATE Phong", "9: Commit true"], "label_side": 1}
+      ]
+    },
+    {
+      "id": "state_04_hopdong",
+      "type": "state",
+      "title": "Biểu đồ trạng thái đối tượng Hợp đồng (HopDong)",
+      "states": [
+        {"id": "hd0", "label": "", "x": 0.06, "y": 0.50, "kind": "start"},
+        {"id": "hd1", "label": "Đang hiệu lực", "x": 0.35, "y": 0.50, "kind": "state", "desc": "SV đang lưu trú"},
+        {"id": "hd2", "label": "Đã chuyển phòng", "x": 0.72, "y": 0.20, "kind": "state", "desc": "Tạo HĐ mới ở phòng mới"},
+        {"id": "hd3", "label": "Đã thanh lý", "x": 0.72, "y": 0.50, "kind": "state", "desc": "Hoàn trả 1 giường trống"},
+        {"id": "hd4", "label": "Hết hạn", "x": 0.72, "y": 0.80, "kind": "state", "desc": "NgayKetThuc < Today"},
+        {"id": "hd5", "label": "", "x": 0.94, "y": 0.50, "kind": "end"}
+      ],
+      "transitions": [
+        {"from": "hd0", "to": "hd1", "label": "LapHopDongMoi()"},
+        {"from": "hd1", "to": "hd2", "label": "ChuyenPhong()"},
+        {"from": "hd1", "to": "hd3", "label": "ThanhLyHopDong()"},
+        {"from": "hd1", "to": "hd4", "label": "CapNhatHopDongHetHan()"},
+        {"from": "hd2", "to": "hd5", "label": "Lưu lịch sử"},
+        {"from": "hd3", "to": "hd5", "label": "Kết thúc"},
+        {"from": "hd4", "to": "hd5", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "cls_04_hopdong",
+      "type": "class",
+      "title": "Biểu đồ lớp UC04: Quản lý hợp đồng lưu trú",
+      "classes": [
+        {
+          "id": "SinhVien", "name": "SinhVien", "row": 0, "col": 0,
+          "attributes": ["+ MaSV : string", "+ HoTen : string", "+ CCCD : string", "+ GioiTinh : string", "+ TrangThai : string"],
+          "methods": ["+ SinhVien(...)"]
+        },
+        {
+          "id": "HopDongDTO", "name": "HopDongDTO", "row": 0, "col": 1,
+          "attributes": ["+ MaHopDong : string", "+ MaSV : string", "+ MaPhong : string", "+ NgayBatDau : DateTime", "+ NgayKetThuc : DateTime", "+ TrangThai : string"],
+          "methods": ["+ HopDongDTO(...)"]
+        },
+        {
+          "id": "Phong", "name": "Phong", "row": 0, "col": 2,
+          "attributes": ["+ MaPhong : string", "+ LoaiPhong : string", "+ SoGiuongToiDa : int", "+ SoGiuongTrong : int", "+ TrangThai : string"],
+          "methods": ["+ SoNguoiHienTai : int"]
+        },
+        {
+          "id": "HopDongBLL", "name": "HopDongBLL", "row": 1, "col": 0,
+          "attributes": ["- hopDongDAL : HopDongDAL"],
+          "methods": ["+ LapHopDongMoi(hd) : bool", "+ ThanhLyHopDong(maHD, maP) : bool", "+ ChuyenPhong(maHDCu, maPCu, hdMoi) : bool", "+ CapNhatHopDongHetHan() : int", "- ValidatePhongVaGioiTinh(maSV, maP) : void"]
+        },
+        {
+          "id": "HopDongDAL", "name": "HopDongDAL", "row": 1, "col": 2,
+          "attributes": ["- dbHelper : DatabaseHelper"],
+          "methods": ["+ KiemTraSinhVienCoHopDongHieuLuc(maSV) : bool", "+ LapHopDongMoi(hd) : bool", "+ ThanhLyHopDong(maHD, maP) : bool", "+ ChuyenPhong(maHDCu, maPCu, hdMoi) : bool", "+ CapNhatHopDongHetHan() : int"]
+        }
+      ],
+      "relations": [
+        {"from": "SinhVien", "to": "HopDongDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "ký"},
+        {"from": "Phong", "to": "HopDongDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "tiếp nhận"},
+        {"from": "HopDongBLL", "to": "HopDongDAL", "kind": "assoc", "m1": "1", "m2": "1", "label": "gọi"},
+        {"from": "HopDongBLL", "to": "HopDongDTO", "kind": "dep", "label": "xử lý"}
+      ]
+    },
+    {
+      "id": "uc_05_taichinh",
+      "type": "usecase",
+      "title": "Biểu đồ Use Case phân rã UC05: Quản lý dịch vụ và tài chính",
+      "system": "Module Quản lý Dịch vụ & Tài chính",
+      "actors": [
+        {"id": "NV", "label": "Nhân viên quản lý KTX", "side": "left"},
+        {"id": "Admin", "label": "Quản trị viên (Admin)", "side": "right"}
+      ],
+      "usecases": [
+        {"id": "UC05_1", "label": "Cấu hình đơn giá dịch vụ"},
+        {"id": "UC05_2", "label": "Ghi chỉ số điện nước hàng tháng"},
+        {"id": "UC05_3", "label": "Lập hóa đơn phòng"},
+        {"id": "UC05_4", "label": "Thanh toán hóa đơn (toàn bộ/một phần)"},
+        {"id": "UC05_5", "label": "Tra cứu lịch sử thu tiền"}
+      ],
+      "links": [
+        ["NV", "UC05_1"], ["NV", "UC05_2"], ["NV", "UC05_3"], ["NV", "UC05_4"], ["NV", "UC05_5"],
+        ["Admin", "UC05_1"], ["Admin", "UC05_2"], ["Admin", "UC05_3"], ["Admin", "UC05_4"], ["Admin", "UC05_5"]
+      ],
+      "relations": [
+        ["UC05_3", "UC05_2", "<<include>>"],
+        ["UC05_4", "UC05_5", "<<include>>"]
+      ]
+    },
+    {
+      "id": "act_05_taichinh",
+      "type": "activity",
+      "title": "Biểu đồ hoạt động UC05: Lập hóa đơn và Thanh toán hóa đơn",
+      "lanes": ["Nhân viên / Quản trị viên", "Hệ thống (HoaDonBLL & ThanhToanBLL)"],
+      "steps": [
+        {"id": "t1", "lane": 0, "kind": "start", "label": "Bắt đầu"},
+        {"id": "t2", "lane": 0, "kind": "action", "label": "Chọn phòng, tháng, năm trên frmLapHoaDon"},
+        {"id": "t3", "lane": 1, "kind": "action", "label": "Kiểm tra bản ghi DienNuoc và đơn giá từ CauHinhDichVu"},
+        {"id": "t4", "lane": 1, "kind": "decision", "label": "Đã có chỉ số điện nước và chưa trùng hóa đơn?", "yes_to": "t5", "yes_label": "[Đủ điều kiện]", "no_to": "t2", "no_label": "[Thiếu/Trùng]"},
+        {"id": "t5", "lane": 1, "kind": "action", "label": "Tính TongTien = TienPhong + TienDien + TienNuoc + TienDichVuKhac và lưu HoaDon"},
+        {"id": "t6", "lane": 0, "kind": "action", "label": "Mở frmThanhToanHoaDon, nhập số tiền thu và phương thức thanh toán"},
+        {"id": "t7", "lane": 1, "kind": "action", "label": "Khóa dòng UPDLOCK, cập nhật DaThanhToan/TrangThai và ghi LichSuThanhToan"},
+        {"id": "t8", "lane": 0, "kind": "end", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "seq_05_taichinh",
+      "type": "sequence",
+      "title": "Biểu đồ trình tự UC05: Thanh toán hóa đơn phòng",
+      "participants": [
+        {"id": "Actor", "label": "Nhân viên / Admin", "kind": "actor"},
+        {"id": "UI", "label": "frmThanhToanHoaDon", "kind": "boundary"},
+        {"id": "BLL", "label": "ThanhToanBLL", "kind": "control"},
+        {"id": "HD_DAL", "label": "HoaDonDAL", "kind": "entity"},
+        {"id": "TT_DAL", "label": "ThanhToanDAL", "kind": "entity"},
+        {"id": "DB", "label": "CSDL QuanLyKyTucXa", "kind": "entity"}
+      ],
+      "messages": [
+        {"from": "Actor", "to": "UI", "label": "1: Nhập số tiền thu, phương thức và xác nhận"},
+        {"from": "UI", "to": "BLL", "label": "2: ThanhToanHoaDon(maHD, soTien, phuongThuc, nguoiNop, ghiChu)"},
+        {"from": "BLL", "to": "HD_DAL", "label": "3: GetHoaDonById(maHD)"},
+        {"from": "HD_DAL", "to": "DB", "label": "4: SELECT TongTien, DaThanhToan FROM HoaDon"},
+        {"from": "DB", "to": "BLL", "label": "5: Trả về thông tin công nợ hóa đơn", "dashed": true},
+        {"from": "BLL", "to": "TT_DAL", "label": "6: ThanhToanHoaDon(maHD, soTien, ...)"},
+        {"from": "TT_DAL", "to": "DB", "label": "7: Tx UPDLOCK: UPDATE HoaDon + INSERT LichSuThanhToan"},
+        {"from": "DB", "to": "TT_DAL", "label": "8: Commit giao dịch thành công (true)", "dashed": true},
+        {"from": "UI", "to": "Actor", "label": "9: Hiển thị thanh toán thành công và làm mới bảng", "dashed": true}
+      ]
+    },
+    {
+      "id": "comm_05_taichinh",
+      "type": "communication",
+      "title": "Biểu đồ cộng tác UC05: Thanh toán hóa đơn phòng",
+      "objects": [
+        {"id": "Actor", "label": ":Nhân viên / Admin", "x": 0.08, "y": 0.22, "kind": "actor"},
+        {"id": "UI", "label": ":frmThanhToanHoaDon", "x": 0.36, "y": 0.22, "kind": "object"},
+        {"id": "BLL", "label": ":ThanhToanBLL", "x": 0.70, "y": 0.22, "kind": "object"},
+        {"id": "HD_DAL", "label": ":HoaDonDAL", "x": 0.88, "y": 0.56, "kind": "object"},
+        {"id": "TT_DAL", "label": ":ThanhToanDAL", "x": 0.48, "y": 0.56, "kind": "object"},
+        {"id": "DB", "label": ":CSDL QuanLyKyTucXa", "x": 0.68, "y": 0.85, "kind": "object"}
+      ],
+      "links": [
+        {"from": "Actor", "to": "UI", "messages": ["1: Nhập số tiền và xác nhận", "9: Thông báo thành công"], "label_side": -1},
+        {"from": "UI", "to": "BLL", "messages": ["2: ThanhToanHoaDon(...)"], "label_side": -1},
+        {"from": "BLL", "to": "HD_DAL", "messages": ["3: GetHoaDonById(maHD)"], "label_side": -1},
+        {"from": "HD_DAL", "to": "DB", "messages": ["4: SELECT HoaDon", "5: Trả về công nợ"], "label_side": -1},
+        {"from": "BLL", "to": "TT_DAL", "messages": ["6: ThanhToanHoaDon(...)"], "label_side": 1},
+        {"from": "TT_DAL", "to": "DB", "messages": ["7: Tx UPDATE HoaDon & INSERT LichSu", "8: Commit true"], "label_side": 1}
+      ]
+    },
+    {
+      "id": "state_05_taichinh",
+      "type": "state",
+      "title": "Biểu đồ trạng thái đối tượng Hóa đơn (HoaDon)",
+      "states": [
+        {"id": "hdn0", "label": "", "x": 0.06, "y": 0.50, "kind": "start"},
+        {"id": "hdn1", "label": "Chưa thanh toán", "x": 0.30, "y": 0.50, "kind": "state", "desc": "DaThanhToan = 0"},
+        {"id": "hdn2", "label": "Thanh toán một phần", "x": 0.58, "y": 0.22, "kind": "state", "desc": "0 < DaThanhToan < TongTien"},
+        {"id": "hdn3", "label": "Đã thanh toán", "x": 0.78, "y": 0.55, "kind": "state", "desc": "DaThanhToan >= TongTien"},
+        {"id": "hdn4", "label": "Đã xóa", "x": 0.45, "y": 0.82, "kind": "state", "desc": "Chỉ xóa khi DaThanhToan = 0"},
+        {"id": "hdn5", "label": "", "x": 0.94, "y": 0.68, "kind": "end"}
+      ],
+      "transitions": [
+        {"from": "hdn0", "to": "hdn1", "label": "LapHoaDonMoi()"},
+        {"from": "hdn1", "to": "hdn2", "label": "ThanhToan [0 < soTien < ConNo]"},
+        {"from": "hdn1", "to": "hdn3", "label": "ThanhToan [soTien = ConNo]"},
+        {"from": "hdn2", "to": "hdn3", "label": "ThanhToan [TongDaTra >= TongTien]"},
+        {"from": "hdn1", "to": "hdn4", "label": "DeleteHoaDon [DaThanhToan = 0]"},
+        {"from": "hdn3", "to": "hdn5", "label": "Hoàn tất"},
+        {"from": "hdn4", "to": "hdn5", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "cls_05_taichinh",
+      "type": "class",
+      "title": "Biểu đồ lớp UC05: Quản lý dịch vụ và tài chính",
+      "classes": [
+        {
+          "id": "CauHinhDichVuDTO", "name": "CauHinhDichVuDTO", "row": 0, "col": 0,
+          "attributes": ["+ MaDichVu : string", "+ TenDichVu : string", "+ DonGia : decimal", "+ DonViTinh : string"],
+          "methods": ["+ CauHinhDichVuDTO(...)"]
+        },
+        {
+          "id": "DienNuocDTO", "name": "DienNuocDTO", "row": 0, "col": 1,
+          "attributes": ["+ MaDienNuoc : int", "+ MaPhong : string", "+ Thang : int", "+ Nam : int", "+ ChiSoDienCu : int", "+ ChiSoDienMoi : int", "+ ChiSoNuocCu : int", "+ ChiSoNuocMoi : int"],
+          "methods": ["+ DienTieuThu : int", "+ NuocTieuThu : int"]
+        },
+        {
+          "id": "HoaDonDTO", "name": "HoaDonDTO", "row": 0, "col": 2,
+          "attributes": ["+ MaHoaDon : int", "+ MaPhong : string", "+ Thang : int", "+ Nam : int", "+ TongTien : decimal", "+ DaThanhToan : decimal", "+ TrangThai : string"],
+          "methods": ["+ ConNo : decimal"]
+        },
+        {
+          "id": "ThanhToanDTO", "name": "ThanhToanDTO", "row": 0, "col": 3,
+          "attributes": ["+ MaThanhToan : int", "+ MaHoaDon : int", "+ NgayThanhToan : DateTime", "+ SoTienThanhToan : decimal", "+ PhuongThuc : string"],
+          "methods": ["+ ThanhToanDTO(...)"]
+        },
+        {
+          "id": "HoaDonBLL", "name": "HoaDonBLL", "row": 1, "col": 1,
+          "attributes": ["- hoaDonDAL : HoaDonDAL", "- dienNuocDAL : DienNuocDAL"],
+          "methods": ["+ TinhToanHoaDonDuKien(...) : HoaDonDTO", "+ LapHoaDonMoi(hd) : bool", "+ DeleteHoaDon(maHD) : bool", "+ UpdateCauHinhDichVu(...) : bool"]
+        },
+        {
+          "id": "ThanhToanBLL", "name": "ThanhToanBLL", "row": 1, "col": 2,
+          "attributes": ["- thanhToanDAL : ThanhToanDAL", "- hoaDonDAL : HoaDonDAL"],
+          "methods": ["+ ThanhToanHoaDon(maHD, soTien, pt, nguoiNop, gc) : bool", "+ GetLichSuThanhToanByHoaDon(maHD) : DataTable"]
+        }
+      ],
+      "relations": [
+        {"from": "HoaDonDTO", "to": "ThanhToanDTO", "kind": "comp", "m1": "1", "m2": "0..*", "label": "lịch sử thu"},
+        {"from": "HoaDonBLL", "to": "DienNuocDTO", "kind": "dep", "label": "đọc chỉ số"},
+        {"from": "HoaDonBLL", "to": "CauHinhDichVuDTO", "kind": "dep", "label": "lấy đơn giá"},
+        {"from": "HoaDonBLL", "to": "HoaDonDTO", "kind": "dep", "label": "tính & lưu"},
+        {"from": "ThanhToanBLL", "to": "HoaDonDTO", "kind": "dep", "label": "kiểm tra nợ"},
+        {"from": "ThanhToanBLL", "to": "ThanhToanDTO", "kind": "dep", "label": "ghi phiếu thu"}
+      ]
+    },
+    {
+      "id": "uc_07_taikhoan",
+      "type": "usecase",
+      "title": "Biểu đồ Use Case phân rã UC07: Quản trị tài khoản và phân quyền",
+      "system": "Module Quản lý Tài khoản & Phân quyền RBAC",
+      "actors": [
+        {"id": "Admin", "label": "Quản trị viên (Admin)", "side": "left"}
+      ],
+      "usecases": [
+        {"id": "UC07_1", "label": "Xem, tìm kiếm & lọc tài khoản"},
+        {"id": "UC07_2", "label": "Thêm / Sửa / Đặt lại mật khẩu tài khoản"},
+        {"id": "UC07_3", "label": "Khóa / Mở khóa / Xóa tài khoản"},
+        {"id": "UC07_4", "label": "Quản lý vai trò động (Thêm/Sửa/Xóa)"},
+        {"id": "UC07_5", "label": "Cấu hình ma trận phân quyền RBAC"}
+      ],
+      "links": [
+        ["Admin", "UC07_1"], ["Admin", "UC07_2"], ["Admin", "UC07_3"], ["Admin", "UC07_4"], ["Admin", "UC07_5"]
+      ],
+      "relations": [
+        ["UC07_5", "UC07_4", "<<include>>"],
+        ["UC07_3", "UC07_1", "<<include>>"]
+      ]
+    },
+    {
+      "id": "act_07_taikhoan",
+      "type": "activity",
+      "title": "Biểu đồ hoạt động UC07: Tạo mới tài khoản người dùng",
+      "lanes": ["Quản trị viên (Admin)", "Hệ thống (TaiKhoanBLL & PasswordCheck)"],
+      "steps": [
+        {"id": "tk1", "lane": 0, "kind": "start", "label": "Bắt đầu"},
+        {"id": "tk2", "lane": 0, "kind": "action", "label": "Nhập TenDangNhap, HoTen, VaiTro, TrangThai và mật khẩu khởi tạo"},
+        {"id": "tk3", "lane": 1, "kind": "action", "label": "Kiểm tra UserSession.CanAdd(TaiKhoan), định dạng tên đăng nhập, trùng lặp và độ mạnh mật khẩu"},
+        {"id": "tk4", "lane": 1, "kind": "decision", "label": "Quyền hợp lệ, không trùng và mật khẩu đạt 6 tiêu chí?", "yes_to": "tk5", "yes_label": "[Hợp lệ]", "no_to": "tk2", "no_label": "[Không đạt]"},
+        {"id": "tk5", "lane": 1, "kind": "action", "label": "Băm mật khẩu bằng BCrypt (workFactor=11) qua PasswordCheck.HashPassword"},
+        {"id": "tk6", "lane": 1, "kind": "action", "label": "Gọi TaiKhoanDAL.InsertTaiKhoan lưu vào bảng TaiKhoan"},
+        {"id": "tk7", "lane": 0, "kind": "end", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "seq_07_taikhoan",
+      "type": "sequence",
+      "title": "Biểu đồ trình tự UC07: Tạo mới tài khoản và băm mật khẩu BCrypt",
+      "participants": [
+        {"id": "Actor", "label": "Quản trị viên (Admin)", "kind": "actor"},
+        {"id": "UI", "label": "frmChiTietTaiKhoan", "kind": "boundary"},
+        {"id": "BLL", "label": "TaiKhoanBLL", "kind": "control"},
+        {"id": "UTIL", "label": "PasswordCheck", "kind": "control"},
+        {"id": "DAL", "label": "TaiKhoanDAL", "kind": "entity"},
+        {"id": "DB", "label": "CSDL QuanLyKyTucXa", "kind": "entity"}
+      ],
+      "messages": [
+        {"from": "Actor", "to": "UI", "label": "1: Nhập thông tin tài khoản, mật khẩu và nhấn Lưu"},
+        {"from": "UI", "to": "BLL", "label": "2: InsertTaiKhoan(TaiKhoanDTO tk, string plainPassword)"},
+        {"from": "BLL", "to": "DAL", "label": "3: CheckUsernameExists(username)"},
+        {"from": "DAL", "to": "DB", "label": "4: SELECT COUNT(*) FROM TaiKhoan"},
+        {"from": "DB", "to": "BLL", "label": "5: Trả về 0 (chưa tồn tại)", "dashed": true},
+        {"from": "BLL", "to": "UTIL", "label": "6: ValidatePasswordStrength & HashPassword(plainPassword)"},
+        {"from": "UTIL", "to": "BLL", "label": "7: Trả về chuỗi băm BCrypt MatKhauHash", "dashed": true},
+        {"from": "BLL", "to": "DAL", "label": "8: InsertTaiKhoan(tk)"},
+        {"from": "DAL", "to": "DB", "label": "9: INSERT INTO TaiKhoan VALUES (...)"},
+        {"from": "UI", "to": "Actor", "label": "10: Thông báo thêm mới tài khoản thành công", "dashed": true}
+      ]
+    },
+    {
+      "id": "comm_07_taikhoan",
+      "type": "communication",
+      "title": "Biểu đồ cộng tác UC07: Tạo mới tài khoản người dùng",
+      "objects": [
+        {"id": "Actor", "label": ":Quản trị viên (Admin)", "x": 0.08, "y": 0.22, "kind": "actor"},
+        {"id": "UI", "label": ":frmChiTietTaiKhoan", "x": 0.36, "y": 0.22, "kind": "object"},
+        {"id": "BLL", "label": ":TaiKhoanBLL", "x": 0.72, "y": 0.22, "kind": "object"},
+        {"id": "UTIL", "label": ":PasswordCheck", "x": 0.88, "y": 0.65, "kind": "object"},
+        {"id": "DAL", "label": ":TaiKhoanDAL", "x": 0.54, "y": 0.78, "kind": "object"},
+        {"id": "DB", "label": ":CSDL QuanLyKyTucXa", "x": 0.18, "y": 0.78, "kind": "object"}
+      ],
+      "links": [
+        {"from": "Actor", "to": "UI", "messages": ["1: Nhập thông tin và Lưu", "10: Thông báo thành công"], "label_side": -1},
+        {"from": "UI", "to": "BLL", "messages": ["2: InsertTaiKhoan(tk, plainPassword)"], "label_side": -1},
+        {"from": "BLL", "to": "UTIL", "messages": ["6: Validate & HashPassword()", "7: Trả về MatKhauHash"], "label_side": -1},
+        {"from": "BLL", "to": "DAL", "messages": ["3: CheckUsernameExists()", "8: InsertTaiKhoan(tk)"], "label_side": 1},
+        {"from": "DAL", "to": "DB", "messages": ["4: SELECT COUNT(*)", "5: Trả về 0", "9: INSERT INTO TaiKhoan"], "label_side": 1}
+      ]
+    },
+    {
+      "id": "state_07_taikhoan",
+      "type": "state",
+      "title": "Biểu đồ trạng thái đối tượng Tài khoản (TaiKhoan)",
+      "states": [
+        {"id": "tks0", "label": "", "x": 0.07, "y": 0.48, "kind": "start"},
+        {"id": "tks1", "label": "Hoạt động", "x": 0.35, "y": 0.48, "kind": "state", "desc": "TrangThai = true (1)"},
+        {"id": "tks2", "label": "Bị khóa", "x": 0.70, "y": 0.25, "kind": "state", "desc": "TrangThai = false (0)"},
+        {"id": "tks3", "label": "Đã xóa", "x": 0.70, "y": 0.76, "kind": "state", "desc": "Xóa khỏi bảng TaiKhoan"},
+        {"id": "tks4", "label": "", "x": 0.93, "y": 0.76, "kind": "end"}
+      ],
+      "transitions": [
+        {"from": "tks0", "to": "tks1", "label": "InsertTaiKhoan()"},
+        {"from": "tks1", "to": "tks2", "label": "ToggleTrangThai [Không phải self & còn Admin]", "curve": -28},
+        {"from": "tks2", "to": "tks1", "label": "ToggleTrangThai() [Mở khóa]", "curve": 32},
+        {"from": "tks1", "to": "tks3", "label": "DeleteTaiKhoan [Không phải self & còn Admin]"},
+        {"from": "tks2", "to": "tks3", "label": "DeleteTaiKhoan()"},
+        {"from": "tks3", "to": "tks4", "label": "Kết thúc"}
+      ]
+    },
+    {
+      "id": "cls_07_taikhoan",
+      "type": "class",
+      "title": "Biểu đồ lớp UC07: Quản trị tài khoản và phân quyền RBAC",
+      "classes": [
+        {
+          "id": "TaiKhoanDTO", "name": "TaiKhoanDTO", "row": 0, "col": 0,
+          "attributes": ["+ MaTaiKhoan : int", "+ TenDangNhap : string", "+ MatKhauHash : string", "+ HoTen : string", "+ VaiTro : string", "+ TrangThai : bool"],
+          "methods": ["+ TrangThaiHienThi : string", "+ VaiTroHienThi : string"]
+        },
+        {
+          "id": "VaiTroDTO", "name": "VaiTroDTO", "row": 0, "col": 1,
+          "attributes": ["+ MaVaiTro : string", "+ TenVaiTro : string", "+ MoTa : string", "+ SoTaiKhoan : int"],
+          "methods": ["+ ToString() : string"]
+        },
+        {
+          "id": "PhanQuyenDTO", "name": "PhanQuyenDTO", "row": 0, "col": 2,
+          "attributes": ["+ MaVaiTro : string", "+ MaModule : string", "+ CoQuyenXem : bool", "+ CoQuyenThem : bool", "+ CoQuyenSua : bool", "+ CoQuyenXoa : bool"],
+          "methods": ["+ PhanQuyenDTO(...)"]
+        },
+        {
+          "id": "TaiKhoanBLL", "name": "TaiKhoanBLL", "row": 1, "col": 0,
+          "attributes": ["- taiKhoanDAL : TaiKhoanDAL", "- vaiTroDAL : VaiTroDAL"],
+          "methods": ["+ Authenticate(u, p) : TaiKhoanDTO", "+ InsertTaiKhoan(tk, pass) : bool", "+ UpdateTaiKhoan(tk) : bool", "+ ToggleTrangThai(id) : bool", "+ DeleteTaiKhoan(id) : bool"]
+        },
+        {
+          "id": "PasswordCheck", "name": "PasswordCheck", "row": 1, "col": 1,
+          "attributes": ["- DefaultWorkFactor : int = 11"],
+          "methods": ["+ HashPassword(plain) : string", "+ VerifyPassword(plain, hash) : bool", "+ ValidatePasswordStrength(pass) : void"]
+        },
+        {
+          "id": "UserSession", "name": "UserSession", "row": 1, "col": 2,
+          "attributes": ["- _permissions : Dictionary", "+ CurrentUser : TaiKhoanDTO"],
+          "methods": ["+ Login(user, perms) : void", "+ CanView(mod) : bool", "+ CanAdd(mod) : bool", "+ CanEdit(mod) : bool", "+ CanDelete(mod) : bool", "+ Logout() : void"]
+        }
+      ],
+      "relations": [
+        {"from": "VaiTroDTO", "to": "TaiKhoanDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "gán cho"},
+        {"from": "VaiTroDTO", "to": "PhanQuyenDTO", "kind": "comp", "m1": "1", "m2": "0..*", "label": "sở hữu"},
+        {"from": "TaiKhoanBLL", "to": "PasswordCheck", "kind": "dep", "label": "băm/xác thực"},
+        {"from": "UserSession", "to": "TaiKhoanDTO", "kind": "assoc", "m1": "1", "m2": "0..1", "label": "giữ phiên"},
+        {"from": "UserSession", "to": "PhanQuyenDTO", "kind": "aggr", "m1": "1", "m2": "0..*", "label": "cache quyền"}
+      ]
+    },
+    {
+      "id": "cls_tongquat",
+      "type": "class",
+      "title": "Biểu đồ lớp tổng quát các thực thể cốt lõi của hệ thống",
+      "classes": [
+        {
+          "id": "DayNha", "name": "DayNha", "row": 0, "col": 0,
+          "attributes": ["+ MaKhu : string", "+ TenKhu : string", "+ LoaiKhu : string", "+ TrangThai : string"],
+          "methods": ["+ DayNha(...)"]
+        },
+        {
+          "id": "Phong", "name": "Phong", "row": 0, "col": 1,
+          "attributes": ["+ MaPhong : string", "+ TenPhong : string", "+ TenKhu : string", "+ LoaiPhong : string", "+ SoGiuongToiDa : int", "+ SoGiuongTrong : int", "+ DonGia : decimal", "+ TrangThai : string"],
+          "methods": ["+ SoNguoiHienTai : int"]
+        },
+        {
+          "id": "HopDongDTO", "name": "HopDongDTO", "row": 1, "col": 1,
+          "attributes": ["+ MaHopDong : string", "+ MaSV : string", "+ MaPhong : string", "+ NgayBatDau : DateTime", "+ NgayKetThuc : DateTime", "+ TrangThai : string"],
+          "methods": ["+ HopDongDTO(...)"]
+        },
+        {
+          "id": "SinhVien", "name": "SinhVien", "row": 1, "col": 0,
+          "attributes": ["+ MaSV : string", "+ HoTen : string", "+ NgaySinh : DateTime", "+ CCCD : string", "+ SDT : string", "+ GioiTinh : string"],
+          "methods": ["+ SinhVien(...)"]
+        },
+        {
+          "id": "DienNuocDTO", "name": "DienNuocDTO", "row": 0, "col": 2,
+          "attributes": ["+ MaDienNuoc : int", "+ MaPhong : string", "+ Thang : int", "+ Nam : int", "+ ChiSoDienCu : int", "+ ChiSoDienMoi : int", "+ ChiSoNuocCu : int", "+ ChiSoNuocMoi : int"],
+          "methods": ["+ DienTieuThu : int", "+ NuocTieuThu : int"]
+        },
+        {
+          "id": "HoaDonDTO", "name": "HoaDonDTO", "row": 1, "col": 2,
+          "attributes": ["+ MaHoaDon : int", "+ MaPhong : string", "+ Thang : int", "+ Nam : int", "+ TongTien : decimal", "+ DaThanhToan : decimal", "+ TrangThai : string"],
+          "methods": ["+ ConNo : decimal"]
+        },
+        {
+          "id": "CauHinhDichVuDTO", "name": "CauHinhDichVuDTO", "row": 0, "col": 3,
+          "attributes": ["+ MaDichVu : string", "+ TenDichVu : string", "+ DonGia : decimal", "+ DonViTinh : string"],
+          "methods": ["+ CauHinhDichVuDTO(...)"]
+        },
+        {
+          "id": "ThanhToanDTO", "name": "ThanhToanDTO", "row": 1, "col": 3,
+          "attributes": ["+ MaThanhToan : int", "+ MaHoaDon : int", "+ NgayThanhToan : DateTime", "+ SoTienThanhToan : decimal", "+ PhuongThuc : string"],
+          "methods": ["+ ThanhToanDTO(...)"]
+        },
+        {
+          "id": "TaiKhoanDTO", "name": "TaiKhoanDTO", "row": 2, "col": 0,
+          "attributes": ["+ MaTaiKhoan : int", "+ TenDangNhap : string", "+ MatKhauHash : string", "+ HoTen : string", "+ VaiTro : string", "+ TrangThai : bool"],
+          "methods": ["+ TrangThaiHienThi : string", "+ VaiTroHienThi : string"]
+        },
+        {
+          "id": "VaiTroDTO", "name": "VaiTroDTO", "row": 2, "col": 1,
+          "attributes": ["+ MaVaiTro : string", "+ TenVaiTro : string", "+ MoTa : string", "+ SoTaiKhoan : int"],
+          "methods": ["+ ToString() : string"]
+        },
+        {
+          "id": "PhanQuyenDTO", "name": "PhanQuyenDTO", "row": 2, "col": 2,
+          "attributes": ["+ MaVaiTro : string", "+ MaModule : string", "+ CoQuyenXem : bool", "+ CoQuyenThem : bool", "+ CoQuyenSua : bool", "+ CoQuyenXoa : bool"],
+          "methods": ["+ PhanQuyenDTO(...)"]
+        }
+      ],
+      "relations": [
+        {"from": "DayNha", "to": "Phong", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "gồm"},
+        {"from": "Phong", "to": "HopDongDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "có"},
+        {"from": "SinhVien", "to": "HopDongDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "ký"},
+        {"from": "Phong", "to": "DienNuocDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "ghi nhận"},
+        {"from": "Phong", "to": "HoaDonDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "phát sinh"},
+        {"from": "HoaDonDTO", "to": "ThanhToanDTO", "kind": "comp", "m1": "1", "m2": "0..*", "label": "phiếu thu"},
+        {"from": "HoaDonDTO", "to": "CauHinhDichVuDTO", "kind": "dep", "label": "áp đơn giá"},
+        {"from": "VaiTroDTO", "to": "TaiKhoanDTO", "kind": "assoc", "m1": "1", "m2": "0..*", "label": "phân loại"},
+        {"from": "VaiTroDTO", "to": "PhanQuyenDTO", "kind": "comp", "m1": "1", "m2": "0..*", "label": "ma trận quyền"}
+      ]
+    },
+    {
+      "id": "comp_system",
+      "type": "component",
+      "title": "Biểu đồ thành phần kiến trúc 3 tầng + DTO Hệ thống QuanLyKyTucXa",
+      "layers": [
+        {
+          "name": "Tầng Giao diện (QuanLyKyTucXa.GUI - .NET 4.8)",
+          "components": [
+            {"id": "GUI_Shell", "label": "MainForm & frmDangNhap"},
+            {"id": "GUI_UC", "label": "6 UserControl nghiệp vụ"},
+            {"id": "GUI_Forms", "label": "11 Form chi tiết & UIHelper/ReaLTaiizor"}
+          ]
+        },
+        {
+          "name": "Tầng Nghiệp vụ (QuanLyKyTucXa.BLL - .NET 4.7.2)",
+          "components": [
+            {"id": "BLL_Core", "label": "7 lớp BLL (SV, Phong, HD, DN, HoaDon, TT, TK/VT)"},
+            {"id": "BLL_Stat", "label": "ThongKeBLL & XlsxWriter"},
+            {"id": "BLL_Sec", "label": "PasswordCheck & BCrypt.Net-Next"}
+          ]
+        },
+        {
+          "name": "Tầng Truy cập Dữ liệu & Thực thể (DAL & DTO - .NET 4.7.2)",
+          "components": [
+            {"id": "DAL_Layer", "label": "9 lớp DAL + DatabaseHelper (ADO.NET)"},
+            {"id": "DTO_Layer", "label": "QuanLyKyTucXa.DTO (Models, ModuleSystem, UserSession)"}
+          ]
+        },
+        {
+          "name": "Tầng Cơ sở dữ liệu",
+          "components": [
+            {"id": "SQL_DB", "label": "SQL Server / LocalDB (CSDL QuanLyKyTucXa - 11 bảng)"}
+          ]
+        }
+      ],
+      "dependencies": [
+        {"from": "GUI_Shell", "to": "BLL_Core", "label": "gọi xác thực/phiên"},
+        {"from": "GUI_UC", "to": "BLL_Core", "label": "CRUD & lọc"},
+        {"from": "GUI_UC", "to": "BLL_Stat", "label": "thống kê & xuất xlsx"},
+        {"from": "GUI_Forms", "to": "DTO_Layer", "label": "truyền DTO"},
+        {"from": "BLL_Core", "to": "BLL_Sec", "label": "băm/kiểm tra mật khẩu"},
+        {"from": "BLL_Core", "to": "DAL_Layer", "label": "truy vấn & giao dịch"},
+        {"from": "BLL_Stat", "to": "DAL_Layer", "label": "đọc dữ liệu tổng hợp"},
+        {"from": "DAL_Layer", "to": "DTO_Layer", "label": "ánh xạ thực thể"},
+        {"from": "DAL_Layer", "to": "SQL_DB", "label": "ADO.NET SqlClient"}
+      ]
+    },
+    {
+      "id": "deploy_system",
+      "type": "deployment",
+      "title": "Biểu đồ triển khai vật lý Hệ thống QuanLyKyTucXa",
+      "nodes": [
+        {
+          "id": "ClientPC",
+          "stereotype": "device - Máy trạm Windows",
+          "label": "Windows Desktop (.NET Framework 4.8)",
+          "artifacts": [
+            "QuanLyKyTucXa.GUI.exe & App.config",
+            "QuanLyKyTucXa.BLL.dll / .DAL.dll / .DTO.dll",
+            "ReaLTaiizor.dll & BCrypt.Net-Next.dll"
+          ]
+        },
+        {
+          "id": "DBServer",
+          "stereotype": "executionEnvironment - SQL Server",
+          "label": "SQL Server LocalDB / SQL Server",
+          "artifacts": [
+            "CSDL QuanLyKyTucXa (11 bảng)",
+            "Database_DichVuTaiChinh.sql"
+          ]
+        }
+      ],
+      "links": [
+        {"from": "ClientPC", "to": "DBServer", "protocol": "<<ADO.NET / TDS (LocalDB Named Pipes / TCP-IP)>>"}
+      ]
+    }
+  ]
+}

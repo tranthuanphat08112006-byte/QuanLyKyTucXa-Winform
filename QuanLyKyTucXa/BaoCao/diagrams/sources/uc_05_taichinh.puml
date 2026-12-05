@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+left to right direction
+title Biểu đồ Use Case phân rã UC05: Quản lý dịch vụ và tài chính
+actor "Nhân viên quản lý KTX" as NV
+actor "Quản trị viên (Admin)" as Admin
+rectangle "Module Quản lý Dịch vụ & Tài chính" {
+  usecase "Cấu hình đơn giá dịch vụ" as UC05_1
+  usecase "Ghi chỉ số điện nước hàng tháng" as UC05_2
+  usecase "Lập hóa đơn phòng" as UC05_3
+  usecase "Thanh toán hóa đơn (toàn bộ/một phần)" as UC05_4
+  usecase "Tra cứu lịch sử thu tiền" as UC05_5
+}
+NV --> UC05_1
+NV --> UC05_2
+NV --> UC05_3
+NV --> UC05_4
+NV --> UC05_5
+Admin --> UC05_1
+Admin --> UC05_2
+Admin --> UC05_3
+Admin --> UC05_4
+Admin --> UC05_5
+UC05_3 ..> UC05_2 : <<include>>
+UC05_4 ..> UC05_5 : <<include>>
+@enduml

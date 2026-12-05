@@ -1,0 +1,15 @@
+@startuml
+title Biểu đồ cộng tác UC05: Thanh toán hóa đơn phòng
+object ":Nhân viên / Admin" as Actor
+object ":frmThanhToanHoaDon" as UI
+object ":ThanhToanBLL" as BLL
+object ":HoaDonDAL" as HD_DAL
+object ":ThanhToanDAL" as TT_DAL
+object ":CSDL QuanLyKyTucXa" as DB
+Actor -- UI : 1: Nhập số tiền và xác nhận / 9: Thông báo thành công
+UI -- BLL : 2: ThanhToanHoaDon(...)
+BLL -- HD_DAL : 3: GetHoaDonById(maHD)
+HD_DAL -- DB : 4: SELECT HoaDon / 5: Trả về công nợ
+BLL -- TT_DAL : 6: ThanhToanHoaDon(...)
+TT_DAL -- DB : 7: Tx UPDATE HoaDon & INSERT LichSu / 8: Commit true
+@enduml

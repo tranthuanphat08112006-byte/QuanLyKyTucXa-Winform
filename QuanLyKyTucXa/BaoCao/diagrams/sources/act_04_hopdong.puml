@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #1B365D
+skinparam ClassBorderColor #1B365D
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #EAF2FC
+skinparam UsecaseBorderColor #2D5F9B
+skinparam UsecaseBackgroundColor #EAF2FC
+skinparam ActivityBorderColor #2D5F9B
+skinparam ActivityBackgroundColor #EAF2FC
+skinparam StateBorderColor #1B365D
+skinparam StateBackgroundColor #ECF8F0
+skinparam ComponentBorderColor #1B365D
+skinparam ComponentBackgroundColor #EAF2FC
+skinparam NodeBorderColor #1B365D
+skinparam NodeBackgroundColor #F8FBFF
+skinparam SequenceParticipantBorderColor #1B365D
+skinparam SequenceParticipantBackgroundColor #EAF2FC
+title Biểu đồ hoạt động UC04: Lập hợp đồng lưu trú mới
+|Nhân viên / Quản trị viên|
+start
+repeat
+|Nhân viên / Quản trị viên|
+:Mở frmLapHopDong, chọn sinh viên, phòng và thời hạn hợp đồng;
+|Hệ thống (HopDongBLL & HopDongDAL)|
+:Kiểm tra thời hạn >= 30 ngày, chưa có HĐ hiệu lực, phòng trống và đúng giới tính;
+|Hệ thống (HopDongBLL & HopDongDAL)|
+repeat while (Đáp ứng đủ các điều kiện nghiệp vụ?) is ([Vi phạm]) not ([Đáp ứng])
+|Hệ thống (HopDongBLL & HopDongDAL)|
+:Mở SqlTransaction: INSERT HopDong (Đang hiệu lực) và giảm 1 giường trống;
+|Nhân viên / Quản trị viên|
+:Hiển thị thông báo lập hợp đồng thành công và cập nhật danh sách;
+stop
+@enduml
