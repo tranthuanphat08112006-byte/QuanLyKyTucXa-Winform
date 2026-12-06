@@ -60,19 +60,19 @@ namespace QuanLyKyTucXa.GUI
         private void MainForm_Load(object sender, EventArgs e)
         {
             // Hiển thị thông tin người dùng đang đăng nhập
-            if (QuanLyKyTucXa.DTO.UserSession.IsLoggedIn)
+            if (QuanLyKyTucXa.BLL.UserSession.IsLoggedIn)
             {
-                this.lblUserName.Text = QuanLyKyTucXa.DTO.UserSession.CurrentUser.HoTen;
-                this.lblUserRole.Text = "● Vai trò: " + QuanLyKyTucXa.DTO.UserSession.CurrentUser.VaiTroHienThi;
+                this.lblUserName.Text = QuanLyKyTucXa.BLL.UserSession.CurrentUser.HoTen;
+                this.lblUserRole.Text = "● Vai trò: " + QuanLyKyTucXa.BLL.UserSession.CurrentUser.VaiTroHienThi;
             }
 
             // Phân quyền giao diện theo ma trận quyền của vai trò đang đăng nhập
-            bool canViewSinhVien = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.SinhVien);
-            bool canViewPhong = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.Phong);
-            bool canViewHopDong = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.HopDong);
-            bool canViewDichVu = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.DichVuTaiChinh);
-            bool canViewThongKe = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.ThongKe);
-            bool canViewTaiKhoan = QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.TaiKhoan);
+            bool canViewSinhVien = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.SinhVien);
+            bool canViewPhong = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.Phong);
+            bool canViewHopDong = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.HopDong);
+            bool canViewDichVu = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.DichVuTaiChinh);
+            bool canViewThongKe = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.ThongKe);
+            bool canViewTaiKhoan = QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.TaiKhoan);
 
             this.btnSinhVien.Visible = canViewSinhVien;
             this.pnlSpacer1.Visible = canViewSinhVien;
@@ -261,7 +261,7 @@ namespace QuanLyKyTucXa.GUI
 
         private void btnThongKe_Click(object sender, EventArgs e)
         {
-            if (!QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.ThongKe))
+            if (!QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.ThongKe))
             {
                 MessageBox.Show("Bạn không có quyền truy cập module Thống kê & Báo cáo!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -279,7 +279,7 @@ namespace QuanLyKyTucXa.GUI
         private void btnTaiKhoan_Click(object sender, EventArgs e)
         {
             // Kiểm tra quyền nghiệp vụ
-            if (!QuanLyKyTucXa.DTO.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.TaiKhoan))
+            if (!QuanLyKyTucXa.BLL.UserSession.CanView(QuanLyKyTucXa.DTO.ModuleSystem.TaiKhoan))
             {
                 MessageBox.Show("Bạn không có quyền truy cập module Quản lý tài khoản & phân quyền!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -321,7 +321,7 @@ namespace QuanLyKyTucXa.GUI
 
             if (result == DialogResult.Yes)
             {
-                QuanLyKyTucXa.DTO.UserSession.Logout();
+                QuanLyKyTucXa.BLL.UserSession.Logout();
                 this.DialogResult = DialogResult.Retry; // Báo hiệu cho Program.cs hiển thị lại form Đăng nhập
                 this.Close();
             }
@@ -349,19 +349,6 @@ namespace QuanLyKyTucXa.GUI
         private void btnMinApp_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
-        }
-
-        private void pnlContainer_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void pnlMenu_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void pnlContainer_Paint_1(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

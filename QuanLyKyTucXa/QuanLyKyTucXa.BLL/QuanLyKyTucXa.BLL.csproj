@@ -65,6 +65,7 @@
     <Compile Include="TaiKhoanBLL.cs" />
     <Compile Include="ThanhToanBLL.cs" />
     <Compile Include="ThongKeBLL.cs" />
+    <Compile Include="UserSession.cs" />
     <Compile Include="VaiTroBLL.cs" />
     <Compile Include="UTIL\PasswordCheck.cs" />
   </ItemGroup>

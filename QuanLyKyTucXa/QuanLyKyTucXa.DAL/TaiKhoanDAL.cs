@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
 using QuanLyKyTucXa.DTO;
 
 namespace QuanLyKyTucXa.DAL
@@ -368,115 +367,6 @@ END
 
             object result = dbHelper.ExecuteScalar(query, parameters);
             return result != null && result != DBNull.Value && Convert.ToInt32(result) > 0;
-        }
-
-        public bool BackupDatabase(string backupFilePath)
-        {
-            // Thư mục công cộng chia sẻ quyền với SQL Server Service
-            string publicSharedFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "QuanLyKyTucXa_Backup");
-            if (!Directory.Exists(publicSharedFolder))
-            {
-                try { Directory.CreateDirectory(publicSharedFolder); } catch { }
-            }
-
-            // Thử sao lưu trực tiếp vào đường dẫn đích
-            try
-            {
-                string query = @"BACKUP DATABASE [QuanLyKyTucXa] TO DISK = @BackupPath WITH FORMAT, INIT, NAME = N'QuanLyKyTucXa-Full Backup'";
-                SqlParameter[] parameters = new SqlParameter[]
-                {
-                    new SqlParameter("@BackupPath", backupFilePath)
-                };
-                dbHelper.ExecuteNonQuery(query, parameters);
-                return true;
-            }
-            catch (Exception ex) when (ex.Message.Contains("Operating system error 5") || ex.Message.Contains("Access is denied"))
-            {
-                // Nếu SQL Server không có quyền ghi vào thư mục riêng của người dùng (Error 5),
-                // sao lưu tạm vào C:\Users\Public rồi dùng tiến trình ứng dụng sao chép về đích
-                string publicDir = @"C:\Users\Public\QuanLyKyTucXa_Backup";
-                if (!Directory.Exists(publicDir))
-                {
-                    Directory.CreateDirectory(publicDir);
-                }
-
-                string tempBak = Path.Combine(publicDir, $"temp_backup_{Guid.NewGuid():N}.bak");
-                string query = @"BACKUP DATABASE [QuanLyKyTucXa] TO DISK = @BackupPath WITH FORMAT, INIT, NAME = N'QuanLyKyTucXa-Full Backup'";
-                SqlParameter[] parameters = new SqlParameter[]
-                {
-                    new SqlParameter("@BackupPath", tempBak)
-                };
-                dbHelper.ExecuteNonQuery(query, parameters);
-
-                if (File.Exists(tempBak))
-                {
-                    string targetDir = Path.GetDirectoryName(backupFilePath);
-                    if (!string.IsNullOrEmpty(targetDir) && !Directory.Exists(targetDir))
-                    {
-                        Directory.CreateDirectory(targetDir);
-                    }
-
-                    File.Copy(tempBak, backupFilePath, true);
-                    try { File.Delete(tempBak); } catch { }
-                    return true;
-                }
-                throw;
-            }
-        }
-
-        public bool RestoreDatabase(string restoreFilePath)
-        {
-            string actualRestorePath = restoreFilePath;
-            string tempRestoreFile = null;
-
-            // Nếu file sao lưu nằm ở thư mục cá nhân người dùng, SQL Server service có thể bị từ chối truy cập.
-            // Ta sao chép tạm vào C:\Users\Public để SQL Server đọc an toàn.
-            try
-            {
-                string publicDir = @"C:\Users\Public\QuanLyKyTucXa_Backup";
-                if (!Directory.Exists(publicDir))
-                {
-                    Directory.CreateDirectory(publicDir);
-                }
-
-                tempRestoreFile = Path.Combine(publicDir, $"temp_restore_{Guid.NewGuid():N}.bak");
-                File.Copy(restoreFilePath, tempRestoreFile, true);
-                actualRestorePath = tempRestoreFile;
-            }
-            catch
-            {
-                actualRestorePath = restoreFilePath;
-            }
-
-            try
-            {
-                SqlConnectionStringBuilder cb = new SqlConnectionStringBuilder(dbHelper.ConnectionString);
-                cb.InitialCatalog = "master";
-
-                string restoreSql = @"
-                    ALTER DATABASE [QuanLyKyTucXa] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-                    RESTORE DATABASE [QuanLyKyTucXa] FROM DISK = @RestorePath WITH REPLACE;
-                    ALTER DATABASE [QuanLyKyTucXa] SET MULTI_USER;";
-
-                using (SqlConnection conn = new SqlConnection(cb.ConnectionString))
-                {
-                    using (SqlCommand cmd = new SqlCommand(restoreSql, conn))
-                    {
-                        cmd.CommandTimeout = 180;
-                        cmd.Parameters.Add(new SqlParameter("@RestorePath", actualRestorePath));
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                return true;
-            }
-            finally
-            {
-                if (tempRestoreFile != null && File.Exists(tempRestoreFile))
-                {
-                    try { File.Delete(tempRestoreFile); } catch { }
-                }
-            }
         }
     }
 }

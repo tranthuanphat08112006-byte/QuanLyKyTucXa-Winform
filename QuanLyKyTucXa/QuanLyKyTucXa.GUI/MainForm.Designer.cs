@@ -548,7 +548,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlContainer.Name = "pnlContainer";
             this.pnlContainer.Size = new System.Drawing.Size(940, 740);
             this.pnlContainer.TabIndex = 2;
-            this.pnlContainer.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContainer_Paint_1);
             // 
             // MainForm
             // 

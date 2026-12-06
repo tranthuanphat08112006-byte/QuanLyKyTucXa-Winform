@@ -226,10 +226,6 @@ namespace QuanLyKyTucXa.GUI
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-        }
-
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
             if (isFilterLoading) return;

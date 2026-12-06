@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using QuanLyKyTucXa.DTO;
 
-namespace QuanLyKyTucXa.DTO
+namespace QuanLyKyTucXa.BLL
 {
     /// <summary>
     /// Lưu trữ thông tin phiên làm việc và ma trận phân quyền của người dùng hiện tại trong toàn bộ ứng dụng

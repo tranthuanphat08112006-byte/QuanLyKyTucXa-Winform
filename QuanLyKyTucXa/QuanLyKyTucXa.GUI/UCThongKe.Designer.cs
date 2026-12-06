@@ -120,7 +120,6 @@ namespace QuanLyKyTucXa.GUI
             this.pnlTopNav.Padding = new System.Windows.Forms.Padding(0, 2, 0, 6);
             this.pnlTopNav.Size = new System.Drawing.Size(1032, 44);
             this.pnlTopNav.TabIndex = 1;
-            this.pnlTopNav.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTopNav_Paint);
             // 
             // btnRefreshAll
             // 

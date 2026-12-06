@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -281,11 +281,6 @@ namespace QuanLyKyTucXa.GUI
             if (abs >= 1_000_000_000m) return $"{v / 1_000_000_000m:0.##} tỷ";
             if (abs >= 100_000_000m) return $"{v / 1_000_000m:0.#} tr";
             return $"{v:N0} đ";
-        }
-
-        private void pnlTopNav_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

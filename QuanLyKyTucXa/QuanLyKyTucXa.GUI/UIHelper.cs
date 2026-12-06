@@ -475,34 +475,6 @@ namespace QuanLyKyTucXa.GUI
             return bmp;
         }
 
-        public static Bitmap CreateBackupIcon(Color color, int size = 20)
-        {
-            Bitmap bmp = new Bitmap(size, size);
-            using (Graphics g = Graphics.FromImage(bmp))
-            {
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                using (Pen pen = new Pen(color, Math.Max(1.5f, size * 0.08f)))
-                using (SolidBrush brush = new SolidBrush(color))
-                {
-                    // 3 đĩa ổ cứng dữ liệu (Database Stack)
-                    float w = size * 0.65f;
-                    float h = size * 0.20f;
-                    float x = size * 0.175f;
-
-                    // Đĩa 1 (trên cùng)
-                    g.DrawEllipse(pen, x, size * 0.12f, w, h);
-                    // Đĩa 2 (giữa)
-                    g.DrawArc(pen, x, size * 0.36f, w, h, 0, 180);
-                    // Đĩa 3 (dưới)
-                    g.DrawArc(pen, x, size * 0.60f, w, h, 0, 180);
-                    // Đường thẳng hai bên nối đĩa
-                    g.DrawLine(pen, x, size * 0.22f, x, size * 0.70f);
-                    g.DrawLine(pen, x + w, size * 0.22f, x + w, size * 0.70f);
-                }
-            }
-            return bmp;
-        }
-
         public static Bitmap CreateEyeIcon(Color color, int size = 16, bool isOpen = true)
         {
             Bitmap bmp = new Bitmap(size, size);

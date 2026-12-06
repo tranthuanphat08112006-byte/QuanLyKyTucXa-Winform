@@ -54,7 +54,6 @@
     <Compile Include="ThanhToanDTO.cs" />
     <Compile Include="ThongKeDTO.cs" />
     <Compile Include="VaiTroDTO.cs" />
-    <Compile Include="UserSession.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

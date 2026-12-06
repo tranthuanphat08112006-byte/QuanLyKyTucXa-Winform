@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using QuanLyKyTucXa.BLL.UTIL;
@@ -49,61 +48,6 @@ namespace QuanLyKyTucXa.BLL
             // Xóa mã băm mật khẩu trước khi đưa vào bộ nhớ phiên người dùng
             user.MatKhauHash = null;
             return user;
-        }
-
-        public bool Register(string username, string password, string confirmPassword, string hoTen, string vaiTro = "Admin")
-        {
-            if (string.IsNullOrWhiteSpace(username))
-                throw new Exception("Tên đăng nhập không được để trống!");
-
-            string cleanUsername = username.Trim();
-            if (cleanUsername.Length < 3 || cleanUsername.Length > 50)
-                throw new Exception("Tên đăng nhập phải có độ dài từ 3 đến 50 ký tự!");
-
-            if (!Regex.IsMatch(cleanUsername, @"^[a-zA-Z0-9_]+$"))
-                throw new Exception("Tên đăng nhập chỉ được chứa chữ cái, số và dấu gạch dưới (_), không chứa dấu cách hay ký tự đặc biệt!");
-
-            if (taiKhoanDAL.CheckUsernameExists(cleanUsername))
-                throw new Exception($"Tên đăng nhập '{cleanUsername}' đã được sử dụng. Vui lòng chọn tên đăng nhập khác!");
-
-            if (string.IsNullOrWhiteSpace(hoTen))
-                throw new Exception("Họ và tên người dùng không được để trống!");
-
-            if (string.IsNullOrWhiteSpace(password))
-                throw new Exception("Mật khẩu không được để trống!");
-
-            if (password.Length < 6)
-                throw new Exception("Mật khẩu phải có độ dài tối thiểu 6 ký tự!");
-
-            if (!string.Equals(password, confirmPassword))
-                throw new Exception("Mật khẩu và xác nhận mật khẩu không trùng khớp!");
-
-            // Xác định vai trò theo lựa chọn của người dùng
-            string safeRole = "Admin";
-            if (string.Equals(vaiTro, "NhanVien", StringComparison.OrdinalIgnoreCase) || string.Equals(vaiTro, "Nhân viên", StringComparison.OrdinalIgnoreCase))
-            {
-                safeRole = "NhanVien";
-            }
-            else if (!string.IsNullOrWhiteSpace(vaiTro) && vaiTroDAL.CheckMaVaiTroExists(vaiTro.Trim()))
-            {
-                safeRole = vaiTro.Trim();
-            }
-            else
-            {
-                safeRole = "Admin";
-            }
-
-            TaiKhoanDTO tk = new TaiKhoanDTO
-            {
-                TenDangNhap = cleanUsername,
-                HoTen = hoTen.Trim(),
-                VaiTro = safeRole,
-                TrangThai = true,
-                NgayTao = DateTime.Now,
-                MatKhauHash = PasswordCheck.HashPassword(password)
-            };
-
-            return taiKhoanDAL.InsertTaiKhoan(tk);
         }
 
         public void CheckAdminPermission()
@@ -348,42 +292,6 @@ namespace QuanLyKyTucXa.BLL
 
             string newHash = PasswordCheck.HashPassword(newPassword);
             return taiKhoanDAL.UpdateMatKhau(maTaiKhoan, newHash);
-        }
-
-        #endregion
-
-        #region 4. Sao lưu và Phục hồi cơ sở dữ liệu
-
-        public bool BackupDatabase(string backupFilePath)
-        {
-            CheckAdminPermission();
-
-            if (string.IsNullOrWhiteSpace(backupFilePath))
-                throw new Exception("Đường dẫn file sao lưu không được để trống!");
-
-            string folder = Path.GetDirectoryName(backupFilePath);
-            if (!string.IsNullOrEmpty(folder) && !Directory.Exists(folder))
-            {
-                Directory.CreateDirectory(folder);
-            }
-
-            return taiKhoanDAL.BackupDatabase(backupFilePath);
-        }
-
-        public bool RestoreDatabase(string restoreFilePath)
-        {
-            CheckAdminPermission();
-
-            if (string.IsNullOrWhiteSpace(restoreFilePath))
-                throw new Exception("Vui lòng chọn file sao lưu (.bak) để phục hồi!");
-
-            if (!File.Exists(restoreFilePath))
-                throw new Exception("File sao lưu không tồn tại hoặc không thể truy cập!");
-
-            if (!string.Equals(Path.GetExtension(restoreFilePath), ".bak", StringComparison.OrdinalIgnoreCase))
-                throw new Exception("File phục hồi phải có định dạng .bak chuẩn của SQL Server!");
-
-            return taiKhoanDAL.RestoreDatabase(restoreFilePath);
         }
 
         #endregion
