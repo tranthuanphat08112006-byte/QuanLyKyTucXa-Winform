@@ -13,7 +13,6 @@ namespace QuanLyKyTucXa.GUI
         [DllImport("user32.DLL", EntryPoint = "SendMessage")]
         private extern static void SendMessage(IntPtr hWnd, int wMsg, int wParam, int lParam);
 
-        private Form activeForm = null;
         private UCSinhVien ucSinhVien;
         private UCPhong ucPhong;
         private UCHopDong ucHopDong;
@@ -123,35 +122,6 @@ namespace QuanLyKyTucXa.GUI
                 ReleaseCapture();
                 SendMessage(this.Handle, 0x112, 0xf012, 0);
             }
-        }
-
-        /// <summary>
-        /// Mở Form con (Child Form) và nhúng vào pnlContainer theo chuẩn Modern Flat Design
-        /// </summary>
-        public void OpenChildForm(Form childForm, string pageTitle = "")
-        {
-            if (activeForm != null)
-            {
-                activeForm.Close();
-                activeForm.Dispose();
-            }
-
-            activeForm = childForm;
-            childForm.TopLevel = false;
-            childForm.FormBorderStyle = FormBorderStyle.None;
-            childForm.Dock = DockStyle.Fill;
-
-            pnlContainer.Controls.Clear();
-            pnlContainer.Controls.Add(childForm);
-            pnlContainer.Tag = childForm;
-
-            if (!string.IsNullOrEmpty(pageTitle))
-            {
-                lblHeaderTitle.Text = pageTitle;
-            }
-
-            childForm.BringToFront();
-            childForm.Show();
         }
 
         /// <summary>
