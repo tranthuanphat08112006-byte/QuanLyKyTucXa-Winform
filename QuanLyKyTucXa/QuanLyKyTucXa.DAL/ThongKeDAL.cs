@@ -6,14 +6,7 @@ using System.Data.SqlClient;
 namespace QuanLyKyTucXa.DAL
 {
     /// <summary>
-    /// Truy vấn dữ liệu thô phục vụ module Quản lý thống kê.
-    /// Chỉ ĐỌC dữ liệu từ các bảng hiện có của 4 module:
-    ///   - Phong, DayNha            (Quản lý phòng)
-    ///   - SinhVien                 (Quản lý sinh viên)
-    ///   - HopDong                  (Quản lý lưu trú)
-    ///   - HoaDon, LichSuThanhToan  (Quản lý dịch vụ &amp; tài chính)
-    /// Không tạo bảng, không sửa cấu trúc, không ghi dữ liệu.
-    /// Mọi phép tổng hợp nghiệp vụ được thực hiện ở ThongKeBLL.
+    /// Truy vấn dữ liệu thống kê tổng hợp từ Phong, HopDong, HoaDon và LichSuThanhToan.
     /// </summary>
     public class ThongKeDAL
     {
@@ -21,32 +14,16 @@ namespace QuanLyKyTucXa.DAL
 
         public ThongKeDAL()
         {
-            // Đảm bảo các cột/bảng của module Phòng và Tài chính đã được khởi tạo
-            // (dùng lại cơ chế EnsureSchema sẵn có của 2 module, không tạo cấu trúc mới).
             try { new PhongDAL(); } catch { }
             try { new HoaDonDAL(); } catch { }
         }
 
-        // =====================================================================
-        // 1. PHÒNG & LƯU TRÚ
-        // =====================================================================
-
-        /// <summary>
-        /// Danh sách phòng kèm số sinh viên đang lưu trú hợp lệ tại ngày thống kê.
-        /// Lưu trú hợp lệ: HopDong.TrangThai = 'Đang hiệu lực' và NgayKetThuc &gt;= ngày thống kê.
-        /// Đếm DISTINCT MaSV để không đếm trùng nếu 1 sinh viên có nhiều hợp đồng trong cùng phòng.
-        /// </summary>
         public DataTable GetPhongVaSoNguoiDangO(DateTime ngayThongKe)
         {
             const string query = @"
 SELECT
-    p.MaPhong,
-    ISNULL(p.TenPhong, N'Phòng ' + p.MaPhong) AS TenPhong,
-    ISNULL(p.TenKhu, N'') AS TenKhu,
-    ISNULL(p.LoaiPhong, N'') AS LoaiPhong,
     p.SoGiuongToiDa,
     p.SoGiuongTrong,
-    ISNULL(p.TrangThaiPhong, N'') AS TrangThaiPhong,
     ISNULL(lt.SoNguoiDangO, 0) AS SoNguoiDangO
 FROM Phong p
 LEFT JOIN (
@@ -55,8 +32,7 @@ LEFT JOIN (
     WHERE TrangThai = N'Đang hiệu lực'
       AND NgayKetThuc >= @Ngay
     GROUP BY MaPhong
-) lt ON lt.MaPhong = p.MaPhong
-ORDER BY p.TenKhu, p.MaPhong";
+) lt ON lt.MaPhong = p.MaPhong";
 
             return dbHelper.ExecuteQuery(query, new[]
             {
@@ -64,14 +40,13 @@ ORDER BY p.TenKhu, p.MaPhong";
             });
         }
 
-        /// <summary>
-        /// Số sinh viên (DISTINCT) đang lưu trú hợp lệ tại ngày thống kê.
-        /// </summary>
         public int CountSinhVienDangLuuTru(DateTime ngayThongKe)
         {
             const string query = @"
-SELECT COUNT(DISTINCT MaSV) FROM HopDong
+SELECT COUNT(DISTINCT MaSV)
+FROM HopDong
 WHERE TrangThai = N'Đang hiệu lực' AND NgayKetThuc >= @Ngay";
+
             object result = dbHelper.ExecuteScalar(query, new[]
             {
                 new SqlParameter("@Ngay", SqlDbType.Date) { Value = ngayThongKe.Date }
@@ -79,68 +54,20 @@ WHERE TrangThai = N'Đang hiệu lực' AND NgayKetThuc >= @Ngay";
             return result == null || result == DBNull.Value ? 0 : Convert.ToInt32(result);
         }
 
-        /// <summary>
-        /// Sinh viên có nhiều hơn 1 hợp đồng 'Đang hiệu lực' cùng lúc (dữ liệu lưu trú trùng lặp).
-        /// </summary>
-        public DataTable GetSinhVienTrungHopDongHieuLuc(DateTime ngayThongKe)
+        public DataTable GetDoanhThuTheoThang(int nam)
         {
-            const string query = @"
-SELECT MaSV, COUNT(*) AS SoHopDong,
-       STUFF((SELECT CONCAT(N', ', h2.MaPhong) FROM HopDong h2
-              WHERE h2.MaSV = h.MaSV AND h2.TrangThai = N'Đang hiệu lực' AND h2.NgayKetThuc >= @Ngay
-              FOR XML PATH('')), 1, 2, N'') AS DanhSachPhong
-FROM HopDong h
-WHERE TrangThai = N'Đang hiệu lực' AND NgayKetThuc >= @Ngay
-GROUP BY MaSV
-HAVING COUNT(*) > 1";
-            return dbHelper.ExecuteQuery(query, new[]
-            {
-                new SqlParameter("@Ngay", SqlDbType.Date) { Value = ngayThongKe.Date }
-            });
-        }
+            DateTime tuNgay = new DateTime(nam, 1, 1);
+            DateTime denNgay = new DateTime(nam + 1, 1, 1);
 
-        /// <summary>
-        /// Số hợp đồng đã quá NgayKetThuc nhưng vẫn mang trạng thái 'Đang hiệu lực'
-        /// (chưa chạy chức năng cập nhật hợp đồng hết hạn của module Lưu trú).
-        /// </summary>
-        public int CountHopDongQuaHanChuaCapNhat(DateTime ngayThongKe)
-        {
-            const string query = @"
-SELECT COUNT(*) FROM HopDong
-WHERE TrangThai = N'Đang hiệu lực' AND NgayKetThuc < @Ngay";
-            object result = dbHelper.ExecuteScalar(query, new[]
-            {
-                new SqlParameter("@Ngay", SqlDbType.Date) { Value = ngayThongKe.Date }
-            });
-            return result == null || result == DBNull.Value ? 0 : Convert.ToInt32(result);
-        }
-
-        // =====================================================================
-        // 2. DOANH THU
-        // =====================================================================
-
-        /// <summary>
-        /// Các phiếu thu (LichSuThanhToan) có NgayThanhToan trong [tuNgay, denNgay)
-        /// kèm cơ cấu khoản thu của hóa đơn gốc để phân loại nguồn thu.
-        /// Mỗi dòng là một giao dịch thu tiền thành công (module Tài chính chỉ ghi
-        /// LichSuThanhToan khi giao dịch đã commit thành công).
-        /// </summary>
-        public DataTable GetPhieuThuTrongKhoang(DateTime tuNgay, DateTime denNgay)
-        {
             const string query = @"
 SELECT
-    ls.MaThanhToan,
-    ls.MaHoaDon,
-    ls.NgayThanhToan,
-    ls.SoTienThanhToan,
-    ISNULL(hd.TienPhong, 0) AS TienPhong,
-    ISNULL(hd.TienDien, 0) AS TienDien,
-    ISNULL(hd.TienNuoc, 0) AS TienNuoc,
-    ISNULL(hd.TienDichVuKhac, 0) AS TienDichVuKhac,
-    ISNULL(hd.TongTien, 0) AS TongTien
-FROM LichSuThanhToan ls
-INNER JOIN HoaDon hd ON hd.MaHoaDon = ls.MaHoaDon
-WHERE ls.NgayThanhToan >= @TuNgay AND ls.NgayThanhToan < @DenNgay";
+    MONTH(NgayThanhToan) AS Thang,
+    COUNT(CASE WHEN SoTienThanhToan > 0 THEN 1 END) AS SoGiaoDich,
+    ISNULL(SUM(SoTienThanhToan), 0) AS TongThu
+FROM LichSuThanhToan
+WHERE NgayThanhToan >= @TuNgay AND NgayThanhToan < @DenNgay
+GROUP BY MONTH(NgayThanhToan)
+ORDER BY MONTH(NgayThanhToan)";
 
             return dbHelper.ExecuteQuery(query, new[]
             {
@@ -149,44 +76,6 @@ WHERE ls.NgayThanhToan >= @TuNgay AND ls.NgayThanhToan < @DenNgay";
             });
         }
 
-        /// <summary>
-        /// Tổng phát sinh và còn phải thu của hóa đơn theo kỳ (Thang) trong một năm.
-        /// </summary>
-        public DataTable GetPhatSinhVaConNoTheoThang(int nam)
-        {
-            const string query = @"
-SELECT
-    Thang,
-    COUNT(*) AS SoHoaDon,
-    ISNULL(SUM(ISNULL(TongTien, 0)), 0) AS PhatSinh,
-    ISNULL(SUM(CASE WHEN ISNULL(TongTien, 0) - ISNULL(DaThanhToan, 0) > 0
-                    THEN ISNULL(TongTien, 0) - ISNULL(DaThanhToan, 0) ELSE 0 END), 0) AS ConPhaiThu
-FROM HoaDon
-WHERE Nam = @Nam
-GROUP BY Thang";
-            return dbHelper.ExecuteQuery(query, new[] { new SqlParameter("@Nam", nam) });
-        }
-
-        /// <summary>
-        /// Hóa đơn có DaThanhToan không khớp với tổng phiếu thu trong LichSuThanhToan.
-        /// Dùng để cảnh báo sai lệch dữ liệu tài chính.
-        /// </summary>
-        public DataTable GetHoaDonLechThanhToan()
-        {
-            const string query = @"
-SELECT hd.MaHoaDon, hd.MaPhong, hd.Thang, hd.Nam,
-       ISNULL(hd.DaThanhToan, 0) AS DaThanhToan,
-       ISNULL(ls.TongPhieuThu, 0) AS TongPhieuThu
-FROM HoaDon hd
-LEFT JOIN (SELECT MaHoaDon, SUM(SoTienThanhToan) AS TongPhieuThu
-           FROM LichSuThanhToan GROUP BY MaHoaDon) ls ON ls.MaHoaDon = hd.MaHoaDon
-WHERE ISNULL(hd.DaThanhToan, 0) <> ISNULL(ls.TongPhieuThu, 0)";
-            return dbHelper.ExecuteQuery(query);
-        }
-
-        /// <summary>
-        /// Danh sách các năm có phát sinh hóa đơn hoặc phiếu thu.
-        /// </summary>
         public List<int> GetDanhSachNamCoDuLieu()
         {
             const string query = @"
@@ -194,6 +83,7 @@ SELECT Nam FROM HoaDon
 UNION
 SELECT YEAR(NgayThanhToan) FROM LichSuThanhToan
 ORDER BY Nam DESC";
+
             DataTable dt = dbHelper.ExecuteQuery(query);
             List<int> result = new List<int>();
             foreach (DataRow row in dt.Rows)
@@ -204,4 +94,3 @@ ORDER BY Nam DESC";
         }
     }
 }
-
